@@ -24,20 +24,21 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 3ème | `3e` | moyen | 10 | 116 | 0 | 0 |
 | Seconde L | `2nde-L` | secondaire | 11 | 81 | 5 | 4 |
 | Seconde S | `2nde-S` | secondaire | 11 | 101, dont 57 partagés avec la Seconde L | 6 (partagées) | 6 |
-| Première L1 | `1ere-L1` | secondaire | 12 | 72 | 0 | 0 |
-| Première L2 | `1ere-L2` | secondaire | 12 | 87 | 0 | 0 |
-| Première S1 | `1ere-S1` | secondaire | 12 | 97 (pas encore de maths) | 0 | 0 |
-| Première S2 | `1ere-S2` | secondaire | 12 | 130 | 0 | 0 |
-| Terminale L1 | `tle-L1` | secondaire | 13 | 57 | 0 | 0 |
-| Terminale L2 | `tle-L2` | secondaire | 13 | 78 | 0 | 0 |
-| Terminale S1 | `tle-S1` | secondaire | 13 | 102 | 0 | 0 |
-| Terminale S2 | `tle-S2` | secondaire | 13 | 109 | 0 | 0 |
+| Première L1 | `1ere-L1` | secondaire | 12 | 73 | 0 | 0 |
+| Première L2 | `1ere-L2` | secondaire | 12 | 88 | 0 | 0 |
+| Première S1 | `1ere-S1` | secondaire | 12 | 109 | 0 | 0 |
+| Première S2 | `1ere-S2` | secondaire | 12 | 128 | 0 | 0 |
+| Terminale L1 | `tle-L1` | secondaire | 13 | 73 | 0 | 0 |
+| Terminale L2 | `tle-L2` | secondaire | 13 | 94 | 0 | 0 |
+| Terminale S1 | `tle-S1` | secondaire | 13 | 115 | 0 | 0 |
+| Terminale S2 | `tle-S2` | secondaire | 13 | 122 | 0 | 0 |
 
 Premiers programmes partagés (D42) : histoire, géographie, français,
-anglais et espagnol, « <Matière>, Seconde L et S ». En Première, 162
-chapitres distincts pour quatre séries : histoire, géographie, français et
-anglais communs aux quatre, maths « L1 et L2 », sciences physiques « S1 et
-S2 ».
+anglais et espagnol, « <Matière>, Seconde L et S ». En Première, histoire,
+géographie et français communs aux quatre séries, maths « L1 et L2 »,
+sciences physiques « S1 et S2 », anglais officiel « L1 et L2 » et « S1 et
+S2 » (comme en Terminale, depuis le 06/12/2026, brouillon
+`contenu/programmes/trous.md`).
 
 Une classe s'ajoute à partir d'un brouillon relu par Bocar
 (`contenu/programmes/<classe>.md`) : `tool/programmes/generer_requete.dart`

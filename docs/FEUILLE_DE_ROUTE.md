@@ -405,19 +405,26 @@ générales d'abord.
      Histoire et géographie officielles (Office du Bac), SVT officielle
      (programmes L2, S1, S2), communes ou propres selon les séries ;
      français, anglais (Nomad), maths et sciences physiques (Sunudaara),
-     `a_valider`. Manquent : maths de Première S1 (aucune source),
-     philosophie (pas de programme officiel de Première), espagnol.
+     `a_valider`. Manquent : philosophie (pas de programme officiel de
+     Première), espagnol.
    - ~~Terminale L1, L2, S1, S2~~ : en base le 06/12/2026 (brouillon
      validé `contenu/programmes/terminale.md`), 179 chapitres distincts,
      **tous d'après les programmes officiels** de l'Office du Bac (et SVT
-     2016). Nouvelle matière « Philosophie » (couleur #2E7D4F). Manque :
-     anglais (PDF officiel scanné, à reprendre plus tard). **Le cursus des
+     2016). Nouvelle matière « Philosophie » (couleur #2E7D4F). **Le cursus des
      séries générales est complet.**
    - ~~Histoire-géographie officielle du collège~~ : 6ème, 5ème et 3ème
      passées le 06/12/2026 sur les programmes officiels de l'Office du Bac
      (activités de consolidation, synthèses de géographie de 5ème,
      Casamance complétée), brouillon `contenu/programmes/hg_college.md`.
      La 4ème garde ses chapitres (leçons publiées rattachées).
+   - ~~Trous du programme~~ : comblés le 06/12/2026 (brouillon
+     `contenu/programmes/trous.md`) : maths de Première S1 (Sunumaths,
+     14 chapitres, `a_valider`) ; anglais de Terminale et de Première
+     d'après le programme officiel de la Commission nationale pour
+     l'anglais (2017, PDF scanné lu en images), un programme pour les
+     séries L et un pour les séries S ; l'anglais de Première de Nomad est
+     remplacé. Restent sans source : espagnol de Première, éducation
+     civique.
    - **Correction du 06/12/2026** : 12 chapitres « Cultures et
      civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
      5ème). Les pages de langues de Nomad avertissent qu'elles proposent
