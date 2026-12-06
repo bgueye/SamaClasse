@@ -407,6 +407,12 @@ générales d'abord.
      français, anglais (Nomad), maths et sciences physiques (Sunudaara),
      `a_valider`. Manquent : maths de Première S1 (aucune source),
      philosophie (pas de programme officiel de Première), espagnol.
+   - ~~Terminale L1, L2, S1, S2~~ : en base le 06/12/2026 (brouillon
+     validé `contenu/programmes/terminale.md`), 179 chapitres distincts,
+     **tous d'après les programmes officiels** de l'Office du Bac (et SVT
+     2016). Nouvelle matière « Philosophie » (couleur #2E7D4F). Manque :
+     anglais (PDF officiel scanné, à reprendre plus tard). **Le cursus des
+     séries générales est complet.**
    - **À proposer** : l'histoire et la géographie du collège (6ème, 5ème,
      3ème) viennent de Nomad ; les programmes officiels de l'Office du Bac
      couvrent aussi ces classes.

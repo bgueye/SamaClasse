@@ -33,7 +33,12 @@
 //     Le programme existant « <Matière>, <autre> » est renommé (« <Matière>,
 //     Seconde L et S ») et relié à la nouvelle classe ;
 //   - pour une source nouvelle, une ligne
-//     `Nouvelle source : « <libellé> » (<url>), fiabilité « <fiabilité> »`.
+//     `Nouvelle source : « <libellé> » (<url>), fiabilité « <fiabilité> »`
+//     (mot-clé `Nomad` dans les sections) ou, pour en déclarer plusieurs,
+//     `Nouvelle source [<mot-clé>] : « … » (…), fiabilité « … »` ;
+//   - pour une matière pas encore en base, une ligne
+//     `Nouvelle matière : « <Nom> » (`<slug>`)` (penser à sa couleur dans
+//     lib/core/theme/matieres.dart).
 //
 // Contrôles : nombre de chapitres annoncé, numéros 1 à N sans trou, matières
 // et statuts connus, au plus un programme par matière pour une classe.
@@ -54,7 +59,8 @@ const _sourcesConnues = {
 
 /// Matières connues en base (nom affiché → slug), pour refuser une faute
 /// de frappe dans un titre de section plutôt que créer une matière fantôme.
-const _matieres = {
+/// Une matière nouvelle, déclarée dans le brouillon, s'y ajoute.
+final _matieres = {
   'Mathématiques': 'mathematiques',
   'Sciences physiques': 'sciences-physiques',
   'SVT': 'svt',
@@ -65,6 +71,7 @@ const _matieres = {
   'Espagnol': 'espagnol',
   'Éducation civique': 'education-civique',
   'Économie': 'economie',
+  'Philosophie': 'philosophie',
 };
 
 const _statuts = {'officiel', 'source', 'cahier', 'a_valider', 'a_completer'};
@@ -146,16 +153,26 @@ void main(List<String> args) {
 
   final lignes = File(args[0]).readAsLinesSync();
 
-  // Source nouvelle éventuelle, déclarée dans le brouillon.
-  final nouvelleSource = RegExp(r'Nouvelle source : « (.+?) »\s*\(?(https?://\S+?)\)?,\s*fiabilité « (.+?) »');
-  String? sourceLibelle, sourceUrl, sourceFiabilite;
-  final m = nouvelleSource.firstMatch(lignes.join(' '));
-  if (m != null) {
-    sourceLibelle = m.group(1);
-    sourceUrl = m.group(2);
-    sourceFiabilite = m.group(3);
+  // Sources nouvelles déclarées dans le brouillon : (mot-clé, libellé, url,
+  // fiabilité). Sans mot-clé entre crochets, le mot-clé est « Nomad ».
+  final nouvelleSource =
+      RegExp(r'Nouvelle source(?: \[(.+?)\])? : « (.+?) »\s*\(?(https?://\S+?)\)?,\s*fiabilité « (.+?) »');
+  final nouvellesSources = [
+    for (final m in nouvelleSource.allMatches(lignes.join(' ')))
+      (m.group(1) ?? 'Nomad', m.group(2)!, m.group(3)!, m.group(4)!),
+  ];
+  final sources = {..._sourcesConnues, for (final (cle, libelle, _, _) in nouvellesSources) cle: libelle};
+
+  // Matières nouvelles : (nom, slug), insérées avant les programmes.
+  final nouvelleMatiere = RegExp(r'Nouvelle matière : « (.+?) »\**\s*\(`([a-z-]+)`\)');
+  final nouvellesMatieres = [
+    for (final m in nouvelleMatiere.allMatches(lignes.join(' '))) (m.group(1)!, m.group(2)!),
+  ];
+  // La table des matières connues ne sert qu'à refuser une faute de frappe :
+  // une matière déclarée nouvelle y est acceptée.
+  for (final (nom, slug) in nouvellesMatieres) {
+    _matieres[nom] = slug;
   }
-  final sources = {..._sourcesConnues, 'Nomad': ?sourceLibelle};
 
   // Sections et tableaux.
   final titreSection = RegExp(r'^## (.+?) : (\d+) chapitres, `(\w+)` \((.+?)\)(?: \[(.+?)\])?\s*$');
@@ -228,10 +245,24 @@ void main(List<String> args) {
         '${utiles.fold<int>(0, (n, s) => n + s.chapitres.length)} chapitres ; '
         '${partages.length} programmes partagés avec une classe existante.')
     ..writeln();
-  if (sourceLibelle != null) {
+  if (nouvellesSources.isNotEmpty) {
     b
       ..writeln('insert into public.sources (libelle, fiabilite, url)')
-      ..writeln('values (${sql(sourceLibelle)}, ${sql(sourceFiabilite!)}, ${sql(sourceUrl!)});')
+      ..writeln('values')
+      ..writeln([
+        for (final (_, libelle, url, fiabilite) in nouvellesSources)
+          '  (${sql(libelle)}, ${sql(fiabilite)}, ${sql(url)})',
+      ].join(',\n'))
+      ..writeln(';')
+      ..writeln();
+  }
+  if (nouvellesMatieres.isNotEmpty) {
+    b
+      ..writeln('-- Matières nouvelles (leur couleur est dans lib/core/theme/matieres.dart).')
+      ..writeln('insert into public.matieres (slug, nom)')
+      ..writeln('values')
+      ..writeln([for (final (nom, slug) in nouvellesMatieres) '  (${sql(slug)}, ${sql(nom)})'].join(',\n'))
+      ..writeln(';')
       ..writeln();
   }
   final ordre = int.parse(options['ordre']!);

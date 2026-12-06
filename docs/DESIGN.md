@@ -67,9 +67,11 @@ Ne jamais écrire une couleur en dur dans un écran : ajouter une entrée à
 | `francais` | #D62839 | | `anglais` | #B8336A |
 | `svt` | #5BA829 | | `espagnol` | #8C5A2B |
 | `sciences-physiques` | #7048C2 | | `economie` | #5D6B7A |
+| `philosophie` | #2E7D4F | | | |
 
 Les sept premières viennent des maquettes ; anglais, espagnol et économie ont
-été choisies ensuite (à valider). Elles servent au dos de cahier (`DosCahier`),
+été choisies ensuite (à valider) ; philosophie ajoutée avec la Terminale
+(validée par Bocar le 06/12/2026). Elles servent au dos de cahier (`DosCahier`),
 jamais comme couleur de texte : plusieurs n'atteignent pas 4,5:1 sur blanc.
 
 ## Typographie

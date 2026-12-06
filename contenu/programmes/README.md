@@ -16,6 +16,11 @@ ce qui a été ajouté.
   `## <Matière> : partagé avec « <Libellé de l'autre classe> »`. Le
   programme existant est renommé (« Histoire, Seconde L et S ») et relié à
   la nouvelle classe ; ses chapitres et ses leçons servent aux deux.
+- Plusieurs sources nouvelles : `Nouvelle source [<mot-clé>] : « … » (url),
+  fiabilité « … »`, le mot-clé servant ensuite dans les sections.
+- Une matière pas encore en base : `Nouvelle matière : « <Nom> » (`<slug>`)`,
+  et sa couleur dans `lib/core/theme/matieres.dart` (vérifiée par
+  `test/core/matieres_test.dart`).
 - Une matière sans source s'écrit avec un titre de section sans
   « N chapitres » : elle est ignorée.
 

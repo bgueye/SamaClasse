@@ -14,7 +14,7 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
-## Contenu au 14/11/2026 (6ème, 5ème, 3ème, Seconde S et Première ajoutées le 06/12/2026)
+## Contenu au 14/11/2026 (cursus complet de la 6ème à la Terminale le 06/12/2026)
 
 | Classe | Code | Cycle | Ordre | Chapitres | Leçons | Publiées |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,10 @@ Le SQL de référence est dans `supabase/migrations/` :
 | Première L2 | `1ere-L2` | secondaire | 12 | 87 | 0 | 0 |
 | Première S1 | `1ere-S1` | secondaire | 12 | 97 (pas encore de maths) | 0 | 0 |
 | Première S2 | `1ere-S2` | secondaire | 12 | 130 | 0 | 0 |
+| Terminale L1 | `tle-L1` | secondaire | 13 | 57 | 0 | 0 |
+| Terminale L2 | `tle-L2` | secondaire | 13 | 78 | 0 | 0 |
+| Terminale S1 | `tle-S1` | secondaire | 13 | 102 | 0 | 0 |
+| Terminale S2 | `tle-S2` | secondaire | 13 | 109 | 0 | 0 |
 
 Premiers programmes partagés (D42) : histoire, géographie, français,
 anglais et espagnol, « <Matière>, Seconde L et S ». En Première, 162
@@ -49,7 +53,7 @@ Premières = 12, toutes les Terminales = 13.
 
 Matières (`slug` → nom) : `mathematiques`, `sciences-physiques`, `svt`,
 `francais`, `histoire`, `geographie`, `anglais`, `espagnol`,
-`education-civique`, `economie`. Le `slug` sert de clé à la couleur de
+`education-civique`, `economie`, `philosophie` (ajoutée avec la Terminale le 06/12/2026). Le `slug` sert de clé à la couleur de
 protège-cahier (`lib/core/theme/matieres.dart`) : une nouvelle matière doit y
 recevoir sa couleur.
 

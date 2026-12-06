@@ -93,8 +93,9 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   séries générales d'abord. Fait côté code : contenu hors connexion
   téléchargé classe par classe (`ContenuHorsLigne`, `Instantane.avecClasse`)
   et choix de classe groupé par cycle au-delà de 3 classes
-  (`lib/features/accueil/choix_classe.dart`). collège complet (6ème, 5ème,
-  3ème), Seconde S et Première (L1, L2, S1, S2) en base le 06/12/2026 (brouillons `contenu/programmes/`, requêtes produites par
+  (`lib/features/accueil/choix_classe.dart`). cursus complet en base le
+  06/12/2026 : 14 classes de la 6ème à la Terminale (séries L1, L2, S1, S2
+  au lycée), 11 matières dont la philosophie (brouillons `contenu/programmes/`, requêtes produites par
   `tool/programmes/generer_requete.dart`) ; la Seconde S partage avec la
   Seconde L l'histoire, la géographie, le français, l'anglais et
   l'espagnol. Avec 4 classes, l'accueil affiche « Changer de classe ». Détail :
@@ -105,7 +106,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 599/599, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 602/602, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).
