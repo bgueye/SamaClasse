@@ -14,10 +14,11 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
-## Contenu au 14/11/2026 (3ème et Seconde S ajoutées le 06/12/2026)
+## Contenu au 14/11/2026 (5ème, 3ème et Seconde S ajoutées le 06/12/2026)
 
 | Classe | Code | Cycle | Ordre | Chapitres | Leçons | Publiées |
 | --- | --- | --- | --- | --- | --- | --- |
+| 5ème | `5e` | moyen | 8 | 105 | 0 | 0 |
 | 4ème | `4e` | moyen | 9 | 111 | 8 | 6 |
 | 3ème | `3e` | moyen | 10 | 117 | 0 | 0 |
 | Seconde L | `2nde-L` | secondaire | 11 | 81 | 5 | 4 |

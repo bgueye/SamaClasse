@@ -387,6 +387,12 @@ générales d'abord.
      chapitres, 6 leçons publiées qui servent aux deux séries). Propres à
      la S : SVT (10 chapitres, programme officiel 2016), mathématiques (13)
      et sciences physiques (21), d'après Sunudaara, `a_valider`.
+   - ~~5ème~~ : en base le 06/12/2026, 105 chapitres dans 7 matières
+     (maths et SVT d'après les fascicules ADEM, `source` ; histoire,
+     géographie, français, anglais, espagnol d'après Nomad Education,
+     `a_valider`). Pas de sciences physiques (elles commencent en 4ème),
+     pas d'éducation civique (aucune source). Brouillon validé :
+     `contenu/programmes/5eme.md`.
 4. Puis les séries franco-arabes (LA, S1A, S2A), L′1, S3, S4, S5 et
    techniques (F6, STEG, STIDD).
 5. Couleur de protège-cahier pour chaque nouvelle matière
