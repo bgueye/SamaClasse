@@ -98,7 +98,11 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   au lycée), 11 matières dont la philosophie (brouillons `contenu/programmes/`, requêtes produites par
   `tool/programmes/generer_requete.dart`) ; la Seconde S partage avec la
   Seconde L l'histoire, la géographie, le français, l'anglais et
-  l'espagnol. Avec 4 classes, l'accueil affiche « Changer de classe ». Détail :
+  l'espagnol. Séries franco-arabes ajoutées le 06/12/2026 (L-AR, SA, S1A,
+  S2A : 8 classes, 22 en tout) qui partagent les programmes des séries L1,
+  S1, S2 et de la Seconde, sans espagnol ; pas encore d'arabe ni d'éducation
+  islamique (brouillon `contenu/programmes/franco_arabe.md`). Avec 4
+  classes, l'accueil affiche « Changer de classe ». Détail :
   `docs/FEUILLE_DE_ROUTE.md`, phase 6.
 - **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées

@@ -32,6 +32,19 @@ Le SQL de référence est dans `supabase/migrations/` :
 | Terminale L2 | `tle-L2` | secondaire | 13 | 94 | 0 | 0 |
 | Terminale S1 | `tle-S1` | secondaire | 13 | 115 | 0 | 0 |
 | Terminale S2 | `tle-S2` | secondaire | 13 | 122 | 0 | 0 |
+| Seconde L-AR | `2nde-LAR` | secondaire | 11 | 82 (programmes de la Seconde L, sans espagnol) | partagées | — |
+| Seconde SA | `2nde-SA` | secondaire | 11 | 99 (programmes de la Seconde S, sans espagnol) | partagées | — |
+| Première L-AR | `1ere-LAR` | secondaire | 12 | 73 (programmes de la Première L1) | 0 | 0 |
+| Première S1A | `1ere-S1A` | secondaire | 12 | 109 (programmes de la Première S1) | 0 | 0 |
+| Première S2A | `1ere-S2A` | secondaire | 12 | 128 (programmes de la Première S2) | 0 | 0 |
+| Terminale L-AR | `tle-LAR` | secondaire | 13 | 73 (programmes de la Terminale L1) | 0 | 0 |
+| Terminale S1A | `tle-S1A` | secondaire | 13 | 115 (programmes de la Terminale S1) | 0 | 0 |
+| Terminale S2A | `tle-S2A` | secondaire | 13 | 122 (programmes de la Terminale S2) | 0 | 0 |
+
+Séries franco-arabes (06/12/2026, brouillon
+`contenu/programmes/franco_arabe.md`) : aucun programme propre, elles
+partagent ceux de la série générale correspondante ; l'arabe et
+l'éducation islamique viendront avec une source.
 
 Premiers programmes partagés (D42) : histoire, géographie, français,
 anglais et espagnol, « <Matière>, Seconde L et S ». En Première, histoire,

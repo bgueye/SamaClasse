@@ -425,6 +425,13 @@ générales d'abord.
      séries L et un pour les séries S ; l'anglais de Première de Nomad est
      remplacé. Restent sans source : espagnol de Première, éducation
      civique.
+   - ~~Séries franco-arabes~~ : en base le 06/12/2026 (brouillon validé
+     `contenu/programmes/franco_arabe.md`) : Seconde L-AR et SA, Première
+     et Terminale L-AR, S1A, S2A (8 classes, 22 en tout). Aucun programme
+     propre publié : elles partagent les programmes de la Seconde L ou S
+     (sans espagnol), de L1, S1 et S2. Reste : arabe et éducation
+     islamique (sans source), puis les séries techniques (STEG, STIDD,
+     S3, F6 ; aucun programme officiel en ligne).
    - **Correction du 06/12/2026** : 12 chapitres « Cultures et
      civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
      5ème). Les pages de langues de Nomad avertissent qu'elles proposent
