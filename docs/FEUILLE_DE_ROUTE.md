@@ -400,6 +400,16 @@ générales d'abord.
      géographie, français, anglais d'après Nomad Education, `a_valider`).
      Pas de sciences physiques ni d'espagnol (à partir de la 4ème), pas
      d'éducation civique. Le collège est complet.
+   - ~~Première L1, L2, S1, S2~~ : en base le 06/12/2026 (brouillon
+     validé `contenu/programmes/premiere.md`), 162 chapitres distincts.
+     Histoire et géographie officielles (Office du Bac), SVT officielle
+     (programmes L2, S1, S2), communes ou propres selon les séries ;
+     français, anglais (Nomad), maths et sciences physiques (Sunudaara),
+     `a_valider`. Manquent : maths de Première S1 (aucune source),
+     philosophie (pas de programme officiel de Première), espagnol.
+   - **À proposer** : l'histoire et la géographie du collège (6ème, 5ème,
+     3ème) viennent de Nomad ; les programmes officiels de l'Office du Bac
+     couvrent aussi ces classes.
    - **Correction du 06/12/2026** : 12 chapitres « Cultures et
      civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
      5ème). Les pages de langues de Nomad avertissent qu'elles proposent

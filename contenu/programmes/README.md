@@ -22,7 +22,10 @@ ce qui a été ajouté.
 ## Écrire en base
 
 ```powershell
+# Une classe
 dart run tool/programmes/generer_requete.dart contenu/programmes/3eme.md --code 3e --libelle 3ème --cycle moyen --ordre 10 > requete.sql
+# Plusieurs séries d'une même année : chaque section se termine par [L1, L2…]
+dart run tool/programmes/generer_requete.dart contenu/programmes/premiere.md --classes "1ere-L1=Première L1,1ere-L2=Première L2,1ere-S1=Première S1,1ere-S2=Première S2" --cycle secondaire --ordre 12 > requete.sql
 ```
 
 La requête est relue, testée dans un bloc `do $$ … $$` terminé par

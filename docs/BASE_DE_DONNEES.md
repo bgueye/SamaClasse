@@ -14,7 +14,7 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
-## Contenu au 14/11/2026 (6ème, 5ème, 3ème et Seconde S ajoutées le 06/12/2026)
+## Contenu au 14/11/2026 (6ème, 5ème, 3ème, Seconde S et Première ajoutées le 06/12/2026)
 
 | Classe | Code | Cycle | Ordre | Chapitres | Leçons | Publiées |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,9 +24,16 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 3ème | `3e` | moyen | 10 | 113 | 0 | 0 |
 | Seconde L | `2nde-L` | secondaire | 11 | 81 | 5 | 4 |
 | Seconde S | `2nde-S` | secondaire | 11 | 101, dont 57 partagés avec la Seconde L | 6 (partagées) | 6 |
+| Première L1 | `1ere-L1` | secondaire | 12 | 72 | 0 | 0 |
+| Première L2 | `1ere-L2` | secondaire | 12 | 87 | 0 | 0 |
+| Première S1 | `1ere-S1` | secondaire | 12 | 97 (pas encore de maths) | 0 | 0 |
+| Première S2 | `1ere-S2` | secondaire | 12 | 130 | 0 | 0 |
 
 Premiers programmes partagés (D42) : histoire, géographie, français,
-anglais et espagnol, « <Matière>, Seconde L et S ».
+anglais et espagnol, « <Matière>, Seconde L et S ». En Première, 162
+chapitres distincts pour quatre séries : histoire, géographie, français et
+anglais communs aux quatre, maths « L1 et L2 », sciences physiques « S1 et
+S2 ».
 
 Une classe s'ajoute à partir d'un brouillon relu par Bocar
 (`contenu/programmes/<classe>.md`) : `tool/programmes/generer_requete.dart`
