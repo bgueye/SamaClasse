@@ -92,7 +92,9 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   année ; programmes partagés entre séries (option B, migration à proposer) ;
   séries générales d'abord. Fait côté code : contenu hors connexion
   téléchargé classe par classe (`ContenuHorsLigne`, `Instantane.avecClasse`)
-  et choix de classe groupé par cycle au-delà de 3 classes
+  et choix de classe groupé par cycle au-delà de 3 classes, puis au lycée
+  par type d'enseignement (onglets « Général | Franco-arabe ») et par série
+  (colonnes `classes.filiere` et `classes.serie`, D43)
   (`lib/features/accueil/choix_classe.dart`). cursus complet en base le
   06/12/2026 : 14 classes de la 6ème à la Terminale (séries L1, L2, S1, S2
   au lycée), 11 matières dont la philosophie (brouillons `contenu/programmes/`, requêtes produites par
@@ -110,7 +112,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 602/602, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 608/608, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).
@@ -132,10 +134,10 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 18 migrations, de `schema_programme_lecons` à `chapitres_sans_classe`
+- Base : 19 migrations, de `schema_programme_lecons` à `classes_filiere_serie`
   (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
   la classe d'un chapitre se lit par son programme ; `chapitres.classe_id`
-  retiré le 06/12/2026).
+  retiré le 06/12/2026 ; D43 : `classes.filiere` et `classes.serie`).
   Bocar est rédacteur et validateur. Conseiller de sécurité, attendu : les
   fonctions `security definer` appelables par `authenticated` (contrôles
   faits dans les fonctions), `signaler_erreur` appelable par `anon`

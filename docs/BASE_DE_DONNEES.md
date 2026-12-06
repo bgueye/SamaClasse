@@ -94,6 +94,8 @@ lecons ─< points_leves                   (phase 4, D25)
 | `libelle` | text | affiché : « 4ème », « Seconde L » |
 | `cycle` | text | `elementaire`, `moyen` ou `secondaire` (contrainte CHECK) |
 | `ordre` | smallint | ordre du cursus |
+| `filiere` | text, défaut `generale` | `generale`, `franco_arabe` ou `technique` (contrainte CHECK) : onglets du choix de classe (D43) |
+| `serie` | text, facultatif | « L », « S » au lycée (texte libre, pour les séries techniques à venir), vide au collège (D43) |
 
 ### `matieres`
 `id` smallint identité, `slug` text unique, `nom` text.
@@ -409,7 +411,7 @@ publié de chaque classe ouverte sur le téléphone
 
 ```dart
 // classes, dans l'ordre du cursus ; séries d'une même année par libellé (D40)
-from('classes').select('id, code, libelle, cycle, ordre').order('ordre').order('libelle');
+from('classes').select('id, code, libelle, cycle, ordre, filiere, serie').order('ordre').order('libelle');
 
 // contenu d'une classe : ses programmes (D42), puis trois requêtes ensemble
 from('classes_programmes').select('programme_id').eq('classe_id', classeId);

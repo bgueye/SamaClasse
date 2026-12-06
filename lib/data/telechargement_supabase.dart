@@ -55,7 +55,7 @@ class TelechargementSupabase implements SourceContenu {
       // Second tri par libellé : les séries d'une même année ont le même
       // `ordre` (D40) ; sans lui, leur ordre d'affichage changerait d'une
       // synchronisation à l'autre.
-      _db.from('classes').select('id, code, libelle, cycle, ordre').order('ordre').order('libelle');
+      _db.from('classes').select('id, code, libelle, cycle, ordre, filiere, serie').order('ordre').order('libelle');
 
   @override
   Future<Instantane> telechargerClasse(int classeId) async {

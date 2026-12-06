@@ -6,6 +6,22 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D43. Choix de classe rangé par type d'enseignement, puis par série
+*Bocar, 06/12/2026.*
+Avec les séries franco-arabes (22 classes), la fenêtre « Choisis ta
+classe » rangée par année devenait trop longue et mêlait les types. Deux
+colonnes s'ajoutent à `classes` : `filiere` (`generale`, `franco_arabe`,
+`technique`, défaut `generale`) et `serie` (« L », « S », texte libre pour
+les futures séries techniques, vide au collège). Migration
+`classes_filiere_serie`, sans effet sur les règles RLS. Dans la fenêtre,
+le collège reste en haut ; le lycée a des onglets « Général |
+Franco-arabe » (seulement s'il y a plusieurs types), ouverts sur le type de
+la classe actuelle, puis une section par série (« Série L », « Série S »)
+et une ligne par année. Rangement choisi parmi trois maquettes (onglets,
+liste continue, étapes successives). Une copie hors connexion d'avant la
+migration retombe sur « générale, sans série ». Logique pure :
+`regrouperClasses` (`lib/features/accueil/choix_classe.dart`).
+
 ### D42. Programmes partagés entre séries (option B), transition en deux temps
 *Bocar, 06/12/2026.*
 Un programme (liste de chapitres d'une matière) est rangé une seule fois

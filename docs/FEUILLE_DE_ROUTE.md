@@ -432,6 +432,9 @@ générales d'abord.
      (sans espagnol), de L1, S1 et S2. Reste : arabe et éducation
      islamique (sans source), puis les séries techniques (STEG, STIDD,
      S3, F6 ; aucun programme officiel en ligne).
+   - ~~Choix de classe par type et par série~~ (D43, 06/12/2026) :
+     colonnes `classes.filiere` et `classes.serie` ; onglets « Général |
+     Franco-arabe » au lycée, puis « Série L », « Série S ».
    - **Correction du 06/12/2026** : 12 chapitres « Cultures et
      civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
      5ème). Les pages de langues de Nomad avertissent qu'elles proposent

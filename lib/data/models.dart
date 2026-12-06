@@ -90,6 +90,8 @@ class Classe {
     required this.libelle,
     required this.cycle,
     required this.ordre,
+    this.filiere = 'generale',
+    this.serie,
   });
 
   final int id;
@@ -98,12 +100,24 @@ class Classe {
   final String cycle;
   final int ordre;
 
+  /// Type d'enseignement : `generale`, `franco_arabe` ou `technique` (D43).
+  /// Sert aux onglets de la fenêtre « Choisis ta classe ».
+  final String filiere;
+
+  /// Série du lycée (« L », « S »…), `null` au collège (D43).
+  final String? serie;
+
+  // `filiere` et `serie` peuvent manquer dans une copie hors connexion
+  // enregistrée avant la migration `classes_filiere_serie` : on retombe
+  // alors sur « générale, sans série », le rangement d'avant.
   factory Classe.fromJson(Map<String, dynamic> json) => Classe(
         id: _entier(json['id']),
         code: json['code'] as String,
         libelle: json['libelle'] as String,
         cycle: json['cycle'] as String,
         ordre: _entier(json['ordre']),
+        filiere: json['filiere'] as String? ?? 'generale',
+        serie: json['serie'] as String?,
       );
 }
 

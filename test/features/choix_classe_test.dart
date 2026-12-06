@@ -1,6 +1,7 @@
 // Choix de la classe à l'accueil avec tout le cursus (D40) : regroupement
-// par cycle et par année (logique pure), puis bouton et fenêtre de choix
-// dans la vraie application, sur téléphone à 200 % et sur le web large.
+// par cycle, type d'enseignement, série et année (logique pure, D43), puis
+// bouton, fenêtre et onglets dans la vraie application, sur téléphone à
+// 200 % et sur le web large.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,11 +10,15 @@ import 'package:samaclasse/features/accueil/choix_classe.dart';
 
 import '../outils/faux_depot.dart';
 
-Classe _classe(int id, String libelle, String cycle, int ordre) =>
-    Classe(id: id, code: 'c$id', libelle: libelle, cycle: cycle, ordre: ordre);
+Classe _classe(int id, String libelle, String cycle, int ordre, {String filiere = 'generale', String? serie}) =>
+    Classe(id: id, code: 'c$id', libelle: libelle, cycle: cycle, ordre: ordre, filiere: filiere, serie: serie);
 
-Map<String, Object?> _ligne(int id, String libelle, String cycle, int ordre) =>
-    {'id': id, 'code': 'c$id', 'libelle': libelle, 'cycle': cycle, 'ordre': ordre};
+Map<String, Object?> _ligne(int id, String libelle, String cycle, int ordre,
+        {String filiere = 'generale', String? serie}) =>
+    {'id': id, 'code': 'c$id', 'libelle': libelle, 'cycle': cycle, 'ordre': ordre, 'filiere': filiere, 'serie': serie};
+
+/// Les libellés d'un groupe de série, année par année.
+List<List<String>> _annees(GroupeSerie s) => [for (final a in s.annees) a.map((c) => c.libelle).toList()];
 
 /// Le jeu enregistré (4ème = 1, Seconde L = 2) avec d'autres classes du
 /// cursus, triées comme le serveur (ordre puis libellé). Les classes
@@ -25,50 +30,113 @@ Map<String, dynamic> _cursus() => {
         _ligne(11, '5ème', 'moyen', 8),
         _ligne(1, '4ème', 'moyen', 9),
         _ligne(12, '3ème', 'moyen', 10),
-        _ligne(2, 'Seconde L', 'secondaire', 11),
-        _ligne(13, 'Seconde S', 'secondaire', 11),
-        _ligne(14, 'Première L1', 'secondaire', 12),
-        _ligne(15, 'Première S1', 'secondaire', 12),
-        _ligne(16, 'Terminale L1', 'secondaire', 13),
-        _ligne(17, 'Terminale S1', 'secondaire', 13),
+        _ligne(2, 'Seconde L', 'secondaire', 11, serie: 'L'),
+        _ligne(18, 'Seconde L-AR', 'secondaire', 11, filiere: 'franco_arabe', serie: 'L'),
+        _ligne(13, 'Seconde S', 'secondaire', 11, serie: 'S'),
+        _ligne(14, 'Première L1', 'secondaire', 12, serie: 'L'),
+        _ligne(15, 'Première S1', 'secondaire', 12, serie: 'S'),
+        _ligne(19, 'Première S1A', 'secondaire', 12, filiere: 'franco_arabe', serie: 'S'),
+        _ligne(16, 'Terminale L1', 'secondaire', 13, serie: 'L'),
+        _ligne(17, 'Terminale S1', 'secondaire', 13, serie: 'S'),
       ],
     };
 
 void main() {
   group('regrouperClasses', () {
-    test('par cycle puis par année, dans l’ordre reçu', () {
+    test('collège : un seul type, sans série, par année', () {
       final groupes = regrouperClasses([
         _classe(1, '4ème', 'moyen', 9),
         _classe(12, '3ème', 'moyen', 10),
-        _classe(2, 'Seconde L', 'secondaire', 11),
-        _classe(13, 'Seconde S', 'secondaire', 11),
-        _classe(14, 'Première L1', 'secondaire', 12),
       ]);
-      expect(groupes.map((g) => g.titre), ['Collège', 'Lycée']);
-      expect(groupes[0].annees.map((a) => a.map((c) => c.libelle).toList()), [
+      final college = groupes.single;
+      expect(college.titre, 'Collège');
+      expect(college.filieres.single.filiere, 'generale');
+      expect(college.filieres.single.series.single.titre, isNull);
+      expect(_annees(college.filieres.single.series.single), [
         ['4ème'],
         ['3ème'],
       ]);
-      expect(groupes[1].annees.map((a) => a.map((c) => c.libelle).toList()), [
-        ['Seconde L', 'Seconde S'],
-        ['Première L1'],
-      ]);
     });
 
-    test('deux séries de même année regroupées même si elles ne se suivent pas', () {
+    test('lycée : par type, puis série, puis année', () {
       final groupes = regrouperClasses([
-        _classe(2, 'Seconde L', 'secondaire', 11),
-        _classe(14, 'Première L1', 'secondaire', 12),
-        _classe(13, 'Seconde S', 'secondaire', 11),
+        _classe(1, '4ème', 'moyen', 9),
+        _classe(2, 'Seconde L', 'secondaire', 11, serie: 'L'),
+        _classe(18, 'Seconde L-AR', 'secondaire', 11, filiere: 'franco_arabe', serie: 'L'),
+        _classe(13, 'Seconde S', 'secondaire', 11, serie: 'S'),
+        _classe(20, 'Première L-AR', 'secondaire', 12, filiere: 'franco_arabe', serie: 'L'),
+        _classe(14, 'Première L1', 'secondaire', 12, serie: 'L'),
+        _classe(21, 'Première L2', 'secondaire', 12, serie: 'L'),
+        _classe(15, 'Première S1', 'secondaire', 12, serie: 'S'),
       ]);
-      expect(groupes.single.annees.first.map((c) => c.libelle), ['Seconde L', 'Seconde S']);
+      expect(groupes.map((g) => g.titre), ['Collège', 'Lycée']);
+      final lycee = groupes[1];
+      expect(lycee.filieres.map((f) => f.titre), ['Général', 'Franco-arabe']);
+      final general = lycee.filieres[0];
+      expect(general.series.map((s) => s.titre), ['Série L', 'Série S']);
+      expect(_annees(general.series[0]), [
+        ['Seconde L'],
+        ['Première L1', 'Première L2'],
+      ]);
+      expect(_annees(general.series[1]), [
+        ['Seconde S'],
+        ['Première S1'],
+      ]);
+      expect(_annees(lycee.filieres[1].series.single), [
+        ['Seconde L-AR'],
+        ['Première L-AR'],
+      ]);
     });
 
-    test('noms des cycles', () {
+    test('le général passe toujours en premier, même arrivé après', () {
+      final groupes = regrouperClasses([
+        _classe(18, 'Seconde L-AR', 'secondaire', 11, filiere: 'franco_arabe', serie: 'L'),
+        _classe(30, 'Seconde STEG', 'secondaire', 11, filiere: 'technique', serie: 'STEG'),
+        _classe(2, 'Seconde L', 'secondaire', 11, serie: 'L'),
+      ]);
+      expect(groupes.single.filieres.map((f) => f.filiere), ['generale', 'franco_arabe', 'technique']);
+    });
+
+    test('deux classes de même année regroupées même si elles ne se suivent pas', () {
+      final groupes = regrouperClasses([
+        _classe(14, 'Première L1', 'secondaire', 12, serie: 'L'),
+        _classe(2, 'Seconde L', 'secondaire', 11, serie: 'L'),
+        _classe(21, 'Première L2', 'secondaire', 12, serie: 'L'),
+      ]);
+      expect(_annees(groupes.single.filieres.single.series.single), [
+        ['Première L1', 'Première L2'],
+        ['Seconde L'],
+      ]);
+    });
+
+    test('onglet de départ : le type de la classe actuelle', () {
+      final lycee = regrouperClasses([
+        _classe(2, 'Seconde L', 'secondaire', 11, serie: 'L'),
+        _classe(19, 'Première S1A', 'secondaire', 12, filiere: 'franco_arabe', serie: 'S'),
+      ]).single;
+      expect(lycee.filiereDe(19), 'franco_arabe');
+      expect(lycee.filiereDe(2), 'generale');
+      // Classe d'un autre cycle : le premier type.
+      expect(lycee.filiereDe(1), 'generale');
+    });
+
+    test('copie d’avant la migration : générale, sans série', () {
+      final c = Classe.fromJson({'id': 2, 'code': '2nde-L', 'libelle': 'Seconde L', 'cycle': 'secondaire', 'ordre': 11});
+      expect(c.filiere, 'generale');
+      expect(c.serie, isNull);
+      final groupes = regrouperClasses([c]);
+      expect(groupes.single.filieres.single.series.single.titre, isNull);
+    });
+
+    test('noms des cycles et des types', () {
       expect(libelleCycle('elementaire'), 'Élémentaire');
       expect(libelleCycle('moyen'), 'Collège');
       expect(libelleCycle('secondaire'), 'Lycée');
       expect(libelleCycle('autre'), 'autre');
+      expect(libelleFiliere('generale'), 'Général');
+      expect(libelleFiliere('franco_arabe'), 'Franco-arabe');
+      expect(libelleFiliere('technique'), 'Technique');
+      expect(libelleFiliere('autre'), 'autre');
     });
 
     test('aucune classe : aucun groupe', () {
@@ -97,6 +165,12 @@ void main() {
       expect(find.text('Choisis ta classe'), findsOneWidget);
       expect(find.text('COLLÈGE'), findsOneWidget);
       expect(find.text('LYCÉE'), findsOneWidget);
+      // Le lycée s'ouvre sur l'onglet « Général », rangé par série.
+      expect(find.text('Général'), findsOneWidget);
+      expect(find.text('Franco-arabe'), findsOneWidget);
+      expect(find.text('Série L'), findsOneWidget);
+      expect(find.text('Série S'), findsOneWidget);
+      expect(find.text('Seconde L-AR'), findsNothing);
       // La classe actuelle est cochée (pas seulement colorée).
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
 
@@ -106,6 +180,36 @@ void main() {
       expect(find.text('Tes matières en Seconde L'), findsOneWidget);
       expect(find.text('Économie'), findsOneWidget);
       expect(preferences.classe, 2);
+    });
+
+    testWidgets('onglet « Franco-arabe » : ses séries, choix retenu', (tester) async {
+      final preferences = FaussesPreferences(classe: 1);
+      await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Changer de classe'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Franco-arabe'));
+      await tester.pumpAndSettle();
+      expect(find.text('Seconde L-AR'), findsOneWidget);
+      expect(find.text('Première S1A'), findsOneWidget);
+      expect(find.text('Seconde L'), findsNothing);
+      // Le collège ne change pas d'un onglet à l'autre.
+      expect(find.text('4ème'), findsOneWidget);
+
+      await tester.tap(find.text('Première S1A'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tes matières en Première S1A'), findsOneWidget);
+      expect(preferences.classe, 19);
+    });
+
+    testWidgets('classe franco-arabe actuelle : la fenêtre s’ouvre sur son onglet', (tester) async {
+      await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: FaussesPreferences(classe: 19));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Changer de classe'));
+      await tester.pumpAndSettle();
+      expect(find.text('Seconde L-AR'), findsOneWidget);
+      expect(find.text('Seconde L'), findsNothing);
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
     testWidgets('fermer la fenêtre sans choisir ne change rien', (tester) async {
@@ -132,6 +236,15 @@ void main() {
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: FaussesPreferences(classe: 1), echelleTexte: 2);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Changer de classe'));
+      await tester.pumpAndSettle();
+      // Les onglets tiennent à 200 % et restent utilisables.
+      await tester.ensureVisible(find.text('Franco-arabe'));
+      await tester.tap(find.text('Franco-arabe'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Première S1A'), 100, scrollable: find.byType(Scrollable).last);
+      expect(find.text('Première S1A'), findsOneWidget);
+      await tester.ensureVisible(find.text('Général'));
+      await tester.tap(find.text('Général'));
       await tester.pumpAndSettle();
       // La fenêtre défile : la dernière classe est atteignable.
       await tester.scrollUntilVisible(find.text('Terminale S1'), 100, scrollable: find.byType(Scrollable).last);
