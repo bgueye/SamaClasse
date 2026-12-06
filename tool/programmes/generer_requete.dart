@@ -12,8 +12,13 @@
 //
 // Ce que le brouillon doit contenir :
 //   - une section par matière : `## <Nom de la matière> : N chapitres, `<statut>` (<Source>)`
-//     où <Source> est `ADEM` ou `Nomad` (voir `_sourcesConnues`) ;
+//     où <Source> est un mot-clé de `_sourcesConnues` ou `Nomad` (source nouvelle) ;
 //   - sous chaque section, un tableau `| N° | Partie | Titre |` ;
+//   - pour une matière dont le programme est celui d'une autre classe (D42) :
+//     `## <Nom de la matière> : partagé avec « <Libellé de l'autre classe> »`.
+//     Le programme existant « <Matière>, <autre> » est renommé (« <Matière>,
+//     Seconde L et S ») et relié à la nouvelle classe ; ses chapitres et ses
+//     leçons servent alors aux deux classes ;
 //   - pour une source nouvelle, une ligne
 //     `Nouvelle source : « <libellé> » (<url>), fiabilité « <fiabilité> »`.
 //
@@ -23,7 +28,25 @@
 import 'dart:io';
 
 /// Sources déjà en base, désignées par leur mot-clé dans les titres de section.
-const _sourcesConnues = {'ADEM': 'ADEM-Dakar (MEN/AFD)'};
+const _sourcesConnues = {
+  'ADEM': 'ADEM-Dakar (MEN/AFD)',
+  'Sunudaara': 'Sunudaara',
+  'SVT 2016': 'Programme SVT 2nd cycle 2016-2017',
+};
+
+/// Libellé d'un programme partagé par deux classes : « Seconde L » et
+/// « Seconde S » donnent « Seconde L et S » (mots communs en tête mis en
+/// facteur), « 4ème » et « 3ème » donnent « 4ème et 3ème ».
+String libelleCommun(String a, String b) {
+  final ma = a.split(' '), mb = b.split(' ');
+  var n = 0;
+  while (n < ma.length - 1 && n < mb.length - 1 && ma[n] == mb[n]) {
+    n++;
+  }
+  final commun = ma.take(n).join(' ');
+  final finA = ma.skip(n).join(' '), finB = mb.skip(n).join(' ');
+  return commun.isEmpty ? '$finA et $finB' : '$commun $finA et $finB';
+}
 
 /// Matières connues en base (nom affiché → slug), pour refuser une faute
 /// de frappe dans un titre de section plutôt que créer une matière fantôme.
@@ -88,7 +111,9 @@ void main(List<String> args) {
   final sources = {..._sourcesConnues, 'Nomad': ?sourceLibelle};
 
   // Sections et tableaux.
-  final titreSection = RegExp(r'^## (.+?) : (\d+) chapitres, `(\w+)` \((\w+)\)');
+  final titreSection = RegExp(r'^## (.+?) : (\d+) chapitres, `(\w+)` \((.+?)\)');
+  final sectionPartagee = RegExp(r'^## (.+?) : partagé avec « (.+?) »');
+  final partages = <(String, String)>[]; // (matière, classe qui a déjà le programme)
   final ligneTableau = RegExp(r'^\| (\d+) \| (.+?) \| (.+?) \|$');
   final sections = <Section>[];
   for (final ligne in lignes) {
@@ -101,6 +126,13 @@ void main(List<String> args) {
       final source = sources[s.group(4)!];
       if (source == null) throw FormatException('Source inconnue : ${s.group(4)}');
       sections.add(Section(matiere, int.parse(s.group(2)!), statut, source));
+      continue;
+    }
+    final sp = sectionPartagee.firstMatch(ligne);
+    if (sp != null) {
+      if (!_matieres.containsKey(sp.group(1)!)) throw FormatException('Matière inconnue : ${sp.group(1)}');
+      partages.add((sp.group(1)!, sp.group(2)!));
+      sections.add(Section('', 0, '', '')); // ferme la section en cours
       continue;
     }
     if (ligne.startsWith('## ')) {
@@ -131,7 +163,8 @@ void main(List<String> args) {
   final b = StringBuffer()
     ..writeln('-- Ajout de la classe « $libelle » et de son programme (D40, D42).')
     ..writeln('-- Généré par tool/programmes/generer_requete.dart depuis ${args[0]}.')
-    ..writeln('-- ${utiles.length} matières, ${utiles.fold<int>(0, (n, s) => n + s.chapitres.length)} chapitres.')
+    ..writeln('-- ${utiles.length} matières propres, ${utiles.fold<int>(0, (n, s) => n + s.chapitres.length)} chapitres ; '
+        '${partages.length} programmes partagés.')
     ..writeln();
   if (sourceLibelle != null) {
     b
@@ -143,6 +176,7 @@ void main(List<String> args) {
     ..writeln('insert into public.classes (code, libelle, cycle, ordre)')
     ..writeln("values (${sql(options['code']!)}, ${sql(libelle)}, ${sql(options['cycle']!)}, ${int.parse(options['ordre']!)});")
     ..writeln()
+    ..writeln(_partages(partages, libelle, options['code']!))
     ..writeln('-- Un programme par matière, propre à cette classe : « <Matière>, $libelle ».')
     ..writeln('insert into public.programmes (matiere_id, libelle)')
     ..writeln("select m.id, m.nom || ', ' || ${sql(libelle)} from public.matieres m")
@@ -172,4 +206,24 @@ void main(List<String> args) {
     ..writeln('join public.programmes p on p.libelle = v.programme')
     ..writeln('join public.sources s on s.libelle = v.source;');
   stdout.write(b);
+}
+
+/// Programmes partagés (D42) : renommage du programme existant et lien
+/// avec la nouvelle classe. Le renommage vérifie l'ancien libellé exact :
+/// une faute de frappe ne renomme rien, et le lien qui suit échoue alors
+/// (aucune ligne trouvée), ce que le contrôle après essai fait apparaître.
+String _partages(List<(String, String)> partages, String libelle, String code) {
+  if (partages.isEmpty) return '';
+  final b = StringBuffer()..writeln('-- Programmes partagés avec une autre classe (D42).');
+  for (final (matiere, autre) in partages) {
+    final ancien = '$matiere, $autre';
+    final nouveau = '$matiere, ${libelleCommun(autre, libelle)}';
+    b
+      ..writeln('update public.programmes set libelle = ${sql(nouveau)} where libelle = ${sql(ancien)};')
+      ..writeln('insert into public.classes_programmes (classe_id, matiere_id, programme_id)')
+      ..writeln('select c.id, p.matiere_id, p.id from public.classes c')
+      ..writeln('join public.programmes p on p.libelle = ${sql(nouveau)}')
+      ..writeln('where c.code = ${sql(code)};');
+  }
+  return b.toString();
 }

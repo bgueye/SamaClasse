@@ -381,6 +381,12 @@ générales d'abord.
      Nomad Education, `a_valider`). Brouillon validé :
      `contenu/programmes/3eme.md`. Éducation civique : aucune source
      trouvée, pas de programme pour l'instant.
+   - ~~Seconde S~~ : en base le 06/12/2026 (brouillon validé
+     `contenu/programmes/seconde_s.md`). Premiers programmes partagés avec
+     la Seconde L : histoire, géographie, français, anglais, espagnol (57
+     chapitres, 6 leçons publiées qui servent aux deux séries). Propres à
+     la S : SVT (10 chapitres, programme officiel 2016), mathématiques (13)
+     et sciences physiques (21), d'après Sunudaara, `a_valider`.
 4. Puis les séries franco-arabes (LA, S1A, S2A), L′1, S3, S4, S5 et
    techniques (F6, STEG, STIDD).
 5. Couleur de protège-cahier pour chaque nouvelle matière

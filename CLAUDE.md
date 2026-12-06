@@ -93,9 +93,11 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   séries générales d'abord. Fait côté code : contenu hors connexion
   téléchargé classe par classe (`ContenuHorsLigne`, `Instantane.avecClasse`)
   et choix de classe groupé par cycle au-delà de 3 classes
-  (`lib/features/accueil/choix_classe.dart`). 3ème en base le 06/12/2026
-  (117 chapitres, brouillon `contenu/programmes/3eme.md`, requête produite
-  par `tool/programmes/generer_requete.dart`). Détail :
+  (`lib/features/accueil/choix_classe.dart`). 3ème et Seconde S en base
+  le 06/12/2026 (brouillons `contenu/programmes/`, requêtes produites par
+  `tool/programmes/generer_requete.dart`) ; la Seconde S partage avec la
+  Seconde L l'histoire, la géographie, le français, l'anglais et
+  l'espagnol. Avec 4 classes, l'accueil affiche « Changer de classe ». Détail :
   `docs/FEUILLE_DE_ROUTE.md`, phase 6.
 - **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées
