@@ -10,6 +10,7 @@ Le SQL de référence est dans `supabase/migrations/` :
 | --- | --- | --- |
 | 20261112123201 | `schema_programme_lecons` | énumérations, tables, trigger `updated_at`, RLS |
 | 20261112133342 | `vue_matieres_par_classe` | vue des compteurs, index |
+| 20261206144406 | `chapitres_sans_classe` | fin de la transition D42 : retrait de `chapitres.classe_id` |
 | 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
@@ -86,7 +87,6 @@ plusieurs classes.
 | --- | --- | --- |
 | `id` | bigint identité | |
 | `programme_id` | → (`programmes.id`, `matiere_id`), on delete restrict | D42 ; la matière du chapitre est celle de son programme |
-| `classe_id` | → `classes`, **facultatif, obsolète** | transition D42 : rempli pour les chapitres d'un programme propre à une classe (tous ceux d'avant le 06/12/2026), vide pour un programme partagé ; retiré par une seconde migration quand la nouvelle application sera partout |
 | `matiere_id` | → `matieres`, on delete restrict | |
 | `numero` | smallint | unique par programme ; ordre du programme |
 | `titre` | text | |

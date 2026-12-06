@@ -17,7 +17,9 @@ ne sont donc écrits, validés et corrigés qu'une fois. Migration
 devient un programme ; `matieres_par_classe` garde ses colonnes. Transition
 en deux temps : `chapitres.classe_id` reste (facultatif, obsolète) pour que
 l'application déjà installée et le site actuel continuent de marcher ; une
-seconde migration le retirera quand la nouvelle application sera partout.
+seconde migration le retirera quand la nouvelle application sera partout :
+fait le 06/12/2026 (migration `chapitres_sans_classe`, après la mise à
+jour du site et du téléphone de Bocar).
 Pour une leçon partagée, l'application affiche la classe consultée par
 l'élève ; le suivi des parents filtre les leçons par identifiant de classe.
 Règles RLS : lecture publique des deux tables, aucune écriture hors SQL.

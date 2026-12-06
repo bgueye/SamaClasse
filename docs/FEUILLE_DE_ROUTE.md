@@ -368,9 +368,9 @@ générales d'abord.
    `chapitres_index_programme`. ~~Côté code~~, fait le 06/12/2026 :
    téléchargement par programme, classe consultée affichée pour une leçon
    partagée, suivi filtré par identifiant de classe, « Leçons à vérifier »
-   avec le libellé du programme. Reste : publier la nouvelle version (site
-   et téléphone), puis la seconde migration qui retire
-   `chapitres.classe_id`.
+   avec le libellé du programme. ~~Seconde migration~~
+   `chapitres_sans_classe` appliquée le 06/12/2026 : `chapitres.classe_id`
+   retiré, transition terminée.
 3. **Séries générales** : 6ème, 5ème, 3ème, Seconde S, Première et
    Terminale L1, L2, S1, S2 ; chapitres tirés des programmes de l'Office du
    Bac (lycée) et des fascicules ADEM (collège), statut `a_valider`, source

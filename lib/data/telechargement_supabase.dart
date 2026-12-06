@@ -15,7 +15,7 @@
 // ceux de ses programmes (`classes_programmes`) : un même chapitre peut
 // servir à plusieurs séries. Chaque ligne de chapitre reçoit ici le
 // `classe_id` de la classe téléchargée, pour que la copie locale continue de
-// ranger le contenu par classe (`chapitres.classe_id` en base est obsolète).
+// ranger le contenu par classe (`chapitres.classe_id` a été retiré de la base, D42).
 //
 // Limite : PostgREST renvoie au plus 1 000 lignes par requête (réglage par
 // défaut de Supabase). Par classe, on reste loin en dessous (une centaine de
