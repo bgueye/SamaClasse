@@ -349,6 +349,33 @@ téléphone sauf mention :
   `3.0.0-dev` seulement au 13/11/2026) : suivre le guide de migration
   officiel ; le code utilise déjà `publishableKey`.
 
+## Phase 6 : tout le cursus (D40, D41) : commencée le 06/12/2026
+
+Décisions de Bocar du 06/12/2026 : toutes les classes (6ème à Terminale) et
+toutes les séries ; séries d'une même année au même `ordre` (D40) ;
+programmes tirés des documents officiels et parascolaires ; programmes
+communs à plusieurs séries rangés une seule fois (option B : table
+`programmes` et liens classe ↔ programme, migration à proposer) ; séries
+générales d'abord.
+
+1. ~~Choix de classe groupé par cycle et téléchargement classe par classe~~ :
+   fait le 06/12/2026 côté code (D41). À essayer sur le téléphone
+   (première ouverture d'une classe, mode avion, lien vers une leçon d'une
+   autre classe).
+2. **Programmes partagés (option B)** : proposer la migration (tables,
+   règles RLS en lecture publique, vue `matieres_par_classe`, requêtes de
+   téléchargement), attendre l'accord de Bocar.
+3. **Séries générales** : 6ème, 5ème, 3ème, Seconde S, Première et
+   Terminale L1, L2, S1, S2 ; chapitres tirés des programmes de l'Office du
+   Bac (lycée) et des fascicules ADEM (collège), statut `a_valider`, source
+   citée ; une classe à la fois, avec l'accord de Bocar.
+4. Puis les séries franco-arabes (LA, S1A, S2A), L′1, S3, S4, S5 et
+   techniques (F6, STEG, STIDD).
+5. Couleur de protège-cahier pour chaque nouvelle matière
+   (`lib/core/theme/matieres.dart`).
+6. Public de moins de 13 ans (6ème, 5ème) : lié à la décision « tranches
+   d'âge » de la fiche Google Play (`PLAY_STORE.md`).
+
 ---
 
 ## Décisions ouvertes : récapitulatif
@@ -363,5 +390,5 @@ téléphone sauf mention :
 | 6 | ~~Enregistrement hors connexion des résultats~~ : tranché (D24, gardés puis envoyés) | 3 |
 | 7 | ~~Historique des points levés~~ : tranché (D25, table d'historique) | 4 |
 | 8 | ~~Identifiant Android, hébergement web~~ : tranché (D28 `sn.samaclasse.app`, D29 Cloudflare Pages) ; domaine `samaclasse.app` (D27) | 5 |
-| 9 | `ordre` des séries d'une même année (Seconde S / L) | à l'ajout de nouvelles classes |
+| 9 | ~~`ordre` des séries d'une même année (Seconde S / L)~~ : tranché (D40, même `ordre`, départagées par le libellé) | à l'ajout de nouvelles classes |
 | 10 | ~~Police de secours pour les symboles absents d'Atkinson et de Playwrite (→, ℝ)~~ : tranché (D17) | 1 |

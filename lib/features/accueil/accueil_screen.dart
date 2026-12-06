@@ -10,6 +10,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/composants.dart';
 import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
+import 'choix_classe.dart';
 
 /// Accueil élève : choix de la classe, reprise de la dernière leçon,
 /// liste des matières avec leurs compteurs.
@@ -206,13 +207,8 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
             Text('Bonjour ${_enfant!.prenom} !', style: Styles.cahier(taille: 20)),
           ],
           const SizedBox(height: 18),
-          if (classes.length > 1)
-            ControleSegmente<int>(
-              libelleGroupe: 'Choisir la classe',
-              options: [for (final c in classes) (c.id, c.libelle)],
-              valeur: _classeId,
-              onChanged: _choisirClasse,
-            ),
+          // Segments pour 2 ou 3 classes, bouton et fenêtre au-delà (D40).
+          if (classes.length > 1) ChoixClasse(classes: classes, classeId: _classeId, onChanged: _choisirClasse),
         ],
       ),
     );

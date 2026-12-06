@@ -22,6 +22,14 @@ Instantane _avecUneLeconDePlus() {
   return contenu;
 }
 
+/// Le contenu réel avec une leçon publiée en Seconde L (id 77, chapitre 112
+/// de la classe 2) : le jeu enregistré n'a de leçon qu'en 4ème.
+Instantane _avecUneLeconDeSeconde() {
+  final contenu = instantaneReel();
+  contenu.leconsBrutes.add({...contenu.leconsBrutes.first, 'id': 77, 'chapitre_id': 112, 'titre': 'Leçon de Seconde L'});
+  return contenu;
+}
+
 ContenuHorsLigne _contenu(FausseSource source, FauxStockage stockage, {DateTime? maintenant}) =>
     ContenuHorsLigne(source: source, stockage: stockage, horloge: () => maintenant ?? _mardi);
 
@@ -108,7 +116,135 @@ void main() {
       final c = contenu.lecon(1);
       source.attente!.complete();
       await Future.wait([a, b, c]);
+      // Une seule liste des classes, et la classe 1 une seule fois, bien que
+      // les matières et la leçon l'aient demandée chacune de leur côté.
       expect(source.telechargements, 1);
+      expect(source.classesTelechargees, {1: 1});
+    });
+  });
+
+  group('classe par classe (D41)', () {
+    test('la liste des classes seule, puis le contenu de la classe ouverte', () async {
+      final source = FausseSource();
+      final stockage = FauxStockage();
+      final contenu = _contenu(source, stockage);
+
+      expect(await contenu.classes(), hasLength(2));
+      expect(source.classesTelechargees, isEmpty);
+
+      expect(await contenu.matieres(1), isNotEmpty);
+      expect(await contenu.chapitres(classeId: 1, matiereId: 2), hasLength(12));
+      // La Seconde L n'a pas été ouverte : rien de téléchargé pour elle.
+      expect(source.classesTelechargees, {1: 1});
+      final enregistree = (await stockage.lire())!.contenu;
+      expect(enregistree.classesTelechargees, [1]);
+      expect(enregistree.matieres(2), isEmpty);
+    });
+
+    test('une classe gardée est remise à jour à chaque synchronisation, pas les autres', () async {
+      final source = FausseSource();
+      final contenu = _contenu(source, FauxStockage());
+      await contenu.matieres(1);
+
+      await contenu.actualiser();
+      expect(source.telechargements, 2);
+      expect(source.classesTelechargees, {1: 2});
+    });
+
+    test('classe jamais ouverte, sans réseau : erreur, puis « Réessayer » fonctionne', () async {
+      final copie = instantaneReel().pourClasse(1).avecClasses(instantaneReel().classesBrutes);
+      final source = FausseSource()..enPanne = true;
+      final contenu = _contenu(source, FauxStockage(_copieDuLundi(copie)));
+
+      // La classe gardée s'affiche sans réseau…
+      expect(await contenu.matieres(1), isNotEmpty);
+      // … l'autre ne peut pas.
+      await expectLater(contenu.matieres(2), throwsA(isA<Exception>()));
+
+      source.enPanne = false;
+      expect(await contenu.matieres(2), isNotEmpty);
+    });
+
+    test('lien vers une leçon d’une classe pas encore ouverte : la classe est téléchargée', () async {
+      final serveur = _avecUneLeconDeSeconde();
+      // La copie n'a que la 4ème : la leçon 77 (Seconde L) n'y est pas.
+      final copie = serveur.pourClasse(1).avecClasses(serveur.classesBrutes);
+      final source = FausseSource(serveur)..attente = Completer<void>();
+      final contenu = _contenu(source, FauxStockage(_copieDuLundi(copie)));
+
+      final lecon = contenu.lecon(77);
+      source.attente!.complete();
+      expect((await lecon)?.titre, 'Leçon de Seconde L');
+      expect(source.classesTelechargees[2], 1);
+      expect((await contenu.matieres(2)), isNotEmpty);
+    });
+
+    test('leçon publiée après la dernière synchronisation, classe déjà gardée : synchronisation puis leçon', () async {
+      final source = FausseSource(_avecUneLeconDePlus())..attente = Completer<void>();
+      final contenu = _contenu(source, FauxStockage(_copieDuLundi()));
+      await contenu.demarrer(); // la synchronisation d'arrière-plan attend
+      final lecon = contenu.lecon(99);
+      source.attente!.complete();
+      expect((await lecon)?.titre, 'Leçon toute neuve');
+    });
+
+    test('leçon inconnue du serveur : null, sans rien télécharger', () async {
+      final source = FausseSource();
+      final contenu = _contenu(source, FauxStockage(_copieDuLundi()));
+      expect(await contenu.lecon(12345), isNull);
+      expect(source.recherchesDeLecon, 1);
+    });
+
+    test('suivi : les classes des enfants sont téléchargées avant de lister les leçons', () async {
+      final serveur = _avecUneLeconDeSeconde();
+      final copie = serveur.pourClasse(1).avecClasses(serveur.classesBrutes);
+      final contenu = _contenu(FausseSource(serveur), FauxStockage(_copieDuLundi(copie)));
+
+      // Copie de 4ème seulement : pas la leçon de Seconde L…
+      expect((await contenu.lecons()).map((l) => l.id), isNot(contains(77)));
+      // … sauf si un enfant est en Seconde L (classe 2).
+      expect((await contenu.lecons(classes: [2])).map((l) => l.id), contains(77));
+    });
+
+    test('copie d’avant D41 (sans liste des classes téléchargées) : toutes ses classes restent gardées', () async {
+      final ancienne = encoderCopie(CopieContenu(contenu: instantaneReel(), telechargeeLe: _lundi))
+          .replaceFirst(RegExp(r',"classes_telechargees":\[[0-9,]*\]'), '');
+      expect(ancienne, isNot(contains('classes_telechargees')));
+      final source = FausseSource();
+      final contenu = _contenu(source, FauxStockage(ancienne));
+
+      await contenu.classes();
+      await pumpEventQueue();
+      expect(source.classesTelechargees, {1: 1, 2: 1});
+    });
+  });
+
+  group('assemblage d’un instantané (D41)', () {
+    test('remplacer une classe ne touche pas aux autres', () {
+      final reel = instantaneReel();
+      final vide = Instantane(
+        classesBrutes: const [],
+        matieresBrutes: const [],
+        chapitresBruts: const [],
+        leconsBrutes: const [],
+        classesTelechargees: const [1],
+      );
+      final sans4e = reel.avecClasse(1, vide);
+      expect(sans4e.matieres(1), isEmpty);
+      expect(sans4e.matieres(2).length, reel.matieres(2).length);
+      expect(sans4e.lecons().length, reel.pourClasse(2).leconsBrutes.length);
+      expect(sans4e.contient(1), isTrue);
+
+      final retour = sans4e.avecClasse(1, reel.pourClasse(1));
+      expect(retour.lecons().length, reel.lecons().length);
+      expect(retour.chapitres(classeId: 1, matiereId: 2), hasLength(12));
+    });
+
+    test('pas de doublon quand une leçon revient dans le nouveau téléchargement', () {
+      final reel = instantaneReel();
+      final deuxFois = reel.avecClasse(1, reel.pourClasse(1)).avecClasse(1, reel.pourClasse(1));
+      expect(deuxFois.lecons().length, reel.lecons().length);
+      expect(deuxFois.classesTelechargees.toSet(), {1, 2});
     });
   });
 
@@ -140,8 +276,8 @@ void main() {
       final stockage = FauxStockage(_copieDuLundi());
       final contenu = _contenu(source, stockage);
 
-      expect(await contenu.lecon(99), isNull); // la copie du lundi ne l'a pas
-      await pumpEventQueue();
+      await contenu.classes(); // la copie du lundi s'affiche…
+      await pumpEventQueue(); // … puis la synchronisation apporte la leçon 99
       expect(contenu.etat.value.version, 1);
       expect(contenu.etat.value.copieDu, _mardi);
       expect((await contenu.lecon(99))?.titre, 'Leçon toute neuve');

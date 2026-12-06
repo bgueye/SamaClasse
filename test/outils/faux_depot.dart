@@ -81,11 +81,19 @@ class FauxDepot implements SamaClasseRepository {
         () => _lignes((_donnees['chapitres'] as Map?)?['$classeId-$matiereId']).map(Chapitre.fromJson).toList(),
       );
 
+  /// Le faux dépôt a toutes les classes : [classes] est seulement noté,
+  /// pour vérifier que le suivi demande bien les classes des enfants.
   @override
-  Future<List<Lecon>> lecons() => _repondre(
+  Future<List<Lecon>> lecons({Iterable<int> classes = const []}) {
+    classesDemandees.addAll(classes);
+    return _repondre(
         'lecons',
         () => [for (final l in ((_donnees['lecons'] as Map?) ?? const {}).values) Lecon.fromJson(l as Map<String, dynamic>)],
       );
+  }
+
+  /// Classes passées à [lecons] depuis la création du dépôt.
+  final classesDemandees = <int>{};
 
   /// Comme la vraie requête (`maybeSingle`) : `null` pour une leçon absente
   /// ou non publiée.
@@ -127,22 +135,55 @@ Instantane instantaneReel([Map<String, dynamic>? donnees]) {
   );
 }
 
-/// Serveur simulé pour ContenuHorsLigne : renvoie [contenu], peut tomber en
-/// panne (`enPanne`) ou faire attendre sa réponse (`attente`).
+/// Serveur simulé pour ContenuHorsLigne : sert [contenu] classe par classe
+/// (D41), comme TelechargementSupabase. Peut tomber en panne (`enPanne`) ou
+/// faire attendre ses réponses (`attente`).
 class FausseSource implements SourceContenu {
   FausseSource([Instantane? contenu]) : contenu = contenu ?? instantaneReel();
 
   Instantane contenu;
   bool enPanne = false;
   Completer<void>? attente;
+
+  /// Nombre de demandes de la liste des classes (une par synchronisation).
   int telechargements = 0;
 
-  @override
-  Future<Instantane> telechargerTout() async {
-    telechargements++;
+  /// Nombre de téléchargements par classe.
+  final classesTelechargees = <int, int>{};
+
+  /// Nombre de demandes « dans quelle classe est cette leçon ? ».
+  int recherchesDeLecon = 0;
+
+  Future<void> _attendre() async {
     if (attente != null) await attente!.future;
     if (enPanne) throw const SocketException('Pas de connexion (test)');
-    return contenu;
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> telechargerClasses() async {
+    telechargements++;
+    await _attendre();
+    return contenu.classesBrutes;
+  }
+
+  @override
+  Future<Instantane> telechargerClasse(int classeId) async {
+    classesTelechargees[classeId] = (classesTelechargees[classeId] ?? 0) + 1;
+    await _attendre();
+    return contenu.pourClasse(classeId);
+  }
+
+  @override
+  Future<int?> classeDeLecon(int leconId) async {
+    recherchesDeLecon++;
+    await _attendre();
+    for (final l in contenu.leconsBrutes) {
+      if ((l['id'] as num).toInt() != leconId) continue;
+      for (final c in contenu.chapitresBruts) {
+        if (c['id'] == l['chapitre_id']) return (c['classe_id'] as num).toInt();
+      }
+    }
+    return null;
   }
 }
 

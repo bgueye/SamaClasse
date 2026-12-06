@@ -87,13 +87,21 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   suivi. Indices en base pour les 126 exercices (brouillons dans
   `contenu/indices/`, requêtes d'écriture et de contrôle générées par
   `tool/indices/generer_requete.ps1`). Essayé sur le téléphone : bon.
+- **Phase 6, tout le cursus** commencée le 06/12/2026 (D40, D41) : toutes
+  les classes et toutes les séries, même `ordre` pour les séries d'une même
+  année ; programmes partagés entre séries (option B, migration à proposer) ;
+  séries générales d'abord. Fait côté code : contenu hors connexion
+  téléchargé classe par classe (`ContenuHorsLigne`, `Instantane.avecClasse`)
+  et choix de classe groupé par cycle au-delà de 3 classes
+  (`lib/features/accueil/choix_classe.dart`). Détail :
+  `docs/FEUILLE_DE_ROUTE.md`, phase 6.
 - **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées
   pour élèves, parents et enseignants (D35) ».
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 499/499, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 590/590, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).

@@ -146,14 +146,16 @@ class _SuiviConnecteState extends State<_SuiviConnecte> {
     // connexion) : le parent voit alors des chiffres à jour. Sans réseau,
     // l'envoi échoue en silence et le chargement ci-dessous dira l'erreur.
     await _scope.suivi.envoyer();
-    final (enfants, lectures, resultats, classes, lecons, actif) = await (
+    final (enfants, lectures, resultats, classes, actif) = await (
       _scope.compte.enfants(),
       _scope.compte.lectures(),
       _scope.compte.resultats(),
       _scope.repository.classes(),
-      _scope.repository.lecons(),
       _scope.preferences.enfantActif(),
     ).wait;
+    // Après les profils : la copie locale ne garde que les classes ouvertes
+    // sur ce téléphone (D41), celles des enfants sont téléchargées si besoin.
+    final lecons = await _scope.repository.lecons(classes: {for (final e in enfants) e.classeId});
     // Sans réseau ou en cas d'erreur, pas de crayon : rien de grave.
     _redacteur = await _scope.redaction.estRedacteur().catchError((Object _) => false);
     if (_enfantId == null || !enfants.any((e) => e.id == _enfantId)) {

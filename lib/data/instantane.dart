@@ -1,12 +1,20 @@
-// Instantané de tout le contenu publié : ce que Supabase renvoie aux quatre
-// requêtes de synchronisation, gardé tel quel (JSON brut).
+// Instantané du contenu publié gardé sur l'appareil : ce que Supabase renvoie
+// aux requêtes de synchronisation, gardé tel quel (JSON brut).
 //
 // Pourquoi du JSON brut plutôt que des modèles : il s'enregistre sans
 // conversion sur l'appareil, et les modèles se construisent avec les mêmes
 // `fromJson` que si les lignes venaient du réseau. Les règles d'ordre de
 // l'ancienne lecture directe sont conservées : le serveur trie (classes par
-// ordre, matières par nom, chapitres et leçons par numéro, exercices par
-// ordre), et le filtrage ci-dessous garde cet ordre.
+// ordre puis libellé, matières par nom, chapitres et leçons par numéro,
+// exercices par ordre), et le filtrage ci-dessous garde cet ordre.
+//
+// Depuis D41 (téléchargement classe par classe), l'instantané contient la
+// liste de **toutes** les classes, mais le contenu (matières, chapitres,
+// leçons) de **certaines** classes seulement : celles listées dans
+// `classesTelechargees`. Avec tout le cursus (une quarantaine de classes,
+// D40), télécharger tout le programme serait trop lourd pour un téléphone
+// d'entrée de gamme en 3G, et dépasserait la limite de 1 000 lignes par
+// requête de PostgREST.
 
 import 'models.dart';
 
@@ -16,18 +24,39 @@ class Instantane {
     required this.matieresBrutes,
     required this.chapitresBruts,
     required this.leconsBrutes,
-  });
+    List<int>? classesTelechargees,
+  }) : classesTelechargees = classesTelechargees ?? _classesPresentes(matieresBrutes, chapitresBruts);
 
+  /// Instantané vide : aucune classe, aucun contenu (avant le premier téléchargement).
+  factory Instantane.vide() => Instantane(
+        classesBrutes: const [],
+        matieresBrutes: const [],
+        chapitresBruts: const [],
+        leconsBrutes: const [],
+        classesTelechargees: const [],
+      );
+
+  /// Toutes les classes du cursus, triées par le serveur.
   final List<Map<String, dynamic>> classesBrutes;
 
-  /// Toutes les lignes de la vue `matieres_par_classe`, triées par nom.
+  /// Lignes de la vue `matieres_par_classe` des classes téléchargées, triées
+  /// par nom à l'intérieur de chaque classe.
   final List<Map<String, dynamic>> matieresBrutes;
 
-  /// Tous les chapitres (avec `classe_id` et `matiere_id`), triés par numéro.
+  /// Chapitres des classes téléchargées (avec `classe_id` et `matiere_id`),
+  /// triés par numéro.
   final List<Map<String, dynamic>> chapitresBruts;
 
-  /// Toutes les leçons publiées, complètes (exercices, contexte).
+  /// Leçons publiées des classes téléchargées, complètes (exercices, contexte).
   final List<Map<String, dynamic>> leconsBrutes;
+
+  /// Classes dont le contenu est présent dans cet instantané (D41). Une
+  /// classe téléchargée mais sans aucun chapitre y figure quand même : on
+  /// sait alors qu'elle est vide, au lieu de la redemander sans cesse.
+  final List<int> classesTelechargees;
+
+  /// Vrai si le contenu de la classe [classeId] est présent.
+  bool contient(int classeId) => classesTelechargees.contains(classeId);
 
   /// Copie sans aucune leçon non publiée.
   ///
@@ -55,8 +84,78 @@ class Instantane {
           },
       ],
       leconsBrutes: [for (final l in leconsBrutes) if (publiee(l)) l],
+      classesTelechargees: classesTelechargees,
     );
   }
+
+  // --- Assemblage classe par classe (D41) ---
+
+  /// Le contenu de la seule classe [classeId] (sans la liste des classes).
+  ///
+  /// Sert au serveur simulé des tests, et à vérifier qu'une classe peut être
+  /// remplacée sans toucher aux autres. Une leçon appartient à la classe de
+  /// son chapitre.
+  Instantane pourClasse(int classeId) {
+    final chapitres = [for (final c in chapitresBruts) if (_entier(c['classe_id']) == classeId) c];
+    final idsChapitres = {for (final c in chapitres) _entier(c['id'])};
+    return Instantane(
+      classesBrutes: const [],
+      matieresBrutes: [for (final m in matieresBrutes) if (_entier(m['classe_id']) == classeId) m],
+      chapitresBruts: chapitres,
+      leconsBrutes: [for (final l in leconsBrutes) if (idsChapitres.contains(_entier(l['chapitre_id']))) l],
+      classesTelechargees: [classeId],
+    );
+  }
+
+  /// Copie dont la liste des classes est remplacée par [classes] ; le
+  /// contenu déjà téléchargé est gardé.
+  Instantane avecClasses(List<Map<String, dynamic>> classes) => Instantane(
+        classesBrutes: classes,
+        matieresBrutes: matieresBrutes,
+        chapitresBruts: chapitresBruts,
+        leconsBrutes: leconsBrutes,
+        classesTelechargees: classesTelechargees,
+      );
+
+  /// Copie où le contenu de la classe [classeId] est remplacé par celui de
+  /// [partiel] (résultat d'un téléchargement de cette seule classe). Les
+  /// autres classes ne bougent pas.
+  ///
+  /// Les lignes de la classe sont retirées puis celles de [partiel] ajoutées
+  /// à la fin : chaque lecture filtre par classe, donc l'ordre du serveur à
+  /// l'intérieur d'une classe est conservé.
+  ///
+  /// Limite connue : quand un programme sera partagé entre plusieurs séries
+  /// (option B, D40), une même leçon pourra appartenir à plusieurs classes ;
+  /// cette fusion devra alors raisonner par programme et non par classe.
+  Instantane avecClasse(int classeId, Instantane partiel) {
+    final anciensChapitres = {
+      for (final c in chapitresBruts) if (_entier(c['classe_id']) == classeId) _entier(c['id']),
+    };
+    final nouvellesLecons = {for (final l in partiel.leconsBrutes) _entier(l['id'])};
+    return Instantane(
+      classesBrutes: classesBrutes,
+      matieresBrutes: [
+        for (final m in matieresBrutes) if (_entier(m['classe_id']) != classeId) m,
+        ...partiel.matieresBrutes,
+      ],
+      chapitresBruts: [
+        for (final c in chapitresBruts) if (_entier(c['classe_id']) != classeId) c,
+        ...partiel.chapitresBruts,
+      ],
+      leconsBrutes: [
+        for (final l in leconsBrutes)
+          // Retire les leçons de l'ancienne version de la classe, et toute
+          // leçon que le nouveau téléchargement apporte (pas de doublon si
+          // une leçon a changé de chapitre).
+          if (!anciensChapitres.contains(_entier(l['chapitre_id'])) && !nouvellesLecons.contains(_entier(l['id']))) l,
+        ...partiel.leconsBrutes,
+      ],
+      classesTelechargees: {...classesTelechargees, classeId}.toList(),
+    );
+  }
+
+  // --- Lecture, comme les anciennes requêtes ---
 
   List<Classe> classes() => classesBrutes.map(Classe.fromJson).toList();
 
@@ -86,19 +185,35 @@ class Instantane {
         'matieres': matieresBrutes,
         'chapitres': chapitresBruts,
         'lecons': leconsBrutes,
+        'classes_telechargees': classesTelechargees,
       };
 
   /// Relit un instantané enregistré. Lève une erreur si le format ne
   /// correspond pas (copie abîmée, ancienne version) : l'appelant l'ignore.
+  ///
+  /// Une copie d'avant D41 n'a pas `classes_telechargees` : elle contenait
+  /// tout le contenu, donc les classes présentes dans ses matières et ses
+  /// chapitres sont considérées comme téléchargées (et resteront à jour).
   factory Instantane.fromJson(Map<String, dynamic> json) => Instantane(
         classesBrutes: _lignes(json['classes']),
         matieresBrutes: _lignes(json['matieres']),
         chapitresBruts: _lignes(json['chapitres']),
         leconsBrutes: _lignes(json['lecons']),
+        classesTelechargees: json['classes_telechargees'] == null
+            ? null
+            : [for (final v in json['classes_telechargees'] as List) _entier(v)],
       );
 
   static List<Map<String, dynamic>> _lignes(Object? v) =>
       (v as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+
+  /// Classes dont on trouve des matières ou des chapitres, dans l'ordre
+  /// d'apparition (déduction pour les anciennes copies et les tests).
+  static List<int> _classesPresentes(List<Map<String, dynamic>> matieres, List<Map<String, dynamic>> chapitres) =>
+      {
+        for (final m in matieres) _entier(m['classe_id']),
+        for (final c in chapitres) _entier(c['classe_id']),
+      }.toList();
 
   static int _entier(Object? v) => (v as num).toInt();
 }

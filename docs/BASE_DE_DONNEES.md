@@ -21,8 +21,9 @@ Le SQL de référence est dans `supabase/migrations/` :
 10 matières, 11 sources, 63 exercices. 10 leçons publiées par Bocar ; les
 3 autres sont au statut `a_verifier`. Les valeurs de `ordre` (4ème = 9, Seconde L = 11) correspondent
 à la position dans le cursus complet (CI = 1 … Terminale = 13) : garder cette
-numérotation pour les classes ajoutées. À décider avant d'ajouter Seconde S :
-les séries d'une même année partagent-elles le même `ordre` ?
+numérotation pour les classes ajoutées. Les séries d'une même année
+partagent le même `ordre` (D40) : Seconde L et Seconde S = 11, toutes les
+Premières = 12, toutes les Terminales = 13.
 
 Matières (`slug` → nom) : `mathematiques`, `sciences-physiques`, `svt`,
 `francais`, `histoire`, `geographie`, `anglais`, `espagnol`,
@@ -344,38 +345,42 @@ description s'affiche à leur place (à revoir quand les schémas seront nombreu
 
 ## Requêtes de l'application
 
-Depuis la décision D16 (hors connexion), l'application télécharge **tout le
-contenu publié** en quatre requêtes lancées ensemble
-(`lib/data/telechargement_supabase.dart`), environ 50 Ko au 13/11/2026, et
-le garde sur l'appareil :
+Depuis les décisions D16 et D41 (hors connexion, classe par classe),
+l'application télécharge la liste de toutes les classes, puis le contenu
+publié de chaque classe ouverte sur le téléphone
+(`lib/data/telechargement_supabase.dart`), et le garde sur l'appareil :
 
 ```dart
-// classes, dans l'ordre du cursus
-from('classes').select('id, code, libelle, cycle, ordre').order('ordre');
+// classes, dans l'ordre du cursus ; séries d'une même année par libellé (D40)
+from('classes').select('id, code, libelle, cycle, ordre').order('ordre').order('libelle');
 
-// matières de toutes les classes, avec compteurs
+// contenu d'une classe, en trois requêtes lancées ensemble :
 from('matieres_par_classe')
-  .select('classe_id, matiere_id, slug, nom, nb_chapitres, nb_lecons').order('nom');
+  .select('classe_id, matiere_id, slug, nom, nb_chapitres, nb_lecons')
+  .eq('classe_id', classeId).order('nom');
 
-// tous les chapitres, avec leçons publiées et nombre d'exercices
 from('chapitres')
   .select('id, classe_id, matiere_id, numero, titre, partie, statut, '
-          'lecons(id, numero, titre, exercices(count))')
+          'lecons(id, numero, titre, statut, exercices(count))')
+  .eq('classe_id', classeId).eq('lecons.statut', 'publiee')
   .order('numero').order('numero', referencedTable: 'lecons');
 
-// toutes les leçons publiées, complètes
 from('lecons')
   .select('id, chapitre_id, numero, titre, date_cours, objectifs, introduction, corps, '
-          'a_retenir, script_audio, script_retenir, statut, exercices(id, ordre, niveau, type, enonce, donnees, reponse, corrige), '
-          'chapitres(titre, partie, classes(libelle), matieres(nom, slug))')
+          'a_retenir, script_audio, script_retenir, statut, exercices(…, indice), '
+          'chapitres!inner(classe_id, titre, partie, classes(libelle), matieres(nom, slug))')
+  .eq('statut', 'publiee').eq('chapitres.classe_id', classeId)
   .order('ordre', referencedTable: 'exercices');
+
+// classe d'une leçon (lien reçu vers une classe pas encore ouverte)
+from('lecons').select('chapitres(classe_id)').eq('id', id).eq('statut', 'publiee').maybeSingle();
 ```
 
 Les colonnes de rédaction (`chapitres.remarque`, `lecons.points_a_verifier`,
 `lecons.artefact_url`) ne sont pas demandées : elles ne sont donc ni
 téléchargées ni gardées sur les téléphones. Limite : 1 000 lignes par requête
-(réglage par défaut de PostgREST) ; 192 chapitres pour deux classes.
-Pour tout le cursus, passer à une synchronisation par classe.
+(réglage par défaut de PostgREST) ; par classe, on reste loin en dessous
+(une centaine de chapitres).
 
 `exercices(count)` renvoie `[{"count": 5}]` : `LeconResume.fromJson` le lit.
 

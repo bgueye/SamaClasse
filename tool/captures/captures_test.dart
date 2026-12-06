@@ -225,6 +225,47 @@ void main() {
 
   // Polices de secours (D17) mêlées au texte : exposants, flèches, grec,
   // symboles mathématiques et phonétiques, dans le texte courant et en cursive.
+  // Choix de la classe avec tout le cursus (D40) : bouton puis fenêtre.
+  for (final (nom, taille, echelle) in [
+    ('tel', tailleTelephone, 1.0),
+    ('tel_200', tailleTelephone, 2.0),
+    ('web', tailleWeb, 1.0),
+  ]) {
+    testWidgets('choix de classe : $nom', (tester) async {
+      Map<String, Object?> ligne(int id, String libelle, String cycle, int ordre) =>
+          {'id': id, 'code': 'c$id', 'libelle': libelle, 'cycle': cycle, 'ordre': ordre};
+      final cursus = {
+        ...donneesReelles,
+        'classes': [
+          ligne(10, '6ème', 'moyen', 7),
+          ligne(11, '5ème', 'moyen', 8),
+          ligne(1, '4ème', 'moyen', 9),
+          ligne(12, '3ème', 'moyen', 10),
+          ligne(2, 'Seconde L', 'secondaire', 11),
+          ligne(13, 'Seconde S', 'secondaire', 11),
+          ligne(14, 'Première L1', 'secondaire', 12),
+          ligne(15, 'Première L2', 'secondaire', 12),
+          ligne(16, 'Première S1', 'secondaire', 12),
+          ligne(17, 'Première S2', 'secondaire', 12),
+          ligne(18, 'Terminale L1', 'secondaire', 13),
+          ligne(19, 'Terminale L2', 'secondaire', 13),
+          ligne(20, 'Terminale S1', 'secondaire', 13),
+          ligne(21, 'Terminale S2', 'secondaire', 13),
+        ],
+      };
+      await lancerApp(
+        tester,
+        depot: FauxDepot(cursus),
+        preferences: FaussesPreferences(classe: 1),
+        taille: taille,
+        echelleTexte: echelle,
+      );
+      await _capturer(tester, '${nom}_20_choix_classe_bouton');
+      await tester.tap(find.text('Changer de classe'));
+      await _capturer(tester, '${nom}_21_choix_classe_fenetre');
+    });
+  }
+
   testWidgets('symboles', (tester) async {
     await lancerApp(tester, depot: FauxDepot(), chemin: '/lecon/1');
     await tester.pumpAndSettle();

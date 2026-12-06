@@ -6,6 +6,37 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D41. Contenu hors connexion téléchargé classe par classe ; choix de classe groupé par cycle
+*Proposition technique, validée dans son principe par Bocar le 06/12/2026.*
+Prolonge D16. La copie locale garde la liste de **toutes** les classes, mais
+le contenu (matières, chapitres, leçons publiées) des seules classes
+**ouvertes** sur le téléphone. Une classe est téléchargée la première fois
+qu'un écran en a besoin, puis gardée et remise à jour à chaque
+synchronisation. Un lien vers une leçon d'une autre classe télécharge cette
+classe ; le suivi des parents télécharge les classes des enfants. Raisons :
+avec tout le cursus (D40), tout télécharger dépasserait la limite de 1 000
+lignes par requête et serait trop lourd en 3G. Pas encore de nettoyage des
+classes ouvertes une seule fois. Les anciennes copies restent lisibles (leurs
+classes sont considérées comme téléchargées). À l'accueil : sélecteur à
+segments jusqu'à 3 classes ; au-delà, bouton « Classe : … / Changer de
+classe » et fenêtre « Choisis ta classe » rangée par cycle (Collège, Lycée)
+puis par année, les séries d'une même année sur une ligne
+(`lib/features/accueil/choix_classe.dart`). Les classes sont triées par
+`ordre` puis par libellé. À revoir avec les programmes partagés (option B) :
+une leçon pourra alors appartenir à plusieurs classes.
+
+### D40. Toutes les classes et toutes les séries ; les séries d'une même année partagent leur `ordre`
+*Bocar, 06/12/2026.*
+SamaClasse s'élargit à tout le cursus du moyen et du secondaire : 6ème,
+5ème, 4ème, 3ème, puis Seconde, Première et Terminale dans toutes leurs
+séries. Les séries d'une même année ont le même `ordre` dans `classes`
+(Seconde = 11, Première = 12, Terminale = 13) et se départagent par leur
+libellé (décision ouverte n° 9 tranchée). Les programmes (liste des
+chapitres) sont tirés des documents officiels du programme scolaire
+sénégalais et des documents parascolaires, en citant la source
+(`chapitres.source_id`) et en laissant les chapitres `a_valider`. Le mode de
+rangement des programmes communs à plusieurs séries reste à décider.
+
 ### D39. Un indice par exercice, montré à la demande, sans effet sur le suivi
 *Bocar, 21/11/2026.*
 Un écran d'exercice regroupe souvent plusieurs questions : l'indice est donc

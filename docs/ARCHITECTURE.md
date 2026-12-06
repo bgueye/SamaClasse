@@ -15,8 +15,10 @@ SamaClasseRepository (contrat)  =  ContenuHorsLigne
 Modèles (fromJson)  ──►  fonctions pures (correction, libellés, regroupements)
 ```
 
-Hors connexion (décision D16) : tout le contenu publié (environ 50 Ko) est
-téléchargé en quatre requêtes et gardé sur l'appareil. Les écrans lisent cette
+Hors connexion (décisions D16 et D41) : la liste des classes et le contenu
+publié des classes ouvertes sur le téléphone sont téléchargés classe par
+classe et gardés sur l'appareil ; une classe jamais ouverte est téléchargée
+à sa première ouverture, puis tenue à jour. Les écrans lisent cette
 copie (affichage immédiat) ; une synchronisation la met à jour au lancement et
 quand on tire pour actualiser. Si le contenu a changé, `etat.version` augmente
 et les écrans ouverts se rechargent (`RechargeSiNouveauContenu`, sauf l'écran
@@ -73,8 +75,8 @@ lib/
                                 Exercice, ElementARetenir, ContexteLecon + énumérations
     samaclasse_repository.dart  contrat des écrans : classes(), matieres(), chapitres(),
                                 lecon(), etat, actualiser() ; EtatContenu
-    contenu_hors_ligne.dart     ContenuHorsLigne : copie locale + synchronisation (D16)
-    telechargement_supabase.dart les quatre requêtes Supabase (colonnes explicites)
+    contenu_hors_ligne.dart     ContenuHorsLigne : copie locale + synchronisation (D16, D41)
+    telechargement_supabase.dart liste des classes, contenu d'une classe (colonnes explicites)
     instantane.dart             tout le contenu publié en JSON brut, lecture par écran
     copie_locale.dart           enregistrement sur l'appareil (clé contenu_v1)
     correction.dart             corriger(), estAutoCorrigeable(), normaliser()…
@@ -263,10 +265,11 @@ class _XScreenState extends State<XScreen> {
 
 ### Ajouter une requête
 
-1. Ajouter les colonnes ou la table à `TelechargementSupabase.telechargerTout`
+1. Ajouter les colonnes ou la table à `TelechargementSupabase.telechargerClasse`
    (sélection explicite des colonnes, jamais de données de rédaction, tri
    explicite avec `order` et `referencedTable`), puis la lecture dans
-   `Instantane` et, si l'écran en a besoin, la méthode dans le contrat
+   `Instantane` (y compris `pourClasse` et `avecClasse`, qui découpent et
+   assemblent le contenu par classe) et, si l'écran en a besoin, la méthode dans le contrat
    `SamaClasseRepository` (et `ContenuHorsLigne`, `FauxDepot`).
    Changer la forme de l'instantané impose de passer la clé `contenu_v1` à
    `contenu_v2` dans `copie_locale.dart` (les anciennes copies sont ignorées).
