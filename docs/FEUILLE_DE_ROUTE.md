@@ -375,6 +375,12 @@ générales d'abord.
    Terminale L1, L2, S1, S2 ; chapitres tirés des programmes de l'Office du
    Bac (lycée) et des fascicules ADEM (collège), statut `a_valider`, source
    citée ; une classe à la fois, avec l'accord de Bocar.
+   - ~~3ème~~ : en base le 06/12/2026, 117 chapitres dans 8 matières
+     (maths, sciences physiques et SVT d'après les fascicules ADEM, statut
+     `source` ; histoire, géographie, français, anglais et espagnol d'après
+     Nomad Education, `a_valider`). Brouillon validé :
+     `contenu/programmes/3eme.md`. Éducation civique : aucune source
+     trouvée, pas de programme pour l'instant.
 4. Puis les séries franco-arabes (LA, S1A, S2A), L′1, S3, S4, S5 et
    techniques (F6, STEG, STIDD).
 5. Couleur de protège-cahier pour chaque nouvelle matière

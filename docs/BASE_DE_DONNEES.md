@@ -14,12 +14,18 @@ Le SQL de référence est dans `supabase/migrations/` :
 | 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
-## Contenu au 14/11/2026
+## Contenu au 14/11/2026 (3ème ajoutée le 06/12/2026)
 
 | Classe | Code | Cycle | Ordre | Chapitres | Leçons | Publiées |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4ème | `4e` | moyen | 9 | 111 | 8 | 6 |
+| 3ème | `3e` | moyen | 10 | 117 | 0 | 0 |
 | Seconde L | `2nde-L` | secondaire | 11 | 81 | 5 | 4 |
+
+Une classe s'ajoute à partir d'un brouillon relu par Bocar
+(`contenu/programmes/<classe>.md`) : `tool/programmes/generer_requete.dart`
+en tire la requête d'ajout (classe, programmes, liens, chapitres, source
+nouvelle), testée dans un bloc annulé puis appliquée avec son accord.
 
 10 matières, 11 sources, 63 exercices. 10 leçons publiées par Bocar ; les
 3 autres sont au statut `a_verifier`. Les valeurs de `ordre` (4ème = 9, Seconde L = 11) correspondent
