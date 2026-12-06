@@ -413,9 +413,11 @@ générales d'abord.
      2016). Nouvelle matière « Philosophie » (couleur #2E7D4F). Manque :
      anglais (PDF officiel scanné, à reprendre plus tard). **Le cursus des
      séries générales est complet.**
-   - **À proposer** : l'histoire et la géographie du collège (6ème, 5ème,
-     3ème) viennent de Nomad ; les programmes officiels de l'Office du Bac
-     couvrent aussi ces classes.
+   - ~~Histoire-géographie officielle du collège~~ : 6ème, 5ème et 3ème
+     passées le 06/12/2026 sur les programmes officiels de l'Office du Bac
+     (activités de consolidation, synthèses de géographie de 5ème,
+     Casamance complétée), brouillon `contenu/programmes/hg_college.md`.
+     La 4ème garde ses chapitres (leçons publiées rattachées).
    - **Correction du 06/12/2026** : 12 chapitres « Cultures et
      civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
      5ème). Les pages de langues de Nomad avertissent qu'elles proposent

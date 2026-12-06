@@ -18,10 +18,10 @@ Le SQL de référence est dans `supabase/migrations/` :
 
 | Classe | Code | Cycle | Ordre | Chapitres | Leçons | Publiées |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6ème | `6e` | moyen | 7 | 118 | 0 | 0 |
-| 5ème | `5e` | moyen | 8 | 97 | 0 | 0 |
+| 6ème | `6e` | moyen | 7 | 121 | 0 | 0 |
+| 5ème | `5e` | moyen | 8 | 108 | 0 | 0 |
 | 4ème | `4e` | moyen | 9 | 111 | 8 | 6 |
-| 3ème | `3e` | moyen | 10 | 113 | 0 | 0 |
+| 3ème | `3e` | moyen | 10 | 116 | 0 | 0 |
 | Seconde L | `2nde-L` | secondaire | 11 | 81 | 5 | 4 |
 | Seconde S | `2nde-S` | secondaire | 11 | 101, dont 57 partagés avec la Seconde L | 6 (partagées) | 6 |
 | Première L1 | `1ere-L1` | secondaire | 12 | 72 | 0 | 0 |
