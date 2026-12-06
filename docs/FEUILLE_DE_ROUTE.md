@@ -376,6 +376,7 @@ générales d'abord.
    Bac (lycée) et des fascicules ADEM (collège), statut `a_valider`, source
    citée ; une classe à la fois, avec l'accord de Bocar.
    - ~~3ème~~ : en base le 06/12/2026, 117 chapitres dans 8 matières
+     (113 après la correction des langues, voir plus bas)
      (maths, sciences physiques et SVT d'après les fascicules ADEM, statut
      `source` ; histoire, géographie, français, anglais et espagnol d'après
      Nomad Education, `a_valider`). Brouillon validé :
@@ -388,11 +389,22 @@ générales d'abord.
      la S : SVT (10 chapitres, programme officiel 2016), mathématiques (13)
      et sciences physiques (21), d'après Sunudaara, `a_valider`.
    - ~~5ème~~ : en base le 06/12/2026, 105 chapitres dans 7 matières
+     (97 après la correction des langues)
      (maths et SVT d'après les fascicules ADEM, `source` ; histoire,
      géographie, français, anglais, espagnol d'après Nomad Education,
      `a_valider`). Pas de sciences physiques (elles commencent en 4ème),
      pas d'éducation civique (aucune source). Brouillon validé :
      `contenu/programmes/5eme.md`.
+   - ~~6ème~~ : en base le 06/12/2026, 118 chapitres dans 6 matières
+     (maths d'après le fascicule ADEM, `source` ; SVT, histoire,
+     géographie, français, anglais d'après Nomad Education, `a_valider`).
+     Pas de sciences physiques ni d'espagnol (à partir de la 4ème), pas
+     d'éducation civique. Le collège est complet.
+   - **Correction du 06/12/2026** : 12 chapitres « Cultures et
+     civilisations… » retirés (espagnol de 3ème, anglais et espagnol de
+     5ème). Les pages de langues de Nomad avertissent qu'elles proposent
+     « en attendant » les contenus du programme français ; ces thèmes en
+     viennent. Règle notée dans `contenu/programmes/README.md`.
 4. Puis les séries franco-arabes (LA, S1A, S2A), L′1, S3, S4, S5 et
    techniques (F6, STEG, STIDD).
 5. Couleur de protège-cahier pour chaque nouvelle matière

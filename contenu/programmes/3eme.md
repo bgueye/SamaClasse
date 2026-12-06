@@ -204,19 +204,17 @@ très longs sur le site : version raccourcie proposée ici (à confirmer).
 | 15 | Étude de la langue | La voix passive, le discours direct et indirect |
 | 16 | Étude de la langue | La formation des mots et les dérivations |
 
-## Espagnol : 9 chapitres, `a_valider` (Nomad)
+## Espagnol : 5 chapitres, `a_valider` (Nomad)
+
+Corrigé le 06/12/2026 avec l'accord de Bocar : les thèmes « Cultures et civilisations… » ont été retirés. La page de Nomad avertit qu'elle propose « en attendant » les contenus **du programme français**, d'où viennent ces thèmes ; seule l'« Étude de la langue » est gardée, comme en 4ème.
 
 | N° | Partie | Titre |
 | --- | --- | --- |
-| 1 | Cultures et civilisations hispanophones | Langage et communication |
-| 2 | Cultures et civilisations hispanophones | École et société |
-| 3 | Cultures et civilisations hispanophones | Voyager |
-| 4 | Cultures et civilisations hispanophones | À la rencontre d'autres cultures |
-| 5 | Étude de la langue | Ser et estar |
-| 6 | Étude de la langue | Le conditionnel : l'hypothèse et le doute |
-| 7 | Étude de la langue | Les temps du passé |
-| 8 | Étude de la langue | Passé simple des verbes réguliers |
-| 9 | Étude de la langue | Futur de l'indicatif des verbes réguliers et irréguliers |
+| 1 | Étude de la langue | Ser et estar |
+| 2 | Étude de la langue | Le conditionnel : l'hypothèse et le doute |
+| 3 | Étude de la langue | Les temps du passé |
+| 4 | Étude de la langue | Passé simple des verbes réguliers |
+| 5 | Étude de la langue | Futur de l'indicatif des verbes réguliers et irréguliers |
 
 ## Éducation civique : rien pour l'instant
 
@@ -226,4 +224,4 @@ n'apparaîtra pas en 3ème d'ici là.
 
 ---
 
-**Total : 117 chapitres, 8 matières** (39 `source`, 78 `a_valider`).
+**Total : 113 chapitres, 8 matières** (39 `source`, 74 `a_valider`) après la correction du 06/12/2026 (117 au premier ajout).

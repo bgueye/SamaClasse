@@ -154,32 +154,28 @@ mêlés dans l'ordre du site).
 | 21 | Étude de la langue | Les mots de la même famille |
 | 22 | Étude de la langue | La suffixation et la préfixation : les formes les plus courantes |
 
-## Anglais : 9 chapitres, `a_valider` (Nomad)
+## Anglais : 5 chapitres, `a_valider` (Nomad)
+
+Corrigé le 06/12/2026 avec l'accord de Bocar : les thèmes « Cultures et civilisations… » ont été retirés. La page de Nomad avertit qu'elle propose « en attendant » les contenus **du programme français**, d'où viennent ces thèmes ; seule l'« Étude de la langue » est gardée, comme en 4ème.
 
 | N° | Partie | Titre |
 | --- | --- | --- |
-| 1 | Cultures et civilisations anglophones | Langage et communication |
-| 2 | Cultures et civilisations anglophones | École, société et vie quotidienne |
-| 3 | Cultures et civilisations anglophones | Voyager |
-| 4 | Cultures et civilisations anglophones | À la rencontre d'autres cultures |
-| 5 | Étude de la langue | Présent, passé, avenir |
-| 6 | Étude de la langue | Singulier, pluriel, déterminants et pronoms |
-| 7 | Étude de la langue | Les verbes d'état, be et have got |
-| 8 | Étude de la langue | Les pronoms interrogatifs |
-| 9 | Étude de la langue | Comparatif et superlatif |
+| 1 | Étude de la langue | Présent, passé, avenir |
+| 2 | Étude de la langue | Singulier, pluriel, déterminants et pronoms |
+| 3 | Étude de la langue | Les verbes d'état, be et have got |
+| 4 | Étude de la langue | Les pronoms interrogatifs |
+| 5 | Étude de la langue | Comparatif et superlatif |
 
-## Espagnol : 8 chapitres, `a_valider` (Nomad)
+## Espagnol : 4 chapitres, `a_valider` (Nomad)
+
+Corrigé le 06/12/2026 avec l'accord de Bocar : les thèmes « Cultures et civilisations… » ont été retirés. La page de Nomad avertit qu'elle propose « en attendant » les contenus **du programme français**, d'où viennent ces thèmes ; seule l'« Étude de la langue » est gardée, comme en 4ème.
 
 | N° | Partie | Titre |
 | --- | --- | --- |
-| 1 | Cultures et civilisations hispanophones | Langage et communication |
-| 2 | Cultures et civilisations hispanophones | École et société |
-| 3 | Cultures et civilisations hispanophones | Voyager |
-| 4 | Cultures et civilisations hispanophones | À la rencontre d'autres cultures |
-| 5 | Étude de la langue | Le gérondif |
-| 6 | Étude de la langue | Les temps du passé |
-| 7 | Étude de la langue | Le subjonctif des verbes réguliers |
-| 8 | Ma boîte à outils | Jours, mois, années et heures |
+| 1 | Étude de la langue | Le gérondif |
+| 2 | Étude de la langue | Les temps du passé |
+| 3 | Étude de la langue | Le subjonctif des verbes réguliers |
+| 4 | Ma boîte à outils | Jours, mois, années et heures |
 
 ## Éducation civique : rien pour l'instant
 
@@ -187,4 +183,4 @@ Aucune source (ni ADEM ni Nomad), comme en 3ème.
 
 ---
 
-**Total : 105 chapitres, 7 matières** (27 `source`, 78 `a_valider`).
+**Total : 97 chapitres, 7 matières** (27 `source`, 70 `a_valider`) après la correction du 06/12/2026 (105 au premier ajout).

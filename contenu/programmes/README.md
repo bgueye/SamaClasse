@@ -28,3 +28,18 @@ dart run tool/programmes/generer_requete.dart contenu/programmes/3eme.md --code 
 La requête est relue, testée dans un bloc `do $$ … $$` terminé par
 `raise exception` (rien n'est gardé), puis appliquée avec l'accord de Bocar.
 Les séries d'une même année ont le même `ordre` (D40).
+
+## Règles de choix des sources
+
+- Un fascicule ADEM-Dakar (ministère) prime sur un site privé ; un
+  chapitre cité par un seul site privé n'est pas repris.
+- **Nomad Education, langues vivantes** : quand une page affiche
+  « ⚠ En attendant tes contenus d'anglais (ou d'espagnol), nous te
+  proposons ceux du programme français », ses thèmes « Cultures et
+  civilisations… » (« Langage et communication », « École et société »,
+  « Voyager », « À la rencontre d'autres cultures ») viennent du programme
+  **français** : ne pas les reprendre. Seule l'« Étude de la langue » est
+  gardée, au statut `a_valider` (correction du 06/12/2026 sur la 3ème et la
+  5ème).
+- Les « Programmes éducatifs » hébergés sur apprendre.auf.org sont
+  ivoiriens : ne pas les utiliser.
