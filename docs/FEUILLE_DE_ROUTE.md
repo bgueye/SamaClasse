@@ -432,6 +432,14 @@ générales d'abord.
      (sans espagnol), de L1, S1 et S2. Reste : arabe et éducation
      islamique (sans source), puis les séries techniques (STEG, STIDD,
      S3, F6 ; aucun programme officiel en ligne).
+   - ~~Séries techniques~~ : en base le 06/12/2026 (brouillon validé
+     `contenu/programmes/techniques.md`) : Seconde, Première et Terminale
+     STEG ; Seconde STIDD, Première et Terminale STIDD1 et STIDD2 ;
+     Première et Terminale F6 et S3 (12 classes, 34 en tout, onglet
+     « Technique »). Matières communes seulement pour STEG, STIDD et F6 ;
+     la S3 partage les programmes de la S1 sans SVT. Reste : matières
+     propres (gestion, économie, génie mécanique et électrique, chimie),
+     S4 et S5, faute de source.
    - ~~Choix de classe par type et par série~~ (D43, 06/12/2026) :
      colonnes `classes.filiere` et `classes.serie` ; onglets « Général |
      Franco-arabe » au lycée, puis « Série L », « Série S ».

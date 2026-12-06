@@ -103,7 +103,10 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   l'espagnol. Séries franco-arabes ajoutées le 06/12/2026 (L-AR, SA, S1A,
   S2A : 8 classes, 22 en tout) qui partagent les programmes des séries L1,
   S1, S2 et de la Seconde, sans espagnol ; pas encore d'arabe ni d'éducation
-  islamique (brouillon `contenu/programmes/franco_arabe.md`). Avec 4
+  islamique (brouillon `contenu/programmes/franco_arabe.md`). Séries
+  techniques ajoutées le même jour (STEG, STIDD1 et 2, F6, S3 : 12 classes,
+  34 en tout), avec seulement les matières communes sauf la S3 (programmes
+  de la S1 sans SVT) ; brouillon `contenu/programmes/techniques.md`. Avec 4
   classes, l'accueil affiche « Changer de classe ». Détail :
   `docs/FEUILLE_DE_ROUTE.md`, phase 6.
 - **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
@@ -112,7 +115,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 608/608, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 609/609, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).

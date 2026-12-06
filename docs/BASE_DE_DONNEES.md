@@ -40,6 +40,17 @@ Le SQL de référence est dans `supabase/migrations/` :
 | Terminale L-AR | `tle-LAR` | secondaire | 13 | 73 (programmes de la Terminale L1) | 0 | 0 |
 | Terminale S1A | `tle-S1A` | secondaire | 13 | 115 (programmes de la Terminale S1) | 0 | 0 |
 | Terminale S2A | `tle-S2A` | secondaire | 13 | 122 (programmes de la Terminale S2) | 0 | 0 |
+| Seconde STEG, Seconde STIDD | `2nde-STEG`, `2nde-STIDD` | secondaire | 11 | 10 (français, anglais) | 0 | 0 |
+| Première STEG, STIDD1, STIDD2, F6 | `1ere-STEG`, `1ere-STIDD1`, `1ere-STIDD2`, `1ere-F6` | secondaire | 12 | 17 (français, anglais) | 0 | 0 |
+| Terminale STEG, STIDD1, STIDD2, F6 | `tle-STEG`, `tle-STIDD1`, `tle-STIDD2`, `tle-F6` | secondaire | 13 | 21 (français, anglais, philosophie) | 0 | 0 |
+| Première S3 | `1ere-S3` | secondaire | 12 | 99 (programmes de la Première S1, sans SVT) | 0 | 0 |
+| Terminale S3 | `tle-S3` | secondaire | 13 | 96 (programmes de la Terminale S1, sans SVT) | 0 | 0 |
+
+Séries techniques (06/12/2026, brouillon `contenu/programmes/techniques.md`,
+`filiere = 'technique'`) : STEG, STIDD et F6 n'ont que les matières
+communes (français, anglais de la voie S, philosophie S en Terminale) ;
+leurs matières propres attendent une source. La S3 partage les programmes
+de la S1, sauf la SVT.
 
 Séries franco-arabes (06/12/2026, brouillon
 `contenu/programmes/franco_arabe.md`) : aucun programme propre, elles

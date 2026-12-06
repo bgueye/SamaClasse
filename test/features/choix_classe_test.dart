@@ -36,6 +36,7 @@ Map<String, dynamic> _cursus() => {
         _ligne(14, 'Première L1', 'secondaire', 12, serie: 'L'),
         _ligne(15, 'Première S1', 'secondaire', 12, serie: 'S'),
         _ligne(19, 'Première S1A', 'secondaire', 12, filiere: 'franco_arabe', serie: 'S'),
+        _ligne(22, 'Première STEG', 'secondaire', 12, filiere: 'technique', serie: 'STEG'),
         _ligne(16, 'Terminale L1', 'secondaire', 13, serie: 'L'),
         _ligne(17, 'Terminale S1', 'secondaire', 13, serie: 'S'),
       ],
@@ -210,6 +211,24 @@ void main() {
       expect(find.text('Seconde L-AR'), findsOneWidget);
       expect(find.text('Seconde L'), findsNothing);
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    });
+
+    testWidgets('trois onglets à 200 % : « Technique » et ses séries', (tester) async {
+      final preferences = FaussesPreferences(classe: 1);
+      await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences, echelleTexte: 2);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Changer de classe'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Technique'));
+      await tester.tap(find.text('Technique'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Première STEG'), 100, scrollable: find.byType(Scrollable).last);
+      expect(find.text('Série STEG'), findsOneWidget);
+      expect(find.text('Seconde L'), findsNothing);
+      await tester.tap(find.text('Première STEG'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tes matières en Première STEG'), findsOneWidget);
+      expect(preferences.classe, 22);
     });
 
     testWidgets('fermer la fenêtre sans choisir ne change rien', (tester) async {
