@@ -6,6 +6,22 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D42. Programmes partagés entre séries (option B), transition en deux temps
+*Bocar, 06/12/2026.*
+Un programme (liste de chapitres d'une matière) est rangé une seule fois
+dans `programmes` et relié aux classes qui le suivent par
+`classes_programmes` (au plus un programme par matière pour une classe).
+Les chapitres, leçons et exercices d'un programme commun à plusieurs séries
+ne sont donc écrits, validés et corrigés qu'une fois. Migration
+`programmes_partages` : chacun des 18 couples (classe, matière) existants
+devient un programme ; `matieres_par_classe` garde ses colonnes. Transition
+en deux temps : `chapitres.classe_id` reste (facultatif, obsolète) pour que
+l'application déjà installée et le site actuel continuent de marcher ; une
+seconde migration le retirera quand la nouvelle application sera partout.
+Pour une leçon partagée, l'application affiche la classe consultée par
+l'élève ; le suivi des parents filtre les leçons par identifiant de classe.
+Règles RLS : lecture publique des deux tables, aucune écriture hors SQL.
+
 ### D41. Contenu hors connexion téléchargé classe par classe ; choix de classe groupé par cycle
 *Proposition technique, validée dans son principe par Bocar le 06/12/2026.*
 Prolonge D16. La copie locale garde la liste de **toutes** les classes, mais

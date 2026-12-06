@@ -123,7 +123,9 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 15 migrations, de `schema_programme_lecons` à `exercices_indice`.
+- Base : 16 migrations, de `schema_programme_lecons` à `programmes_partages`
+  (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
+  `chapitres.classe_id` obsolète, gardé pendant la transition).
   Bocar est rédacteur et validateur. Conseiller de sécurité, attendu : les
   fonctions `security definer` appelables par `authenticated` (contrôles
   faits dans les fonctions), `signaler_erreur` appelable par `anon`

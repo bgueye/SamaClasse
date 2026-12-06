@@ -10,6 +10,7 @@ Le SQL de référence est dans `supabase/migrations/` :
 | --- | --- | --- |
 | 20261112123201 | `schema_programme_lecons` | énumérations, tables, trigger `updated_at`, RLS |
 | 20261112133342 | `vue_matieres_par_classe` | vue des compteurs, index |
+| 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
 ## Contenu au 14/11/2026
 
@@ -34,10 +35,9 @@ recevoir sa couleur.
 ## Schéma
 
 ```
-classes ─┐
-         ├─< chapitres >── matieres
-sources ─┘       │  (source_id, facultatif)
-                 └─< lecons ─< exercices
+classes ─< classes_programmes >── programmes ─< chapitres      (D42)
+            (classe, matière)          │  │         │  (source_id, facultatif)
+                                matieres ─┘  sources  └─< lecons ─< exercices
                         └─< lecon_sources >── sources
 
 auth.users ─< enfants >── classes        (phase 2, D21)
@@ -62,13 +62,32 @@ lecons ─< points_leves                   (phase 4, D25)
 ### `sources`
 `id` smallint identité, `libelle` text unique, `fiabilite` text, `url` text.
 
+### `programmes` (D42)
+Liste des chapitres d'une matière, commune à une ou plusieurs classes (les
+séries d'une même année qui suivent le même programme).
+
+| Colonne | Type | Notes |
+| --- | --- | --- |
+| `id` | smallint identité | |
+| `matiere_id` | → `matieres`, on delete restrict | unique avec `id` (cible des clés composées) |
+| `libelle` | text, unique | « Mathématiques, Terminale S1 et S3 » ; **rédacteurs seulement**, jamais affiché aux élèves |
+| `source_id` | → `sources`, facultatif | document d'où vient le programme |
+| `remarque` | text | note interne, **ne pas afficher aux élèves** |
+
+### `classes_programmes` (D42)
+Clé (`classe_id`, `matiere_id`) : au plus un programme par matière pour une
+classe. `programme_id` → (`programmes.id`, `matiere_id`) : la matière du lien
+est forcément celle du programme. Un même programme peut être lié à
+plusieurs classes.
+
 ### `chapitres`
 | Colonne | Type | Notes |
 | --- | --- | --- |
 | `id` | bigint identité | |
-| `classe_id` | → `classes`, on delete restrict | |
+| `programme_id` | → (`programmes.id`, `matiere_id`), on delete restrict | D42 ; la matière du chapitre est celle de son programme |
+| `classe_id` | → `classes`, **facultatif, obsolète** | transition D42 : rempli pour les chapitres d'un programme propre à une classe (tous ceux d'avant le 06/12/2026), vide pour un programme partagé ; retiré par une seconde migration quand la nouvelle application sera partout |
 | `matiere_id` | → `matieres`, on delete restrict | |
-| `numero` | smallint | unique par (classe, matière) ; ordre du programme |
+| `numero` | smallint | unique par programme ; ordre du programme |
 | `titre` | text | |
 | `partie` | text, facultatif | regroupement affiché dans l'écran matière |
 | `statut` | `statut_programme`, défaut `a_valider` | fiabilité de la ligne du programme |
@@ -289,7 +308,7 @@ RLS activée sur toutes les tables. Contenu en lecture seule pour `anon` et
 
 | Table | Qui voit quoi |
 | --- | --- |
-| `classes`, `matieres`, `sources`, `chapitres` | tout (programme public) |
+| `classes`, `matieres`, `sources`, `chapitres`, `programmes`, `classes_programmes` | tout (programme public) |
 | `lecons` | `statut = 'publiee'` seulement |
 | `exercices`, `lecon_sources` | seulement ceux d'une leçon publiée |
 | `enfants` | `authenticated` : ses propres enfants seulement (lecture, ajout, modification, suppression) ; `anon` : rien |
