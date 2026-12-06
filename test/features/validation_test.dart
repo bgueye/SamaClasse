@@ -43,6 +43,47 @@ Future<void> _lever(WidgetTester tester, String texte, {String reponse = ''}) as
 }
 
 void main() {
+  group('classe d’une leçon pour les rédacteurs (D42)', () {
+    Map<String, dynamic> chapitre(String programme, List<(String, int)> classes) => {
+          'matieres': {'nom': 'Mathématiques', 'slug': 'mathematiques'},
+          'programmes': {
+            'libelle': programme,
+            'classes_programmes': [
+              for (final (libelle, ordre) in classes) {'classes': {'libelle': libelle, 'ordre': ordre}},
+            ],
+          },
+        };
+
+    test('programme d’une seule classe : la classe', () {
+      expect(classeDuChapitre(chapitre('Mathématiques, 4ème', [('4ème', 9)]), 'Mathématiques'), ('4ème', 9));
+    });
+
+    test('programme partagé : son libellé sans la matière, la plus petite année', () {
+      final c = chapitre('Mathématiques, Terminale S1 et S3', [('Terminale S3', 13), ('Terminale S1', 13)]);
+      expect(classeDuChapitre(c, 'Mathématiques'), ('Terminale S1 et S3', 13));
+    });
+
+    test('ancienne forme (classe du chapitre) encore comprise', () {
+      expect(
+        classeDuChapitre({'classes': {'libelle': 'Seconde L', 'ordre': 11}}, 'Histoire'),
+        ('Seconde L', 11),
+      );
+    });
+
+    test('LeconAVerifier lue avec la nouvelle forme', () {
+      final l = LeconAVerifier.fromJson({
+        'id': 7,
+        'titre': 'Les vecteurs',
+        'points_a_verifier': ['Un point ?'],
+        'artefact_url': null,
+        'chapitres': chapitre('Mathématiques, Seconde L', [('Seconde L', 11)]),
+      });
+      expect(libelleClasseMatiere(l), 'Seconde L, Mathématiques');
+      expect(l.ordreClasse, 11);
+    });
+  });
+
+
   group('Réponses aux points', () {
     test('une question finit par « ? »', () {
       expect(estQuestion('Les exercices viennent-ils du cahier ?'), isTrue);

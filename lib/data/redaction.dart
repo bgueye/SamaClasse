@@ -23,28 +23,33 @@ import 'signalement.dart';
 import 'suivi.dart' show genererUuid;
 
 /// Colonnes demandées pour situer une leçon (classe, matière) dans les
-/// écrans des rédacteurs. Depuis les programmes partagés (D42), un chapitre
-/// d'un programme commun à plusieurs séries n'a plus de classe : on demande
-/// aussi son programme et les classes qui le suivent.
-const colonnesChapitreRedaction = 'chapitres(classes(libelle, ordre), matieres(nom, slug), '
-    'programmes(libelle, classes_programmes(classes(ordre))))';
+/// écrans des rédacteurs. Depuis les programmes partagés (D42), la classe
+/// d'un chapitre se lit par son programme et les classes qui le suivent
+/// (`chapitres.classe_id` a été retiré à la fin de la transition).
+const colonnesChapitreRedaction = 'chapitres(matieres(nom, slug), '
+    'programmes(libelle, classes_programmes(classes(libelle, ordre))))';
 
 /// Classe affichée et rang dans le cursus d'un chapitre, pour les rédacteurs.
 ///
-/// Chapitre d'une seule classe : son libellé (« 4ème ») et son `ordre`.
-/// Chapitre d'un programme partagé (D42) : le libellé du programme sans la
-/// matière (« Mathématiques, Terminale S1 et S3 » → « Terminale S1 et S3 »,
-/// la matière étant affichée à côté) et le plus petit `ordre` de ses classes.
+/// Programme d'une seule classe : son libellé (« 4ème ») et son `ordre`.
+/// Programme partagé (D42) : le libellé du programme sans la matière
+/// (« Mathématiques, Terminale S1 et S3 » → « Terminale S1 et S3 », la
+/// matière étant affichée à côté) et le plus petit `ordre` de ses classes.
+/// Une ligne à l'ancienne forme (`chapitres.classes`) est encore comprise.
 (String, int) classeDuChapitre(Map<String, dynamic> chapitre, String matiere) {
-  final classe = chapitre['classes'] as Map<String, dynamic>?;
-  if (classe != null) return (classe['libelle'] as String, (classe['ordre'] as num?)?.toInt() ?? 0);
+  final ancienne = chapitre['classes'] as Map<String, dynamic>?;
+  if (ancienne != null) return (ancienne['libelle'] as String, (ancienne['ordre'] as num?)?.toInt() ?? 0);
   final programme = chapitre['programmes'] as Map<String, dynamic>?;
+  final classes = [
+    for (final lien in (programme?['classes_programmes'] as List?) ?? const [])
+      if ((lien as Map)['classes'] is Map) lien['classes'] as Map,
+  ];
+  if (classes.length == 1) {
+    return (classes.single['libelle'] as String, (classes.single['ordre'] as num?)?.toInt() ?? 0);
+  }
   final libelle = programme?['libelle'] as String? ?? '';
   final prefixe = '$matiere, ';
-  final ordres = [
-    for (final lien in (programme?['classes_programmes'] as List?) ?? const [])
-      if ((lien as Map)['classes'] is Map) ((lien['classes'] as Map)['ordre'] as num).toInt(),
-  ];
+  final ordres = [for (final c in classes) (c['ordre'] as num).toInt()];
   return (
     libelle.startsWith(prefixe) ? libelle.substring(prefixe.length) : libelle,
     ordres.isEmpty ? 0 : ordres.reduce((a, b) => a < b ? a : b),
