@@ -176,10 +176,17 @@ String libelleScore(ResultatExercice r) {
   return '${r.bonnes} sur ${r.total}';
 }
 
-/// Leçons publiées de la classe [libelleClasse], rangées par matière puis
-/// dans l'ordre du programme.
-List<Lecon> leconsDeClasse(List<Lecon> lecons, String libelleClasse) {
-  return [for (final l in lecons) if (l.contexte?.classe == libelleClasse) l]..sort((a, b) {
+/// Leçons publiées de la classe [classeId], rangées par matière puis dans
+/// l'ordre du programme.
+///
+/// Par identifiant de classe et non par libellé : une leçon d'un programme
+/// partagé (D42) appartient à plusieurs séries, et son libellé affiché est
+/// celui de la classe consultée. Une leçon sans liste de classes (lue hors
+/// de la copie locale) est reconnue à son libellé [libelleClasse].
+List<Lecon> leconsDeClasse(List<Lecon> lecons, {required int classeId, required String libelleClasse}) {
+  bool deLaClasse(Lecon l) =>
+      l.classesIds.isNotEmpty ? l.classesIds.contains(classeId) : l.contexte?.classe == libelleClasse;
+  return [for (final l in lecons) if (deLaClasse(l)) l]..sort((a, b) {
       final matiere = (a.contexte?.matiere ?? '').compareTo(b.contexte?.matiere ?? '');
       if (matiere != 0) return matiere;
       final chapitre = a.chapitreId.compareTo(b.chapitreId);

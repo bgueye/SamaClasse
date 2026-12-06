@@ -101,7 +101,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 590/590, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 595/595, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).
@@ -123,9 +123,10 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 16 migrations, de `schema_programme_lecons` à `programmes_partages`
+- Base : 17 migrations, de `schema_programme_lecons` à `chapitres_index_programme`
   (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
-  `chapitres.classe_id` obsolète, gardé pendant la transition).
+  `chapitres.classe_id` obsolète, gardé pendant la transition ; le code
+  passe déjà par les programmes).
   Bocar est rédacteur et validateur. Conseiller de sécurité, attendu : les
   fonctions `security definer` appelables par `authenticated` (contrôles
   faits dans les fonctions), `signaler_erreur` appelable par `anon`

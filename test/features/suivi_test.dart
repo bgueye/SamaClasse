@@ -134,8 +134,18 @@ void main() {
 
   group('Leçons disponibles', () {
     test('filtre par classe', () {
-      expect(leconsDeClasse([_lecon1], '4ème'), [_lecon1]);
-      expect(leconsDeClasse([_lecon1], 'Seconde L'), isEmpty);
+      expect(leconsDeClasse([_lecon1], classeId: 1, libelleClasse: '4ème'), [_lecon1]);
+      expect(leconsDeClasse([_lecon1], classeId: 2, libelleClasse: 'Seconde L'), isEmpty);
+    });
+
+    test('leçon d’un programme partagé : comptée dans chacune de ses classes, quel que soit son libellé (D42)', () {
+      // Libellé affiché « 4ème », mais la leçon sert aux classes 13 et 14.
+      final partagee = Lecon.fromJson({
+        ...(donneesReelles['lecons'] as Map)['1'] as Map<String, dynamic>,
+        'classes_ids': [13, 14],
+      });
+      expect(leconsDeClasse([partagee], classeId: 14, libelleClasse: 'Terminale S3'), [partagee]);
+      expect(leconsDeClasse([partagee], classeId: 1, libelleClasse: '4ème'), isEmpty);
     });
 
     test('résumé accordé', () {

@@ -173,17 +173,20 @@ class FausseSource implements SourceContenu {
     return contenu.pourClasse(classeId);
   }
 
+  /// Toutes les classes dont un chapitre porte la leçon (plusieurs pour un
+  /// programme partagé, D42).
   @override
-  Future<int?> classeDeLecon(int leconId) async {
+  Future<List<int>> classesDeLecon(int leconId) async {
     recherchesDeLecon++;
     await _attendre();
     for (final l in contenu.leconsBrutes) {
       if ((l['id'] as num).toInt() != leconId) continue;
-      for (final c in contenu.chapitresBruts) {
-        if (c['id'] == l['chapitre_id']) return (c['classe_id'] as num).toInt();
-      }
+      return {
+        for (final c in contenu.chapitresBruts)
+          if (c['id'] == l['chapitre_id']) (c['classe_id'] as num).toInt(),
+      }.toList();
     }
-    return null;
+    return const [];
   }
 }
 

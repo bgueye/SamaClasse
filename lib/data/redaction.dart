@@ -22,6 +22,35 @@ import 'models.dart' show ElementARetenir;
 import 'signalement.dart';
 import 'suivi.dart' show genererUuid;
 
+/// Colonnes demandées pour situer une leçon (classe, matière) dans les
+/// écrans des rédacteurs. Depuis les programmes partagés (D42), un chapitre
+/// d'un programme commun à plusieurs séries n'a plus de classe : on demande
+/// aussi son programme et les classes qui le suivent.
+const colonnesChapitreRedaction = 'chapitres(classes(libelle, ordre), matieres(nom, slug), '
+    'programmes(libelle, classes_programmes(classes(ordre))))';
+
+/// Classe affichée et rang dans le cursus d'un chapitre, pour les rédacteurs.
+///
+/// Chapitre d'une seule classe : son libellé (« 4ème ») et son `ordre`.
+/// Chapitre d'un programme partagé (D42) : le libellé du programme sans la
+/// matière (« Mathématiques, Terminale S1 et S3 » → « Terminale S1 et S3 »,
+/// la matière étant affichée à côté) et le plus petit `ordre` de ses classes.
+(String, int) classeDuChapitre(Map<String, dynamic> chapitre, String matiere) {
+  final classe = chapitre['classes'] as Map<String, dynamic>?;
+  if (classe != null) return (classe['libelle'] as String, (classe['ordre'] as num?)?.toInt() ?? 0);
+  final programme = chapitre['programmes'] as Map<String, dynamic>?;
+  final libelle = programme?['libelle'] as String? ?? '';
+  final prefixe = '$matiere, ';
+  final ordres = [
+    for (final lien in (programme?['classes_programmes'] as List?) ?? const [])
+      if ((lien as Map)['classes'] is Map) ((lien['classes'] as Map)['ordre'] as num).toInt(),
+  ];
+  return (
+    libelle.startsWith(prefixe) ? libelle.substring(prefixe.length) : libelle,
+    ordres.isEmpty ? 0 : ordres.reduce((a, b) => a < b ? a : b),
+  );
+}
+
 /// Leçon « à vérifier », telle que l'écran de validation l'affiche.
 @immutable
 class LeconAVerifier {
@@ -53,13 +82,13 @@ class LeconAVerifier {
 
   factory LeconAVerifier.fromJson(Map<String, dynamic> json) {
     final chapitre = json['chapitres'] as Map<String, dynamic>;
-    final classe = chapitre['classes'] as Map<String, dynamic>;
     final matiere = chapitre['matieres'] as Map<String, dynamic>;
+    final (classe, ordre) = classeDuChapitre(chapitre, matiere['nom'] as String);
     return LeconAVerifier(
       id: (json['id'] as num).toInt(),
       titre: json['titre'] as String,
-      classe: classe['libelle'] as String,
-      ordreClasse: (classe['ordre'] as num?)?.toInt() ?? 0,
+      classe: classe,
+      ordreClasse: ordre,
       matiere: matiere['nom'] as String,
       matiereSlug: matiere['slug'] as String?,
       points: [for (final p in (json['points_a_verifier'] as List?) ?? const []) p as String],
@@ -281,14 +310,14 @@ class CorrectionLecon {
   factory CorrectionLecon.fromJson(Map<String, dynamic> json, {String? moi}) {
     final lecon = json['lecons'] as Map<String, dynamic>;
     final chapitre = lecon['chapitres'] as Map<String, dynamic>;
-    final classe = chapitre['classes'] as Map<String, dynamic>;
     final matiere = chapitre['matieres'] as Map<String, dynamic>;
+    final (classe, ordre) = classeDuChapitre(chapitre, matiere['nom'] as String);
     return CorrectionLecon(
       id: (json['id'] as num).toInt(),
       leconId: (json['lecon_id'] as num).toInt(),
       titreEnLigne: lecon['titre'] as String,
-      classe: classe['libelle'] as String,
-      ordreClasse: (classe['ordre'] as num?)?.toInt() ?? 0,
+      classe: classe,
+      ordreClasse: ordre,
       matiere: matiere['nom'] as String,
       matiereSlug: matiere['slug'] as String?,
       texte: TexteRedige.fromJson(json),
@@ -458,8 +487,7 @@ class RedactionSupabase implements Redaction {
   Future<List<LeconAVerifier>> leconsAVerifier() async {
     final lignes = await _client
         .from('lecons')
-        .select('id, titre, points_a_verifier, artefact_url, '
-            'chapitres(classes(libelle, ordre), matieres(nom, slug))')
+        .select('id, titre, points_a_verifier, artefact_url, $colonnesChapitreRedaction')
         .eq('statut', 'a_verifier')
         .order('id');
     return lignes.map(LeconAVerifier.fromJson).toList();
@@ -588,7 +616,7 @@ class RedactionSupabase implements Redaction {
 
   static const _colonnesCorrection = 'id, lecon_id, titre, objectifs, introduction, corps, a_retenir, '
       'points_a_verifier, motif, demandee_par, demandee_le, modifiee_le, '
-      'lecons(titre, chapitres(classes(libelle, ordre), matieres(nom, slug)))';
+      'lecons(titre, $colonnesChapitreRedaction)';
 
   @override
   Future<List<CorrectionLecon>> correctionsEnCours() async {

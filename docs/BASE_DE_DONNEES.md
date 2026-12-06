@@ -10,6 +10,7 @@ Le SQL de référence est dans `supabase/migrations/` :
 | --- | --- | --- |
 | 20261112123201 | `schema_programme_lecons` | énumérations, tables, trigger `updated_at`, RLS |
 | 20261112133342 | `vue_matieres_par_classe` | vue des compteurs, index |
+| 20261206140731 | `chapitres_index_programme` | index de `chapitres (programme_id, matiere_id)` |
 | 20261206140558 | `programmes_partages` | programmes partagés entre séries (D42) : `programmes`, `classes_programmes`, `chapitres.programme_id`, vue recalculée |
 
 ## Contenu au 14/11/2026
@@ -373,26 +374,29 @@ publié de chaque classe ouverte sur le téléphone
 // classes, dans l'ordre du cursus ; séries d'une même année par libellé (D40)
 from('classes').select('id, code, libelle, cycle, ordre').order('ordre').order('libelle');
 
-// contenu d'une classe, en trois requêtes lancées ensemble :
+// contenu d'une classe : ses programmes (D42), puis trois requêtes ensemble
+from('classes_programmes').select('programme_id').eq('classe_id', classeId);
+
 from('matieres_par_classe')
   .select('classe_id, matiere_id, slug, nom, nb_chapitres, nb_lecons')
   .eq('classe_id', classeId).order('nom');
 
-from('chapitres')
-  .select('id, classe_id, matiere_id, numero, titre, partie, statut, '
+from('chapitres')   // chaque ligne reçoit ensuite le classe_id de la classe
+  .select('id, programme_id, matiere_id, numero, titre, partie, statut, '
           'lecons(id, numero, titre, statut, exercices(count))')
-  .eq('classe_id', classeId).eq('lecons.statut', 'publiee')
+  .inFilter('programme_id', programmes).eq('lecons.statut', 'publiee')
   .order('numero').order('numero', referencedTable: 'lecons');
 
-from('lecons')
+from('lecons')      // libellé de la classe ajouté par la copie locale (classe consultée)
   .select('id, chapitre_id, numero, titre, date_cours, objectifs, introduction, corps, '
           'a_retenir, script_audio, script_retenir, statut, exercices(…, indice), '
-          'chapitres!inner(classe_id, titre, partie, classes(libelle), matieres(nom, slug))')
-  .eq('statut', 'publiee').eq('chapitres.classe_id', classeId)
+          'chapitres!inner(programme_id, titre, partie, matieres(nom, slug))')
+  .eq('statut', 'publiee').inFilter('chapitres.programme_id', programmes)
   .order('ordre', referencedTable: 'exercices');
 
-// classe d'une leçon (lien reçu vers une classe pas encore ouverte)
-from('lecons').select('chapitres(classe_id)').eq('id', id).eq('statut', 'publiee').maybeSingle();
+// classes d'une leçon (lien reçu vers une classe pas encore ouverte)
+from('lecons').select('chapitres(programme_id)').eq('id', id).eq('statut', 'publiee').maybeSingle();
+from('classes_programmes').select('classe_id').eq('programme_id', programme);
 ```
 
 Les colonnes de rédaction (`chapitres.remarque`, `lecons.points_a_verifier`,

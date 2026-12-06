@@ -37,12 +37,14 @@ Future<void> main() async {
   // Contenu disponible hors connexion (D16) : copie locale, mise à jour en
   // arrière-plan. `demarrer()` n'est pas attendu : la lecture de la copie se
   // fait pendant que le premier écran se construit, qui l'attendra au besoin.
+  final preferences = Preferences();
   final contenu = ContenuHorsLigne(
     source: TelechargementSupabase(Supabase.instance.client),
     stockage: CopieLocale(),
+    // Classe consultée : son libellé s'affiche pour une leçon partagée (D42).
+    classePreferee: preferences.classeChoisie,
   )..demarrer().ignore();
 
-  final preferences = Preferences();
   // Compte parent (phase 2). La session est restaurée par Supabase au
   // lancement, sans réseau : le compte connecté est connu tout de suite.
   final compte = CompteSupabase(Supabase.instance.client);

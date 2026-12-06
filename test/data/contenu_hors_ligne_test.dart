@@ -219,6 +219,65 @@ void main() {
     });
   });
 
+  group('programmes partagés (D42)', () {
+    /// Le jeu réel où le chapitre 15 (leçon 1) sert aussi à la Seconde L
+    /// (classe 2) : même programme, une ligne de chapitre par classe, comme
+    /// TelechargementSupabase les range.
+    Instantane avecChapitrePartage() {
+      final reel = instantaneReel();
+      final chapitre = reel.chapitresBruts.firstWhere((c) => c['id'] == 15);
+      reel.chapitresBruts.add({...chapitre, 'classe_id': 2});
+      return reel;
+    }
+
+    test('la leçon connaît ses classes et affiche la classe consultée', () {
+      final i = avecChapitrePartage();
+      expect(i.lecon(1)?.classesIds, [1, 2]);
+      expect(i.lecon(1)?.contexte?.classe, '4ème'); // sans préférence : la première
+      expect(i.lecon(1, classePreferee: 2)?.contexte?.classe, 'Seconde L');
+      // Une préférence hors de ses classes est ignorée.
+      expect(i.lecon(1, classePreferee: 99)?.contexte?.classe, '4ème');
+      expect(i.lecons(classePreferee: 2).single.contexte?.classe, 'Seconde L');
+    });
+
+    test('ancienne ligne sans chapitre connu : son libellé d’origine reste', () {
+      final reel = instantaneReel();
+      final sansChapitres = Instantane(
+        classesBrutes: reel.classesBrutes,
+        matieresBrutes: const [],
+        chapitresBruts: const [],
+        leconsBrutes: reel.leconsBrutes,
+      );
+      expect(sansChapitres.lecon(1)?.contexte?.classe, '4ème');
+      expect(sansChapitres.lecon(1)?.classesIds, isEmpty);
+    });
+
+    test('ContenuHorsLigne : la classe choisie à l’accueil s’affiche', () async {
+      final contenu = ContenuHorsLigne(
+        source: FausseSource(avecChapitrePartage()),
+        stockage: FauxStockage(_copieDuLundi(avecChapitrePartage())),
+        horloge: () => _mardi,
+        classePreferee: () async => 2,
+      );
+      expect((await contenu.lecon(1))?.contexte?.classe, 'Seconde L');
+    });
+
+    test('lien vers une leçon partagée : la classe consultée est téléchargée', () async {
+      final serveur = avecChapitrePartage();
+      final source = FausseSource(serveur);
+      // Copie sans contenu : seulement la liste des classes.
+      final copie = Instantane.vide().avecClasses(serveur.classesBrutes);
+      final contenu = ContenuHorsLigne(
+        source: source,
+        stockage: FauxStockage(_copieDuLundi(copie)),
+        horloge: () => _mardi,
+        classePreferee: () async => 2,
+      );
+      expect((await contenu.lecon(1))?.contexte?.classe, 'Seconde L');
+      expect(source.classesTelechargees[2], greaterThanOrEqualTo(1));
+    });
+  });
+
   group('assemblage d’un instantané (D41)', () {
     test('remplacer une classe ne touche pas aux autres', () {
       final reel = instantaneReel();

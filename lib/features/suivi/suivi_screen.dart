@@ -263,7 +263,7 @@ class _SuiviConnecteState extends State<_SuiviConnecte> {
     );
     final derniers = derniersExercices(enfantId: enfant.id, resultats: d.resultats, lecons: d.lecons);
     final aReciter = derniereLeconARetenir(enfantId: enfant.id, lectures: d.lectures, lecons: d.lecons);
-    final disponibles = leconsDeClasse(d.lecons, classe);
+    final disponibles = leconsDeClasse(d.lecons, classeId: enfant.classeId, libelleClasse: classe);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

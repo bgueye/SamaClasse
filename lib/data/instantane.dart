@@ -169,13 +169,61 @@ class Instantane {
       .map(Chapitre.fromJson)
       .toList();
 
-  List<Lecon> lecons() => leconsBrutes.map(Lecon.fromJson).toList();
+  /// Toutes les leçons gardées, chacune avec ses classes (voir [lecon]).
+  List<Lecon> lecons({int? classePreferee}) {
+    final classes = _classesParChapitre();
+    return [for (final l in leconsBrutes) Lecon.fromJson(_avecClasses(l, classes, classePreferee))];
+  }
 
-  Lecon? lecon(int id) {
+  /// Une leçon gardée, ou `null`.
+  ///
+  /// Depuis les programmes partagés (D42), un chapitre peut servir à
+  /// plusieurs classes : la leçon reçoit la liste de ses classes gardées
+  /// (`classes_ids`) et, pour l'affichage, le libellé de [classePreferee]
+  /// (la classe consultée) si la leçon en fait partie, sinon celui de sa
+  /// première classe.
+  Lecon? lecon(int id, {int? classePreferee}) {
     for (final l in leconsBrutes) {
-      if (_entier(l['id']) == id) return Lecon.fromJson(l);
+      if (_entier(l['id']) == id) return Lecon.fromJson(_avecClasses(l, _classesParChapitre(), classePreferee));
     }
     return null;
+  }
+
+  /// Pour chaque chapitre, les classes gardées où il figure, dans l'ordre
+  /// du cursus (ordre de `classesBrutes`).
+  Map<int, List<int>> _classesParChapitre() {
+    final rang = {for (final (i, c) in classesBrutes.indexed) _entier(c['id']): i};
+    final resultat = <int, List<int>>{};
+    for (final c in chapitresBruts) {
+      final classe = c['classe_id'];
+      if (classe == null) continue;
+      final liste = resultat.putIfAbsent(_entier(c['id']), () => []);
+      if (!liste.contains(_entier(classe))) liste.add(_entier(classe));
+    }
+    for (final liste in resultat.values) {
+      liste.sort((a, b) => (rang[a] ?? 1 << 20).compareTo(rang[b] ?? 1 << 20));
+    }
+    return resultat;
+  }
+
+  /// Copie de la ligne brute [l] avec `classes_ids` et le libellé de la
+  /// classe à afficher dans `chapitres.classes`.
+  Map<String, dynamic> _avecClasses(Map<String, dynamic> l, Map<int, List<int>> classesParChapitre, int? preferee) {
+    final classes = classesParChapitre[_entier(l['chapitre_id'])] ?? const <int>[];
+    if (classes.isEmpty) return l; // ancienne ligne : son libellé d'origine reste
+    final choisie = preferee != null && classes.contains(preferee) ? preferee : classes.first;
+    final libelle = classesBrutes.where((c) => _entier(c['id']) == choisie).firstOrNull?['libelle'];
+    final chapitre = l['chapitres'];
+    return {
+      ...l,
+      'classes_ids': classes,
+      if (chapitre is Map && libelle != null)
+        // Types explicites : la ligne peut venir du JSON relu (Map sans type).
+        'chapitres': <String, dynamic>{
+          ...Map<String, dynamic>.from(chapitre),
+          'classes': <String, dynamic>{'libelle': libelle},
+        },
+    };
   }
 
   // --- Enregistrement sur l'appareil ---

@@ -364,12 +364,13 @@ générales d'abord.
    autre classe).
 2. **Programmes partagés (option B, D42)** : ~~migration
    `programmes_partages`~~ appliquée le 06/12/2026 (testée en `anon`,
-   conseiller de sécurité sans alerte nouvelle). Reste côté code : requêtes
-   de téléchargement par programme, classe consultée pour une leçon
-   partagée, suivi filtré par identifiant de classe, écran « Leçons à
-   vérifier » avec le libellé du programme ; puis seconde migration qui
-   retire `chapitres.classe_id`. Index à ajouter sur
-   `chapitres (programme_id, matiere_id)` (conseiller de performance).
+   conseiller de sécurité sans alerte nouvelle), puis l'index
+   `chapitres_index_programme`. ~~Côté code~~, fait le 06/12/2026 :
+   téléchargement par programme, classe consultée affichée pour une leçon
+   partagée, suivi filtré par identifiant de classe, « Leçons à vérifier »
+   avec le libellé du programme. Reste : publier la nouvelle version (site
+   et téléphone), puis la seconde migration qui retire
+   `chapitres.classe_id`.
 3. **Séries générales** : 6ème, 5ème, 3ème, Seconde S, Première et
    Terminale L1, L2, S1, S2 ; chapitres tirés des programmes de l'Office du
    Bac (lycée) et des fascicules ADEM (collège), statut `a_valider`, source

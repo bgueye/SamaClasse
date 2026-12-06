@@ -48,15 +48,30 @@ class ContenuHorsLigne implements SamaClasseRepository {
     required SourceContenu source,
     required StockageCopie stockage,
     DateTime Function()? horloge,
+    Future<int?> Function()? classePreferee,
   })  : _source = source,
         _stockage = stockage,
-        _horloge = horloge ?? DateTime.now;
+        _horloge = horloge ?? DateTime.now,
+        _classePreferee = classePreferee;
 
   final SourceContenu _source;
   final StockageCopie _stockage;
 
   /// Remplaçable dans les tests, pour des dates connues.
   final DateTime Function() _horloge;
+
+  /// La classe consultée (celle choisie à l'accueil) : pour une leçon d'un
+  /// programme partagé (D42), c'est son libellé qui s'affiche, et c'est elle
+  /// qu'on télécharge si un lien mène à une leçon de plusieurs classes.
+  final Future<int?> Function()? _classePreferee;
+
+  Future<int?> _preferee() async {
+    try {
+      return await _classePreferee?.call();
+    } catch (_) {
+      return null; // préférence illisible : on prend la première classe
+    }
+  }
 
   final _etat = ValueNotifier(const EtatContenu());
 
@@ -214,18 +229,24 @@ class ContenuHorsLigne implements SamaClasseRepository {
   /// classe, on la télécharge, puis on relit la copie.
   @override
   Future<Lecon?> lecon(int id) async {
-    final dansLaCopie = (await _contenu()).lecon(id);
+    final preferee = await _preferee();
+    final dansLaCopie = (await _contenu()).lecon(id, classePreferee: preferee);
     if (dansLaCopie != null) return dansLaCopie;
-    final classeId = await _source.classeDeLecon(id);
-    if (classeId == null) return null; // n'existe pas ou pas publiée
+    final classes = await _source.classesDeLecon(id);
+    if (classes.isEmpty) return null; // n'existe pas ou pas publiée
+    // Une classe déjà gardée si possible, sinon la classe consultée, sinon
+    // la première (programme partagé entre plusieurs séries, D42).
+    final gardees = _copie!.contenu.classesTelechargees;
+    final classeId = classes.where(gardees.contains).firstOrNull ??
+        (classes.contains(preferee) ? preferee! : classes.first);
     // Télécharge la classe si besoin (ou attend un téléchargement déjà
     // lancé par un autre écran), puis relit la copie.
     await _assurerClasse(classeId);
-    final apres = _copie!.contenu.lecon(id);
+    final apres = _copie!.contenu.lecon(id, classePreferee: preferee);
     if (apres != null) return apres;
     // Classe déjà gardée, mais copie plus ancienne que la publication.
     await _synchroniser();
-    return _copie!.contenu.lecon(id);
+    return _copie!.contenu.lecon(id, classePreferee: preferee);
   }
 
   @override
@@ -236,6 +257,6 @@ class ContenuHorsLigne implements SamaClasseRepository {
     for (final id in classes) {
       await _assurerClasse(id);
     }
-    return _copie!.contenu.lecons();
+    return _copie!.contenu.lecons(classePreferee: await _preferee());
   }
 }

@@ -295,7 +295,11 @@ class ContexteLecon {
   factory ContexteLecon.fromJson(Map<String, dynamic> json) {
     final matiere = json['matieres'] as Map<String, dynamic>;
     return ContexteLecon(
-      classe: (json['classes'] as Map<String, dynamic>)['libelle'] as String,
+      // La classe est ajoutée par la copie locale (Instantane.lecon) : depuis
+      // les programmes partagés (D42), un chapitre n'a plus forcément une
+      // seule classe, c'est la classe consultée qui s'affiche. Vide si
+      // inconnue (ne devrait pas arriver dans l'application).
+      classe: (json['classes'] as Map<String, dynamic>?)?['libelle'] as String? ?? '',
       matiere: matiere['nom'] as String,
       matiereSlug: matiere['slug'] as String?,
       chapitre: json['titre'] as String,
@@ -322,6 +326,7 @@ class Lecon {
     required this.contexte,
     this.scriptAudio = const [],
     this.scriptRetenir = const [],
+    this.classesIds = const [],
   });
 
   final int id;
@@ -351,6 +356,11 @@ class Lecon {
   /// résumé « À retenir » rédigé pour l'oral. Vide sans script.
   final List<SegmentAudio> scriptRetenir;
 
+  /// Classes gardées sur ce téléphone dont le programme contient la leçon
+  /// (D42 : une leçon d'un programme partagé sert à plusieurs séries).
+  /// Calculé par la copie locale (`classes_ids`), vide ailleurs.
+  final List<int> classesIds;
+
   factory Lecon.fromJson(Map<String, dynamic> json) {
     final exercices = ((json['exercices'] as List?) ?? const [])
         .map((e) => Exercice.fromJson(e as Map<String, dynamic>))
@@ -376,6 +386,7 @@ class Lecon {
       contexte: chapitre == null ? null : ContexteLecon.fromJson(chapitre),
       scriptAudio: SegmentAudio.listeDepuis(json['script_audio']),
       scriptRetenir: SegmentAudio.listeDepuis(json['script_retenir']),
+      classesIds: [for (final c in (json['classes_ids'] as List?) ?? const []) _entier(c)],
     );
   }
 }
