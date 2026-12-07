@@ -163,6 +163,9 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   ni changer un statut de leçon sans demande explicite de Bocar. En particulier,
   ne jamais passer une leçon à `publiee` : c'est lui qui publie, après
   vérification sur les cahiers. Ne rien ajouter à la base sans lui demander.
+  Le cahier fait foi ; sans cahier, une leçon peut être rédigée à partir des
+  sources de `contenu/sources_lecons/`, en complément (D45) : rédaction
+  originale, statut `a_verifier`, sur demande de Bocar seulement.
 - **Ne pas modifier le schéma sans accord** : proposer la migration, expliquer
   son effet sur les règles RLS, attendre la validation.
 - Garder l'application **simple** : pas de nouvelle dépendance ni de couche

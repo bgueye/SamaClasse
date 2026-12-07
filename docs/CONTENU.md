@@ -12,6 +12,12 @@ qui l'affichent et, plus tard, ceux qui permettent de le valider.
 - **Les leçons** : rédigées à partir des cahiers des enfants de Bocar
   (4ème et Seconde L), photographiés au fil de l'année. **Le cahier fait foi** :
   plan conservé, compléments signalés « Complément », rien d'inventé.
+- **Sans cahier (D45)** : une leçon peut être rédigée à partir des sources
+  recensées dans `contenu/sources_lecons/`, en complément. Rédaction
+  originale (rien de recopié), erreurs des sources corrigées, sources
+  rattachées (`lecon_sources`), statut `a_verifier` avec des points à
+  vérifier sur le niveau attendu. Un cahier arrivé ensuite l'emporte.
+  Essai : leçons 45, 46 et 47 (3ème), brouillons `contenu/lecons_essai/`.
 - Une version de travail de chaque leçon existe sous forme d'artefact sur
   claude.ai (`lecons.artefact_url`). La base est la version diffusée.
 - Tableau de référence du programme :

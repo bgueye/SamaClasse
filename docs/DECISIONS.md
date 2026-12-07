@@ -6,6 +6,23 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D45. Leçons rédigées à partir des sources : un complément au cahier
+*Bocar, 07/12/2026, après l'essai de trois leçons de 3ème (45, 46, 47).*
+**Le cahier fait toujours foi (D3)** : quand un cahier existe pour un
+chapitre, la leçon le suit. Pour les chapitres sans cahier (nouvelles
+classes, D40), une leçon peut être **rédigée à partir des sources** en
+ligne recensées dans `contenu/sources_lecons/` (programmes officiels,
+fascicules ADEM, Sunudaara, Nomad…). Règles :
+- rédaction originale, jamais de passage recopié (aucune source n'est
+  sous licence libre) ; erreurs des sources corrigées et notées ;
+- plan calé sur le programme sénégalais, compléments signalés ;
+- sources rattachées dans `lecon_sources` (nature `programme`) ;
+- statut `a_verifier`, avec des points à vérifier sur ce que les sources ne
+  tranchent pas (niveau attendu, notation du BFEM ou du bac) ;
+- publication seulement par un validateur, comme toute leçon ; un cahier
+  arrivé plus tard l'emporte (correction de la leçon, D33).
+Brouillons dans `contenu/lecons_essai/` (ou un dossier par classe).
+
 ### D44. Emploi du temps des enfants : grille saisie par le parent
 *Bocar, 07/12/2026 (plan `docs/PLAN_EMPLOI_DU_TEMPS.md`).*
 Le parent saisit l'emploi du temps de chaque enfant ; le parent et le
@@ -483,6 +500,8 @@ avec les cahiers. Les RLS l'imposent. Bocar seul publie.
 *Bocar.*
 Les leçons suivent les cahiers des élèves : plan conservé, compléments signalés,
 rien d'inventé. Les erreurs de fond de l'élève sont corrigées et listées.
+Complété par D45 (07/12/2026) : sans cahier, une leçon peut être rédigée à
+partir des sources, toujours vérifiée avant publication.
 
 ### D2. Base Supabase dédiée
 *Bocar.*
