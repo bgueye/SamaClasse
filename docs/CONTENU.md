@@ -18,6 +18,11 @@ qui l'affichent et, plus tard, ceux qui permettent de le valider.
   rattachées (`lecon_sources`), statut `a_verifier` avec des points à
   vérifier sur le niveau attendu. Un cahier arrivé ensuite l'emporte.
   Essai : leçons 45, 46 et 47 (3ème), brouillons `contenu/lecons_essai/`.
+  Brouillons par classe et matière dans `contenu/lecons/` ; requêtes
+  d'insertion (statut `a_verifier`, exercices, sources) produites par
+  `tool/lecons/generer_requetes.py`, qui refuse les apostrophes droites et le
+  gras dans les champs d'exercice et signale les exercices incohérents
+  (mode d'emploi en tête du script).
 - Une version de travail de chaque leçon existe sous forme d'artefact sur
   claude.ai (`lecons.artefact_url`). La base est la version diffusée.
 - Tableau de référence du programme :
