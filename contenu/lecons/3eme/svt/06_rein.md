@@ -1,36 +1,36 @@
-# Le rôle du rein dans l'excrétion urinaire et la régulation du milieu intérieur (3ème, SVT)
+# Le rôle du rein dans l’excrétion urinaire et la régulation du milieu intérieur (3ème, SVT)
 
 Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). Rien en base.
 
-- Chapitre : 3ème, SVT, n° 6 « Le rôle du rein dans l'excrétion urinaire et la régulation du milieu intérieur » (`chapitre_id` 345, statut `source`)
+- Chapitre : 3ème, SVT, n° 6 « Le rôle du rein dans l’excrétion urinaire et la régulation du milieu intérieur » (`chapitre_id` 345, statut `source`)
 - Statut prévu : `a_verifier`
 
 ## Titre
 
-Le rein épure le sang et fabrique l'urine
+Le rein épure le sang et fabrique l’urine
 
 ## Objectifs
 
-- Situer les organes de l'appareil urinaire
-- Comparer la composition du plasma et de l'urine
-- Décrire les étapes de la formation de l'urine dans le néphron
+- Situer les organes de l’appareil urinaire
+- Comparer la composition du plasma et de l’urine
+- Décrire les étapes de la formation de l’urine dans le néphron
 - Expliquer le rôle du rein dans la régulation du milieu intérieur
-- Citer des règles d'hygiène de l'appareil urinaire
+- Citer des règles d’hygiène de l’appareil urinaire
 
 ## Introduction
 
-Le fonctionnement des cellules produit des **déchets**, comme l'**urée**, qui passent dans le sang. S'ils s'accumulaient, ils deviendraient toxiques. Les **reins** filtrent le sang en permanence et rejettent ces déchets dans l'**urine**. Ils règlent aussi la quantité d'eau et de sels du corps.
+Le fonctionnement des cellules produit des **déchets**, comme l’**urée**, qui passent dans le sang. S’ils s’accumulaient, ils deviendraient toxiques. Les **reins** filtrent le sang en permanence et rejettent ces déchets dans l’**urine**. Ils règlent aussi la quantité d’eau et de sels du corps.
 
 ## Corps
 
-## 1. L'appareil urinaire
+## 1. L’appareil urinaire
 
 Il comprend :
 
 - deux **reins**, situés dans le dos, de chaque côté de la colonne vertébrale ; chacun reçoit le sang par une **artère rénale** et le renvoie par une **veine rénale** ;
-- deux **uretères**, qui conduisent l'urine vers la **vessie** ;
-- la **vessie**, qui stocke l'urine ;
-- l'**urètre**, par lequel l'urine est évacuée.
+- deux **uretères**, qui conduisent l’urine vers la **vessie** ;
+- la **vessie**, qui stocke l’urine ;
+- l’**urètre**, par lequel l’urine est évacuée.
 
 Les reins sont très **irrigués** : environ 1 700 litres de sang les traversent chaque jour, ce qui permet une épuration **continue** du sang.
 
@@ -48,37 +48,37 @@ Les reins sont très **irrigués** : environ 1 700 litres de sang les traversent
 
 On constate que :
 
-- les **protéines** ne passent pas dans l'urine (elles sont trop grosses pour être filtrées) ;
+- les **protéines** ne passent pas dans l’urine (elles sont trop grosses pour être filtrées) ;
 - le **glucose** est filtré puis entièrement **récupéré** ;
-- l'**urée** est très **concentrée** dans l'urine (environ 65 fois plus que dans le plasma) : le rein **élimine** les déchets.
+- l’**urée** est très **concentrée** dans l’urine (environ 65 fois plus que dans le plasma) : le rein **élimine** les déchets.
 
-## 3. La formation de l'urine
+## 3. La formation de l’urine
 
-Chaque rein contient environ un million de petits tubes, les **néphrons** (tubes urinifères). L'urine s'y forme en trois étapes :
+Chaque rein contient environ un million de petits tubes, les **néphrons** (tubes urinifères). L’urine s’y forme en trois étapes :
 
-1. **Filtration** : au niveau du **glomérule**, une partie du plasma passe dans le tube, sauf les protéines et les cellules du sang. C'est l'**urine primitive** (environ 180 L par jour).
-2. **Réabsorption** : le long du tube, l'**eau** (en grande partie), le **glucose** et une partie des sels **retournent** dans le sang.
+1. **Filtration** : au niveau du **glomérule**, une partie du plasma passe dans le tube, sauf les protéines et les cellules du sang. C’est l’**urine primitive** (environ 180 L par jour).
+2. **Réabsorption** : le long du tube, l’**eau** (en grande partie), le **glucose** et une partie des sels **retournent** dans le sang.
 3. **Sécrétion** : certaines substances passent du sang vers le tube.
 
-On obtient l'**urine définitive** : environ **1,5 L par jour**.
+On obtient l’**urine définitive** : environ **1,5 L par jour**.
 
 ## 4. La régulation du milieu intérieur
 
 Le **milieu intérieur** est le liquide qui baigne les cellules (sang, lymphe). Sa composition doit rester **constante**.
 
-Le rein ajuste l'urine selon les besoins :
+Le rein ajuste l’urine selon les besoins :
 
-- si on **boit beaucoup**, il élimine plus d'eau : l'urine est abondante et claire ;
-- si on **transpire beaucoup** ou boit peu, il retient l'eau : l'urine est rare et foncée ;
+- si on **boit beaucoup**, il élimine plus d’eau : l’urine est abondante et claire ;
+- si on **transpire beaucoup** ou boit peu, il retient l’eau : l’urine est rare et foncée ;
 - il élimine les **sels** en excès.
 
 Le rein participe ainsi à la **régulation** du milieu intérieur.
 
-## 5. Hygiène de l'appareil urinaire
+## 5. Hygiène de l’appareil urinaire
 
-- **Boire** suffisamment d'eau, surtout par forte chaleur.
+- **Boire** suffisamment d’eau, surtout par forte chaleur.
 - Ne pas abuser du **sel**.
-- Ne pas se retenir trop longtemps d'uriner.
+- Ne pas se retenir trop longtemps d’uriner.
 - Éviter de se baigner dans les **eaux stagnantes** : on peut y attraper la **bilharziose**, qui provoque du sang dans les urines.
 - Consulter un médecin en cas de douleur ou de sang dans les urines.
 

@@ -17,7 +17,7 @@ Dater les roches et les événements géologiques
 
 ## Introduction
 
-La Terre a environ **4,6 milliards d'années**. Comment les géologues savent-ils qu'une couche de roche est plus ancienne qu'une autre, ou que les dinosaures ont disparu il y a 66 millions d'années ? Ils utilisent deux méthodes : la **chronologie relative** et la **chronologie absolue**.
+La Terre a environ **4,6 milliards d’années**. Comment les géologues savent-ils qu’une couche de roche est plus ancienne qu’une autre, ou que les dinosaures ont disparu il y a 66 millions d’années ? Ils utilisent deux méthodes : la **chronologie relative** et la **chronologie absolue**.
 
 ## Corps
 
@@ -25,33 +25,33 @@ La Terre a environ **4,6 milliards d'années**. Comment les géologues savent-il
 
 Elle permet de **classer** les événements **les uns par rapport aux autres** (avant, après), sans donner de date en années. Elle repose sur des principes :
 
-- **Principe de superposition** : une couche sédimentaire est **plus récente** que celle qu'elle recouvre (si les couches n'ont pas été retournées).
+- **Principe de superposition** : une couche sédimentaire est **plus récente** que celle qu’elle recouvre (si les couches n’ont pas été retournées).
 - **Principe de continuité** : une même couche a le **même âge** sur toute son étendue.
-- **Principe de recoupement** : une faille ou une roche qui en **traverse** d'autres est **plus récente** que les roches traversées.
-- **Principe d'inclusion** : un morceau de roche **inclus** dans une autre est **plus ancien** que la roche qui le contient.
-- **Principe d'identité paléontologique** : deux couches qui contiennent les **mêmes fossiles stratigraphiques** ont le même âge, même si elles sont éloignées.
+- **Principe de recoupement** : une faille ou une roche qui en **traverse** d’autres est **plus récente** que les roches traversées.
+- **Principe d’inclusion** : un morceau de roche **inclus** dans une autre est **plus ancien** que la roche qui le contient.
+- **Principe d’identité paléontologique** : deux couches qui contiennent les **mêmes fossiles stratigraphiques** ont le même âge, même si elles sont éloignées.
 
 *[Schéma : coupe de couches sédimentaires traversées par une faille et un filon]*
 
 ## 2. La chronologie absolue
 
-Elle donne un **âge en années**. Elle utilise la **radioactivité** : certains éléments (atomes) contenus dans les roches se transforment spontanément en d'autres, à une vitesse constante.
+Elle donne un **âge en années**. Elle utilise la **radioactivité** : certains éléments (atomes) contenus dans les roches se transforment spontanément en d’autres, à une vitesse constante.
 
-La **période** (ou demi-vie) est le temps au bout duquel la moitié des atomes radioactifs s'est transformée.
+La **période** (ou demi-vie) est le temps au bout duquel la moitié des atomes radioactifs s’est transformée.
 
-*Exemple :* la période du **carbone 14** est d'environ **5 730 ans**. Après 5 730 ans, il reste la moitié du carbone 14 de départ ; après 11 460 ans, le quart ; etc.
+*Exemple :* la période du **carbone 14** est d’environ **5 730 ans**. Après 5 730 ans, il reste la moitié du carbone 14 de départ ; après 11 460 ans, le quart ; etc.
 
-En mesurant la quantité d'élément radioactif restant, on calcule l'âge. Le carbone 14 sert à dater les restes d'êtres vivants récents (jusqu'à environ 50 000 ans) ; d'autres éléments, à période très longue, datent les roches anciennes.
+En mesurant la quantité d’élément radioactif restant, on calcule l’âge. Le carbone 14 sert à dater les restes d’êtres vivants récents (jusqu’à environ 50 000 ans) ; d’autres éléments, à période très longue, datent les roches anciennes.
 
-## 3. L'échelle des temps géologiques
+## 3. L’échelle des temps géologiques
 
 | Ère | Période (environ) | Événements marquants |
 |---|---|---|
-| **Précambrien** | de 4,6 milliards à 541 millions d'années | formation de la Terre, premières formes de vie dans les océans |
-| **Primaire** (Paléozoïque) | de 541 à 252 millions d'années | explosion de la vie marine (trilobites), premiers poissons, plantes et animaux sur la terre ferme |
-| **Secondaire** (Mésozoïque) | de 252 à 66 millions d'années | règne des **dinosaures** (ammonites dans les mers), premiers mammifères et oiseaux |
-| **Tertiaire** (Cénozoïque) | de 66 à 2,6 millions d'années | développement des **mammifères**, formation de l'Himalaya |
-| **Quaternaire** | depuis 2,6 millions d'années | glaciations, développement du **genre humain** |
+| **Précambrien** | de 4,6 milliards à 541 millions d’années | formation de la Terre, premières formes de vie dans les océans |
+| **Primaire** (Paléozoïque) | de 541 à 252 millions d’années | explosion de la vie marine (trilobites), premiers poissons, plantes et animaux sur la terre ferme |
+| **Secondaire** (Mésozoïque) | de 252 à 66 millions d’années | règne des **dinosaures** (ammonites dans les mers), premiers mammifères et oiseaux |
+| **Tertiaire** (Cénozoïque) | de 66 à 2,6 millions d’années | développement des **mammifères**, formation de l’Himalaya |
+| **Quaternaire** | depuis 2,6 millions d’années | glaciations, développement du **genre humain** |
 
 Les limites entre les ères correspondent à de grandes **crises biologiques** : par exemple, la disparition des dinosaures et des ammonites à la fin du Secondaire.
 

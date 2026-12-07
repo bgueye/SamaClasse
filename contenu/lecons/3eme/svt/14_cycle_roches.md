@@ -17,7 +17,7 @@ Les trois familles de roches et leur cycle
 
 ## Introduction
 
-Le sable des plages, le grès des falaises, le basalte des Mamelles, le granite : ces roches n'ont pas la même origine. Pourtant, sur des millions d'années, une roche peut se transformer en une autre. C'est le **cycle des roches**.
+Le sable des plages, le grès des falaises, le basalte des Mamelles, le granite : ces roches n’ont pas la même origine. Pourtant, sur des millions d’années, une roche peut se transformer en une autre. C’est le **cycle des roches**.
 
 ## Corps
 
@@ -25,28 +25,28 @@ Le sable des plages, le grès des falaises, le basalte des Mamelles, le granite 
 
 | Famille | Formation | Exemples |
 |---|---|---|
-| **Magmatiques** | refroidissement d'un **magma** | **plutoniques** (refroidissement lent en profondeur, gros cristaux) : granite ; **volcaniques** (refroidissement rapide en surface, petits cristaux et verre) : basalte |
+| **Magmatiques** | refroidissement d’un **magma** | **plutoniques** (refroidissement lent en profondeur, gros cristaux) : granite ; **volcaniques** (refroidissement rapide en surface, petits cristaux et verre) : basalte |
 | **Sédimentaires** | dépôt et tassement de **sédiments** | sable, grès, argile, calcaire, latérite |
-| **Métamorphiques** | transformation à l'état solide par la **température** et la **pression** | schiste, gneiss, marbre |
+| **Métamorphiques** | transformation à l’état solide par la **température** et la **pression** | schiste, gneiss, marbre |
 
 ## 2. La formation des roches sédimentaires
 
-1. **Érosion** : l'eau, le vent, les écarts de température désagrègent les roches en surface.
-2. **Transport** : les débris sont emportés par les cours d'eau, le vent.
+1. **Érosion** : l’eau, le vent, les écarts de température désagrègent les roches en surface.
+2. **Transport** : les débris sont emportés par les cours d’eau, le vent.
 3. **Dépôt** (sédimentation) : ils se déposent en couches, surtout au fond des mers et des lacs.
-4. **Diagenèse** : les couches s'enfouissent, se tassent et se cimentent : les sédiments meubles deviennent une roche dure (le sable devient du grès).
+4. **Diagenèse** : les couches s’enfouissent, se tassent et se cimentent : les sédiments meubles deviennent une roche dure (le sable devient du grès).
 
 ## 3. Le cycle
 
-Les roches passent d'une famille à l'autre :
+Les roches passent d’une famille à l’autre :
 
 - les roches en surface sont **érodées** → sédiments → **roches sédimentaires** ;
 - enfouies en profondeur, elles subissent le **métamorphisme** → **roches métamorphiques** ;
 - à très haute température, elles **fondent** → **magma** ;
 - le magma refroidit → **roches magmatiques** (en profondeur ou en surface) ;
-- les mouvements de l'écorce terrestre (formation de montagnes) ramènent les roches en **surface**, où l'érosion recommence.
+- les mouvements de l’écorce terrestre (formation de montagnes) ramènent les roches en **surface**, où l’érosion recommence.
 
-Ce cycle est très **lent** : il dure des dizaines ou des centaines de millions d'années. Il est entretenu par l'**énergie du Soleil** (érosion par l'eau et le vent) et par la **chaleur interne** de la Terre (magma, métamorphisme, mouvements des plaques).
+Ce cycle est très **lent** : il dure des dizaines ou des centaines de millions d’années. Il est entretenu par l’**énergie du Soleil** (érosion par l’eau et le vent) et par la **chaleur interne** de la Terre (magma, métamorphisme, mouvements des plaques).
 
 *[Schéma : le cycle des roches, avec les trois familles reliées par érosion, sédimentation, métamorphisme, fusion, refroidissement et soulèvement]*
 

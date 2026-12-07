@@ -12,21 +12,21 @@ Les groupes sanguins et la transfusion
 ## Objectifs
 
 - Raconter la découverte des groupes sanguins
-- Expliquer la compatibilité et l'incompatibilité sanguines
-- Déterminer un groupe sanguin à partir d'un test d'agglutination
+- Expliquer la compatibilité et l’incompatibilité sanguines
+- Déterminer un groupe sanguin à partir d’un test d’agglutination
 - Représenter les transfusions possibles
 
 ## Introduction
 
-Autrefois, les transfusions de sang sauvaient parfois des blessés, mais en tuaient d'autres. Pourquoi ? En 1900, le médecin autrichien **Karl Landsteiner** découvre que tous les sangs ne sont pas identiques : il existe des **groupes sanguins**.
+Autrefois, les transfusions de sang sauvaient parfois des blessés, mais en tuaient d’autres. Pourquoi ? En 1900, le médecin autrichien **Karl Landsteiner** découvre que tous les sangs ne sont pas identiques : il existe des **groupes sanguins**.
 
 ## Corps
 
 ## 1. La découverte
 
-Landsteiner mélange les globules rouges (hématies) d'une personne avec le sérum d'une autre. Parfois, rien ne se passe ; parfois, les hématies s'**agglutinent** (elles se collent en amas). Dans le corps, ces amas bouchent les vaisseaux : c'est ce qui rendait certaines transfusions mortelles.
+Landsteiner mélange les globules rouges (hématies) d’une personne avec le sérum d’une autre. Parfois, rien ne se passe ; parfois, les hématies s’**agglutinent** (elles se collent en amas). Dans le corps, ces amas bouchent les vaisseaux : c’est ce qui rendait certaines transfusions mortelles.
 
-Il en déduit l'existence de quatre groupes : **A**, **B**, **AB** et **O** (système **ABO**).
+Il en déduit l’existence de quatre groupes : **A**, **B**, **AB** et **O** (système **ABO**).
 
 ## 2. Antigènes et anticorps du système ABO
 
@@ -40,7 +40,7 @@ Il en déduit l'existence de quatre groupes : **A**, **B**, **AB** et **O** (sys
 | **AB** | A et B | aucun |
 | **O** | aucun | anti-A et anti-B |
 
-Une personne n'a **jamais** l'anticorps qui correspond à son propre antigène. L'**agglutination** se produit quand un antigène rencontre l'anticorps correspondant (A avec anti-A, B avec anti-B) : c'est encore une réaction **spécifique**.
+Une personne n’a **jamais** l’anticorps qui correspond à son propre antigène. L’**agglutination** se produit quand un antigène rencontre l’anticorps correspondant (A avec anti-A, B avec anti-B) : c’est encore une réaction **spécifique**.
 
 ## 3. Déterminer son groupe
 
@@ -55,10 +55,10 @@ On dépose une goutte de sang dans un sérum **anti-A** et une autre dans un sé
 
 ## 4. La transfusion sanguine
 
-**Règle :** les hématies du **donneur** ne doivent pas porter d'antigène reconnu par les anticorps du plasma du **receveur**.
+**Règle :** les hématies du **donneur** ne doivent pas porter d’antigène reconnu par les anticorps du plasma du **receveur**.
 
-- Le groupe **O** (hématies sans antigène) peut donner à tous : c'est le **donneur universel**.
-- Le groupe **AB** (plasma sans anticorps) peut recevoir de tous : c'est le **receveur universel**.
+- Le groupe **O** (hématies sans antigène) peut donner à tous : c’est le **donneur universel**.
+- Le groupe **AB** (plasma sans anticorps) peut recevoir de tous : c’est le **receveur universel**.
 - Chacun peut donner à son propre groupe.
 
 > O → A, B, AB, O ; A → A, AB ; B → B, AB ; AB → AB

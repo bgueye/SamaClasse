@@ -1,13 +1,13 @@
-# La fermentation, un autre moyen de se procurer de l'énergie (3ème, SVT)
+# La fermentation, un autre moyen de se procurer de l’énergie (3ème, SVT)
 
 Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). Rien en base.
 
-- Chapitre : 3ème, SVT, n° 5 « La fermentation, un autre moyen de se procurer de l'énergie » (`chapitre_id` 344, statut `source`)
+- Chapitre : 3ème, SVT, n° 5 « La fermentation, un autre moyen de se procurer de l’énergie » (`chapitre_id` 344, statut `source`)
 - Statut prévu : `a_verifier`
 
 ## Titre
 
-La fermentation : de l'énergie sans dioxygène
+La fermentation : de l’énergie sans dioxygène
 
 ## Objectifs
 
@@ -18,33 +18,33 @@ La fermentation : de l'énergie sans dioxygène
 
 ## Introduction
 
-La pâte à pain gonfle, le jus de palme devient du vin de palme, le lait se transforme en lait caillé. Dans tous ces cas, des êtres vivants microscopiques (levures, bactéries) transforment les sucres, souvent en l'absence de dioxygène : c'est la **fermentation**.
+La pâte à pain gonfle, le jus de palme devient du vin de palme, le lait se transforme en lait caillé. Dans tous ces cas, des êtres vivants microscopiques (levures, bactéries) transforment les sucres, souvent en l’absence de dioxygène : c’est la **fermentation**.
 
 ## Corps
 
-## 1. L'expérience de la levure de bière
+## 1. L’expérience de la levure de bière
 
-On place de la **levure de bière** dans de l'eau sucrée (glucose), dans un flacon **fermé**, sans air, vers 30 °C.
+On place de la **levure de bière** dans de l’eau sucrée (glucose), dans un flacon **fermé**, sans air, vers 30 °C.
 
 Après quelque temps, on observe :
 
-- un **dégagement gazeux** : le gaz **trouble l'eau de chaux**, c'est du **dioxyde de carbone** ;
-- une **odeur d'alcool** : il s'est formé de l'**éthanol** ;
+- un **dégagement gazeux** : le gaz **trouble l’eau de chaux**, c’est du **dioxyde de carbone** ;
+- une **odeur d’alcool** : il s’est formé de l’**éthanol** ;
 - la quantité de **glucose diminue** ;
-- la température s'élève **légèrement**.
+- la température s’élève **légèrement**.
 
 ## 2. Les caractéristiques de la fermentation
 
 La **fermentation alcoolique** se déroule **sans dioxygène** :
 
-> **Glucose → éthanol (alcool) + dioxyde de carbone + un peu d'énergie**
+> **Glucose → éthanol (alcool) + dioxyde de carbone + un peu d’énergie**
 
-- La dégradation du glucose est **incomplète** : l'éthanol contient encore beaucoup d'énergie (il brûle).
-- Elle libère **peu d'énergie** : la levure se multiplie lentement.
+- La dégradation du glucose est **incomplète** : l’éthanol contient encore beaucoup d’énergie (il brûle).
+- Elle libère **peu d’énergie** : la levure se multiplie lentement.
 
-*Remarque :* si on fournit du dioxygène à la levure, elle **respire** : elle se multiplie beaucoup plus vite et produit peu d'alcool.
+*Remarque :* si on fournit du dioxygène à la levure, elle **respire** : elle se multiplie beaucoup plus vite et produit peu d’alcool.
 
-**Autre fermentation :** la **fermentation lactique**, réalisée par des bactéries, transforme le sucre du lait en **acide lactique** (lait caillé, yaourt). Nos **muscles**, lors d'un effort intense où le dioxygène manque, produisent aussi de l'acide lactique.
+**Autre fermentation :** la **fermentation lactique**, réalisée par des bactéries, transforme le sucre du lait en **acide lactique** (lait caillé, yaourt). Nos **muscles**, lors d’un effort intense où le dioxygène manque, produisent aussi de l’acide lactique.
 
 ## 3. Respiration et fermentation comparées
 

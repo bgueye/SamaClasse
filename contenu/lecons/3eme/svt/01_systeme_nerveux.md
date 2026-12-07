@@ -11,21 +11,21 @@ Le système nerveux : actes volontaires et réflexes
 
 ## Objectifs
 
-- Distinguer un acte volontaire d'un acte réflexe
+- Distinguer un acte volontaire d’un acte réflexe
 - Relier stimulus, organe des sens, récepteur et message nerveux
 - Décrire le trajet du message nerveux dans un acte volontaire et dans un réflexe
 - Connaître le rôle du cerveau et de la moelle épinière
-- Citer des règles d'hygiène du système nerveux
+- Citer des règles d’hygiène du système nerveux
 
 ## Introduction
 
-Quand on touche une marmite brûlante, la main se retire avant même qu'on y pense. Quand on décide d'écrire, la main obéit à notre volonté. Ces deux réactions sont commandées par le **système nerveux**, qui reçoit des informations du milieu, les traite et commande les muscles.
+Quand on touche une marmite brûlante, la main se retire avant même qu’on y pense. Quand on décide d’écrire, la main obéit à notre volonté. Ces deux réactions sont commandées par le **système nerveux**, qui reçoit des informations du milieu, les traite et commande les muscles.
 
 ## Corps
 
 ## 1. Les comportements et les organes des sens
 
-Notre organisme réagit sans cesse aux modifications du milieu. Ce qui provoque une réaction s'appelle un **stimulus** (une lumière, un son, une piqûre…).
+Notre organisme réagit sans cesse aux modifications du milieu. Ce qui provoque une réaction s’appelle un **stimulus** (une lumière, un son, une piqûre…).
 
 Les **organes des sens** contiennent des **récepteurs** sensibles à un type de stimulus :
 
@@ -42,18 +42,18 @@ Le récepteur excité produit un **message nerveux** qui circule le long des **n
 ## 2. Actes volontaires et actes réflexes
 
 - Un **acte volontaire** est décidé et contrôlé par la **volonté** (écrire, lancer un ballon). Il est commandé par le **cerveau**.
-- Un **acte réflexe** est une réponse **automatique, rapide et involontaire** à un stimulus (retirer la main d'une plaque chaude, cligner des yeux, réflexe rotulien). Il est souvent commandé par la **moelle épinière**.
+- Un **acte réflexe** est une réponse **automatique, rapide et involontaire** à un stimulus (retirer la main d’une plaque chaude, cligner des yeux, réflexe rotulien). Il est souvent commandé par la **moelle épinière**.
 
 ## 3. Le trajet du message nerveux
 
 Le système nerveux comprend :
 
-- les **centres nerveux** : l'**encéphale** (dont le **cerveau**), protégé par le crâne, et la **moelle épinière**, protégée par la colonne vertébrale ;
+- les **centres nerveux** : l’**encéphale** (dont le **cerveau**), protégé par le crâne, et la **moelle épinière**, protégée par la colonne vertébrale ;
 - les **nerfs**, qui relient les centres nerveux aux organes.
 
 **Dans un acte volontaire :** récepteur → **nerf sensitif** → moelle épinière → **cerveau** (qui décide) → moelle épinière → **nerf moteur** → **muscle** (organe effecteur).
 
-**Dans un acte réflexe :** récepteur → nerf sensitif → **moelle épinière** → nerf moteur → muscle. Le message ne passe pas par le cerveau pour déclencher la réponse : c'est pourquoi le réflexe est si rapide.
+**Dans un acte réflexe :** récepteur → nerf sensitif → **moelle épinière** → nerf moteur → muscle. Le message ne passe pas par le cerveau pour déclencher la réponse : c’est pourquoi le réflexe est si rapide.
 
 *[Schéma : trajet du message nerveux dans un réflexe (arc réflexe) et dans un acte volontaire]*
 
@@ -61,14 +61,14 @@ Le système nerveux comprend :
 
 Des **lésions** et des expériences ont montré que :
 
-- le **cerveau** est le siège des sensations conscientes, de la volonté et de la mémoire ; chaque zone a un rôle (zones de la vue, de l'audition, de la motricité…) ;
+- le **cerveau** est le siège des sensations conscientes, de la volonté et de la mémoire ; chaque zone a un rôle (zones de la vue, de l’audition, de la motricité…) ;
 - une lésion de la **moelle épinière** (accident) peut entraîner une **paralysie** des parties du corps situées sous la lésion ;
-- la section d'un **nerf** empêche le passage du message : la région concernée devient insensible ou ne peut plus bouger.
+- la section d’un **nerf** empêche le passage du message : la région concernée devient insensible ou ne peut plus bouger.
 
 ## 5. Hygiène du système nerveux
 
 - **Dormir** suffisamment (le sommeil repose le système nerveux).
-- Éviter l'**alcool**, le **tabac** et les **drogues**, qui perturbent le fonctionnement nerveux et créent une dépendance.
+- Éviter l’**alcool**, le **tabac** et les **drogues**, qui perturbent le fonctionnement nerveux et créent une dépendance.
 - Se protéger des **chocs** (casque à moto, ceinture de sécurité).
 - Avoir une alimentation équilibrée et éviter le surmenage.
 

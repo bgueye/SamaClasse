@@ -1,8 +1,8 @@
-# Aide à l'immunité (3ème, SVT)
+# Aide à l’immunité (3ème, SVT)
 
 Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). Rien en base.
 
-- Chapitre : 3ème, SVT, n° 10 « Aide à l'immunité » (`chapitre_id` 349, statut `source`)
+- Chapitre : 3ème, SVT, n° 10 « Aide à l’immunité » (`chapitre_id` 349, statut `source`)
 - Statut prévu : `a_verifier`
 
 ## Titre
@@ -11,39 +11,39 @@ La vaccination et la sérothérapie
 
 ## Objectifs
 
-- Raconter les découvertes à l'origine de la vaccination et de la sérothérapie
-- Expliquer le principe de la vaccination et l'importance des rappels
+- Raconter les découvertes à l’origine de la vaccination et de la sérothérapie
+- Expliquer le principe de la vaccination et l’importance des rappels
 - Expliquer le principe de la sérothérapie
 - Comparer le vaccin et le sérum
 
 ## Introduction
 
-Au Sénégal, les bébés reçoivent plusieurs vaccins pendant leur première année : contre la tuberculose, la rougeole, la poliomyélite… Et après une morsure de serpent, on peut recevoir un **sérum**. Vaccin et sérum aident l'organisme à se défendre, mais de façons très différentes.
+Au Sénégal, les bébés reçoivent plusieurs vaccins pendant leur première année : contre la tuberculose, la rougeole, la poliomyélite… Et après une morsure de serpent, on peut recevoir un **sérum**. Vaccin et sérum aident l’organisme à se défendre, mais de façons très différentes.
 
 ## Corps
 
 ## 1. Les découvertes de la vaccination
 
-- En **1796**, le médecin anglais **Edward Jenner** remarque que les fermières qui ont attrapé la « variole de la vache », une maladie bénigne, n'attrapent pas la variole humaine, souvent mortelle. Il inocule la variole de la vache à un enfant, qui est ensuite protégé contre la variole.
+- En **1796**, le médecin anglais **Edward Jenner** remarque que les fermières qui ont attrapé la « variole de la vache », une maladie bénigne, n’attrapent pas la variole humaine, souvent mortelle. Il inocule la variole de la vache à un enfant, qui est ensuite protégé contre la variole.
 - En **1885**, le Français **Louis Pasteur** met au point un vaccin contre la **rage**, avec des microbes **atténués** (rendus inoffensifs).
 
 ## 2. Le principe de la vaccination
 
 Un **vaccin** contient des microbes **tués** ou **atténués**, ou leurs toxines rendues inoffensives. Ils gardent leurs **antigènes** mais ne rendent pas malade.
 
-Le vaccin provoque une **réponse primaire** : l'organisme fabrique des anticorps et garde une **mémoire immunitaire**. Lors d'un contact avec le vrai microbe, la **réponse secondaire**, rapide et forte, l'élimine avant que la maladie ne se déclare.
+Le vaccin provoque une **réponse primaire** : l’organisme fabrique des anticorps et garde une **mémoire immunitaire**. Lors d’un contact avec le vrai microbe, la **réponse secondaire**, rapide et forte, l’élimine avant que la maladie ne se déclare.
 
-**Les rappels :** la quantité d'anticorps diminue avec le temps. Une nouvelle injection (**rappel**) provoque une réponse secondaire qui renforce et prolonge la protection. C'est pourquoi il faut respecter le **calendrier vaccinal**.
+**Les rappels :** la quantité d’anticorps diminue avec le temps. Une nouvelle injection (**rappel**) provoque une réponse secondaire qui renforce et prolonge la protection. C’est pourquoi il faut respecter le **calendrier vaccinal**.
 
-La vaccination est **préventive** : on vaccine avant la maladie. Elle a permis d'**éradiquer** la variole dans le monde (1980).
+La vaccination est **préventive** : on vaccine avant la maladie. Elle a permis d’**éradiquer** la variole dans le monde (1980).
 
 ## 3. La sérothérapie
 
-En **1890**, **Emil von Behring** et **Shibasaburo Kitasato** montrent que le sérum d'un animal immunisé contre la **diphtérie** ou le **tétanos** protège un autre animal. Le Français **Émile Roux** produit ensuite du sérum antidiphtérique à partir de chevaux.
+En **1890**, **Emil von Behring** et **Shibasaburo Kitasato** montrent que le sérum d’un animal immunisé contre la **diphtérie** ou le **tétanos** protège un autre animal. Le Français **Émile Roux** produit ensuite du sérum antidiphtérique à partir de chevaux.
 
-Un **sérum** contient des **anticorps tout faits**, produits par un autre organisme (souvent un cheval). Injecté à un malade, il agit **immédiatement**. Mais ces anticorps sont éliminés en quelques semaines : la protection est **temporaire**, et il n'y a pas de mémoire.
+Un **sérum** contient des **anticorps tout faits**, produits par un autre organisme (souvent un cheval). Injecté à un malade, il agit **immédiatement**. Mais ces anticorps sont éliminés en quelques semaines : la protection est **temporaire**, et il n’y a pas de mémoire.
 
-La sérothérapie est **curative** : on l'utilise en urgence (tétanos, morsure de serpent, diphtérie).
+La sérothérapie est **curative** : on l’utilise en urgence (tétanos, morsure de serpent, diphtérie).
 
 ## 4. Vaccin et sérum comparés
 
@@ -54,7 +54,7 @@ La sérothérapie est **curative** : on l'utilise en urgence (tétanos, morsure 
 | Action | lente (quelques jours à semaines) | **immédiate** |
 | Durée | **longue** (avec rappels) | **courte** (quelques semaines) |
 | Mémoire immunitaire | **oui** | non |
-| Immunité | **active** (l'organisme fabrique ses anticorps) | **passive** (anticorps reçus) |
+| Immunité | **active** (l’organisme fabrique ses anticorps) | **passive** (anticorps reçus) |
 
 ## À retenir
 

@@ -7,17 +7,17 @@ Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). R
 
 ## Titre
 
-Les organes et les cellules de l'immunité
+Les organes et les cellules de l’immunité
 
 ## Objectifs
 
 - Identifier les organes du système immunitaire
 - Citer les différents globules blancs et leur rôle
-- Interpréter la variation du nombre de globules blancs lors d'une infection
+- Interpréter la variation du nombre de globules blancs lors d’une infection
 
 ## Introduction
 
-Lors d'une angine, on sent parfois de petites boules gonflées sous la mâchoire : ce sont des **ganglions**. Ils font partie du **système immunitaire**, l'ensemble des organes et des cellules qui défendent l'organisme.
+Lors d’une angine, on sent parfois de petites boules gonflées sous la mâchoire : ce sont des **ganglions**. Ils font partie du **système immunitaire**, l’ensemble des organes et des cellules qui défendent l’organisme.
 
 ## Corps
 
@@ -29,17 +29,17 @@ Lors d'une angine, on sent parfois de petites boules gonflées sous la mâchoire
 | **Thymus** (dans la poitrine) | lieu de maturation des lymphocytes T |
 | **Ganglions lymphatiques** (cou, aisselles, aine) | lieux de rencontre entre globules blancs et microbes |
 | **Rate** | filtre le sang, contient de nombreux globules blancs |
-| **Amygdales**, végétations, appendice | défense à l'entrée des voies respiratoires et digestives |
+| **Amygdales**, végétations, appendice | défense à l’entrée des voies respiratoires et digestives |
 
 Ces organes sont reliés par le **sang** et la **lymphe**, qui circule dans les vaisseaux lymphatiques.
 
-*Observations :* un ganglion **gonfle** lors d'une infection voisine (angine, plaie infectée) : les globules blancs s'y multiplient. Chez un animal privé de thymus à la naissance, les défenses sont très affaiblies.
+*Observations :* un ganglion **gonfle** lors d’une infection voisine (angine, plaie infectée) : les globules blancs s’y multiplient. Chez un animal privé de thymus à la naissance, les défenses sont très affaiblies.
 
 ## 2. Les globules blancs (leucocytes)
 
 | Globules blancs | Rôle |
 |---|---|
-| **Polynucléaires** | phagocytose ; arrivent les premiers dans l'inflammation |
+| **Polynucléaires** | phagocytose ; arrivent les premiers dans l’inflammation |
 | **Monocytes**, qui deviennent **macrophages** dans les tissus | phagocytose de gros débris et de microbes |
 | **Lymphocytes B** | produisent les **anticorps** |
 | **Lymphocytes T** | détruisent les cellules infectées et aident les autres globules blancs |
@@ -50,9 +50,9 @@ Les polynucléaires et les macrophages assurent une défense **non spécifique**
 
 Un adulte en bonne santé a environ **4 000 à 10 000 globules blancs par mm³** de sang.
 
-Lors d'une **infection**, leur nombre **augmente** : la moelle osseuse en fabrique davantage pour combattre les microbes. Une **numération formule sanguine** (prise de sang) aide le médecin à reconnaître une infection.
+Lors d’une **infection**, leur nombre **augmente** : la moelle osseuse en fabrique davantage pour combattre les microbes. Une **numération formule sanguine** (prise de sang) aide le médecin à reconnaître une infection.
 
-À l'inverse, un nombre trop **faible** de globules blancs (par exemple de lymphocytes T dans l'infection par le VIH) **affaiblit** les défenses de l'organisme.
+À l’inverse, un nombre trop **faible** de globules blancs (par exemple de lymphocytes T dans l’infection par le VIH) **affaiblit** les défenses de l’organisme.
 
 ## À retenir
 

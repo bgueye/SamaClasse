@@ -1,51 +1,51 @@
-# Dysfonctionnement du système immunitaire : cas de l'infection au VIH/sida (3ème, SVT)
+# Dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida (3ème, SVT)
 
 Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). Rien en base.
 
-- Chapitre : 3ème, SVT, n° 11 « Dysfonctionnement du système immunitaire : cas de l'infection au VIH/sida » (`chapitre_id` 350, statut `source`)
+- Chapitre : 3ème, SVT, n° 11 « Dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida » (`chapitre_id` 350, statut `source`)
 - Statut prévu : `a_verifier`
 
 ## Titre
 
-L'infection par le VIH et le sida
+L’infection par le VIH et le sida
 
 ## Objectifs
 
-- Donner les caractéristiques de l'infection par le VIH
+- Donner les caractéristiques de l’infection par le VIH
 - Expliquer les notions de séropositivité et de séronégativité
-- Décrire l'évolution de l'infection
+- Décrire l’évolution de l’infection
 - Connaître les modes de transmission et les moyens de prévention
 
 ## Introduction
 
-Le **sida** (syndrome d'immunodéficience acquise) est causé par un virus, le **VIH** (virus de l'immunodéficience humaine). Ce virus s'attaque justement aux cellules qui défendent l'organisme. Aujourd'hui, on ne guérit pas du VIH, mais on peut l'**éviter**, le **dépister** et le **traiter**.
+Le **sida** (syndrome d’immunodéficience acquise) est causé par un virus, le **VIH** (virus de l’immunodéficience humaine). Ce virus s’attaque justement aux cellules qui défendent l’organisme. Aujourd’hui, on ne guérit pas du VIH, mais on peut l’**éviter**, le **dépister** et le **traiter**.
 
 ## Corps
 
 ## 1. Le virus et sa cible
 
-Le VIH infecte surtout les **lymphocytes T4**, des globules blancs qui organisent les défenses immunitaires. Il se multiplie à l'intérieur et les détruit peu à peu.
+Le VIH infecte surtout les **lymphocytes T4**, des globules blancs qui organisent les défenses immunitaires. Il se multiplie à l’intérieur et les détruit peu à peu.
 
 ## 2. Séropositif ou séronégatif
 
-Après l'infection, l'organisme fabrique des **anticorps anti-VIH**, mais ils ne suffisent pas à éliminer le virus.
+Après l’infection, l’organisme fabrique des **anticorps anti-VIH**, mais ils ne suffisent pas à éliminer le virus.
 
 Le **test de dépistage** recherche ces anticorps dans le sang :
 
-- présence d'anticorps : la personne est **séropositive** (elle est infectée et peut transmettre le virus, même sans être malade) ;
-- absence d'anticorps : elle est **séronégative**.
+- présence d’anticorps : la personne est **séropositive** (elle est infectée et peut transmettre le virus, même sans être malade) ;
+- absence d’anticorps : elle est **séronégative**.
 
 Les anticorps apparaissent quelques semaines après la contamination (**fenêtre sérologique**) : un test trop précoce peut être faussement négatif.
 
-## 3. L'évolution de l'infection
+## 3. L’évolution de l’infection
 
 | Phase | Ce qui se passe |
 |---|---|
 | **Primo-infection** (quelques semaines) | le virus se multiplie ; parfois fièvre, fatigue ; les anticorps apparaissent |
 | **Phase sans symptômes** (plusieurs années) | la personne paraît en bonne santé ; le nombre de lymphocytes T4 **diminue** lentement et le virus se multiplie |
-| **Sida** | les T4 sont très peu nombreux : les défenses s'effondrent ; des **maladies opportunistes** apparaissent |
+| **Sida** | les T4 sont très peu nombreux : les défenses s’effondrent ; des **maladies opportunistes** apparaissent |
 
-Les **maladies opportunistes** sont des infections que l'organisme repousse normalement sans difficulté : tuberculose, pneumonies, diarrhées, mycoses, certains cancers.
+Les **maladies opportunistes** sont des infections que l’organisme repousse normalement sans difficulté : tuberculose, pneumonies, diarrhées, mycoses, certains cancers.
 
 Plus le nombre de **virus augmente**, plus celui des **lymphocytes T4 diminue**.
 
@@ -57,14 +57,14 @@ Le VIH se transmet par trois voies :
 
 - **sexuelle** : rapports sexuels non protégés ;
 - **sanguine** : sang contaminé, objets tranchants partagés (lames, aiguilles, instruments non stérilisés) ;
-- **de la mère à l'enfant** : pendant la grossesse, l'accouchement ou l'allaitement.
+- **de la mère à l’enfant** : pendant la grossesse, l’accouchement ou l’allaitement.
 
 Il ne se transmet **pas** par : une poignée de main, un câlin, les repas partagés, les toilettes, la piqûre de moustique, la toux.
 
 ## 5. La prévention et le traitement
 
-- L'**abstinence**, la **fidélité** entre partenaires séronégatifs, le **préservatif**.
-- Ne jamais partager de lames, d'aiguilles ou d'objets tranchants ; exiger du matériel stérilisé.
+- L’**abstinence**, la **fidélité** entre partenaires séronégatifs, le **préservatif**.
+- Ne jamais partager de lames, d’aiguilles ou d’objets tranchants ; exiger du matériel stérilisé.
 - Le **dépistage** est gratuit et confidentiel. Une femme enceinte dépistée peut recevoir un traitement qui protège son bébé.
 - Les **antirétroviraux** (ARV) ne guérissent pas, mais ils bloquent la multiplication du virus : la personne vit longtemps et transmet beaucoup moins le virus.
 - Les personnes vivant avec le VIH ne doivent pas être **rejetées** : la discrimination les empêche de se faire dépister et soigner.

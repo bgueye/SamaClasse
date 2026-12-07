@@ -18,13 +18,13 @@ Volcans, séismes et plaques lithosphériques
 
 ## Introduction
 
-Les volcans et les tremblements de terre ne se produisent pas n'importe où. Le Sénégal en est presque épargné, alors que le Japon ou l'Indonésie en subissent souvent. Pourquoi ? Parce que la surface de la Terre est découpée en grandes **plaques** qui bougent lentement.
+Les volcans et les tremblements de terre ne se produisent pas n’importe où. Le Sénégal en est presque épargné, alors que le Japon ou l’Indonésie en subissent souvent. Pourquoi ? Parce que la surface de la Terre est découpée en grandes **plaques** qui bougent lentement.
 
 ## Corps
 
 ## 1. Zones actives et zones stables
 
-Sur une carte du monde, on constate que les **volcans** et les **séismes** se concentrent sur des **bandes étroites** : autour de l'océan Pacifique (la « ceinture de feu »), au milieu des océans, de la Méditerranée à l'Himalaya.
+Sur une carte du monde, on constate que les **volcans** et les **séismes** se concentrent sur des **bandes étroites** : autour de l’océan Pacifique (la « ceinture de feu »), au milieu des océans, de la Méditerranée à l’Himalaya.
 
 - Ces bandes sont les **zones actives** (instables).
 - Le reste du globe forme des **zones stables**, où volcans et séismes sont rares.
@@ -33,11 +33,11 @@ En superposant la carte des volcans et celle des séismes, on voit que ces zones
 
 ## 2. Les plaques lithosphériques
 
-La couche superficielle et rigide de la Terre, la **lithosphère** (environ 100 km d'épaisseur), est découpée en **plaques**. Les zones actives correspondent aux **limites** entre les plaques.
+La couche superficielle et rigide de la Terre, la **lithosphère** (environ 100 km d’épaisseur), est découpée en **plaques**. Les zones actives correspondent aux **limites** entre les plaques.
 
 On compte une douzaine de grandes plaques, dont : **africaine**, **eurasienne**, **nord-américaine**, **sud-américaine**, **pacifique**, **indo-australienne**, **antarctique**, ainsi que des plaques plus petites (Nazca, arabique, Caraïbes, Cocos, Philippines).
 
-Le **Sénégal** est situé **au milieu de la plaque africaine**, loin de ses limites : c'est une zone stable. Les collines des Mamelles, à Dakar, sont d'anciens volcans éteints depuis très longtemps.
+Le **Sénégal** est situé **au milieu de la plaque africaine**, loin de ses limites : c’est une zone stable. Les collines des Mamelles, à Dakar, sont d’anciens volcans éteints depuis très longtemps.
 
 *[Carte : principales plaques lithosphériques et sens de leurs mouvements]*
 
@@ -49,11 +49,11 @@ Les plaques se déplacent de quelques **centimètres par an**. À leurs limites,
 |---|---|---|
 | **Divergence** (écartement) | du magma monte et forme une nouvelle lithosphère ; volcanisme au niveau des **dorsales** océaniques | dorsale médio-atlantique, Islande, rift est-africain |
 | **Convergence** (rapprochement) | une plaque océanique plonge sous une autre (**subduction**, fosse, volcans explosifs, séismes) ; ou deux continents se heurtent (**collision**, chaîne de montagnes) | Andes, Japon ; Himalaya |
-| **Coulissement** | les plaques glissent l'une contre l'autre ; séismes | faille de San Andreas (Californie) |
+| **Coulissement** | les plaques glissent l’une contre l’autre ; séismes | faille de San Andreas (Californie) |
 
 ## 4. Une idée ancienne : la dérive des continents
 
-En 1912, **Alfred Wegener** remarque que les côtes de l'Afrique et de l'Amérique du Sud s'emboîtent comme un puzzle, et qu'on trouve les mêmes fossiles et les mêmes roches des deux côtés de l'Atlantique. Il propose que les continents étaient autrefois réunis en un seul (la **Pangée**) et se sont éloignés. Sa théorie, d'abord rejetée, a été confirmée et complétée dans les années 1960 : c'est la **tectonique des plaques**.
+En 1912, **Alfred Wegener** remarque que les côtes de l’Afrique et de l’Amérique du Sud s’emboîtent comme un puzzle, et qu’on trouve les mêmes fossiles et les mêmes roches des deux côtés de l’Atlantique. Il propose que les continents étaient autrefois réunis en un seul (la **Pangée**) et se sont éloignés. Sa théorie, d’abord rejetée, a été confirmée et complétée dans les années 1960 : c’est la **tectonique des plaques**.
 
 ## À retenir
 

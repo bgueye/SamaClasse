@@ -1,8 +1,8 @@
-# La respiration chez l'espèce humaine (3ème, SVT)
+# La respiration chez l’espèce humaine (3ème, SVT)
 
 Brouillon rédigé le 07/12/2026 **à partir des sources, sans cahier** (D45). Rien en base.
 
-- Chapitre : 3ème, SVT, n° 3 « La respiration chez l'espèce humaine » (`chapitre_id` 342, statut `source`)
+- Chapitre : 3ème, SVT, n° 3 « La respiration chez l’espèce humaine » (`chapitre_id` 342, statut `source`)
 - Statut prévu : `a_verifier`
 
 ## Titre
@@ -11,15 +11,15 @@ Les mouvements respiratoires et les échanges gazeux
 
 ## Objectifs
 
-- Décrire l'inspiration et l'expiration
+- Décrire l’inspiration et l’expiration
 - Montrer que la respiration consomme du dioxygène et rejette du dioxyde de carbone
-- Décrire le trajet de l'air dans l'appareil respiratoire
+- Décrire le trajet de l’air dans l’appareil respiratoire
 - Expliquer les échanges gazeux au niveau des alvéoles pulmonaires
-- Citer des règles d'hygiène respiratoire
+- Citer des règles d’hygiène respiratoire
 
 ## Introduction
 
-Nous respirons environ quinze fois par minute, sans y penser, le jour comme la nuit. Que se passe-t-il dans notre poitrine à chaque respiration ? Et pourquoi l'air que nous rejetons n'est-il pas le même que celui que nous inspirons ?
+Nous respirons environ quinze fois par minute, sans y penser, le jour comme la nuit. Que se passe-t-il dans notre poitrine à chaque respiration ? Et pourquoi l’air que nous rejetons n’est-il pas le même que celui que nous inspirons ?
 
 ## Corps
 
@@ -27,14 +27,14 @@ Nous respirons environ quinze fois par minute, sans y penser, le jour comme la n
 
 La respiration comprend deux mouvements :
 
-| | **Inspiration** (l'air entre) | **Expiration** (l'air sort) |
+| | **Inspiration** (l’air entre) | **Expiration** (l’air sort) |
 |---|---|---|
-| Côtes | se soulèvent | s'abaissent |
-| Diaphragme | se contracte et s'abaisse | se relâche et remonte |
+| Côtes | se soulèvent | s’abaissent |
+| Diaphragme | se contracte et s’abaisse | se relâche et remonte |
 | Volume de la cage thoracique | **augmente** | **diminue** |
 | Poumons | se gonflent | se dégonflent |
 
-On peut mesurer le **tour de poitrine** : il est plus grand après une inspiration qu'après une expiration.
+On peut mesurer le **tour de poitrine** : il est plus grand après une inspiration qu’après une expiration.
 
 ## 2. Air inspiré et air expiré
 
@@ -43,32 +43,32 @@ On peut mesurer le **tour de poitrine** : il est plus grand après une inspirati
 | Dioxygène (O₂) | environ **21 %** | environ **16 %** |
 | Dioxyde de carbone (CO₂) | environ **0,03 %** | environ **4 %** |
 | Diazote (N₂) | environ 78 % | environ 78 % |
-| Vapeur d'eau | variable | plus abondante |
+| Vapeur d’eau | variable | plus abondante |
 
-La respiration **consomme du dioxygène** et **rejette du dioxyde de carbone** et de la vapeur d'eau.
+La respiration **consomme du dioxygène** et **rejette du dioxyde de carbone** et de la vapeur d’eau.
 
-*Mise en évidence du CO₂ :* on souffle avec une paille dans de l'**eau de chaux** : elle se **trouble**. L'air expiré contient du dioxyde de carbone.
+*Mise en évidence du CO₂ :* on souffle avec une paille dans de l’**eau de chaux** : elle se **trouble**. L’air expiré contient du dioxyde de carbone.
 
-## 3. Le trajet de l'air
+## 3. Le trajet de l’air
 
-L'air entre par le **nez** (ou la bouche), passe par le **pharynx**, le **larynx**, la **trachée**, puis les **bronches** et les **bronchioles**, jusqu'aux **alvéoles pulmonaires**. L'ensemble forme l'**appareil respiratoire**.
+L’air entre par le **nez** (ou la bouche), passe par le **pharynx**, le **larynx**, la **trachée**, puis les **bronches** et les **bronchioles**, jusqu’aux **alvéoles pulmonaires**. L’ensemble forme l’**appareil respiratoire**.
 
-Le nez **réchauffe**, **humidifie** et **filtre** l'air grâce à ses poils et à son mucus.
+Le nez **réchauffe**, **humidifie** et **filtre** l’air grâce à ses poils et à son mucus.
 
 *[Schéma : appareil respiratoire légendé, des fosses nasales aux alvéoles]*
 
 ## 4. Les échanges gazeux dans les alvéoles
 
-Les poumons contiennent des millions d'**alvéoles** : de minuscules sacs à **paroi très fine**, entourés de nombreux **capillaires sanguins**. La surface totale des alvéoles est immense (environ 100 m²), ce qui facilite les échanges.
+Les poumons contiennent des millions d’**alvéoles** : de minuscules sacs à **paroi très fine**, entourés de nombreux **capillaires sanguins**. La surface totale des alvéoles est immense (environ 100 m²), ce qui facilite les échanges.
 
 Au niveau des alvéoles :
 
-- le **dioxygène** passe de l'air alvéolaire **vers le sang** ;
-- le **dioxyde de carbone** passe du sang **vers l'air alvéolaire**, puis est rejeté à l'expiration.
+- le **dioxygène** passe de l’air alvéolaire **vers le sang** ;
+- le **dioxyde de carbone** passe du sang **vers l’air alvéolaire**, puis est rejeté à l’expiration.
 
 Le sang qui sort des poumons est donc **riche en dioxygène** et pauvre en dioxyde de carbone. Il transporte le dioxygène vers tous les organes.
 
-*Le tissu pulmonaire* est rose, spongieux et élastique : un morceau de poumon d'animal **flotte** sur l'eau, car il contient de l'air.
+*Le tissu pulmonaire* est rose, spongieux et élastique : un morceau de poumon d’animal **flotte** sur l’eau, car il contient de l’air.
 
 ## 5. Hygiène respiratoire
 

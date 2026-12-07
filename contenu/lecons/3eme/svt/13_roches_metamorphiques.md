@@ -11,14 +11,14 @@ Le métamorphisme : des roches transformées sans fondre
 
 ## Objectifs
 
-- Définir le métamorphisme à partir d'une série de roches
+- Définir le métamorphisme à partir d’une série de roches
 - Reconnaître les caractères communs des roches métamorphiques
 - Comparer le granite et le gneiss
 - Relier le métamorphisme à la pression et à la température
 
 ## Introduction
 
-Le marbre des sols et des escaliers était autrefois du calcaire. L'ardoise était de l'argile. Ces roches ont été **transformées** en profondeur, sous l'effet de la chaleur et de la pression, **sans fondre** : ce sont des **roches métamorphiques**.
+Le marbre des sols et des escaliers était autrefois du calcaire. L’ardoise était de l’argile. Ces roches ont été **transformées** en profondeur, sous l’effet de la chaleur et de la pression, **sans fondre** : ce sont des **roches métamorphiques**.
 
 ## Corps
 
@@ -28,17 +28,17 @@ On compare des roches trouvées de plus en plus profondément dans une même ré
 
 > **argile → schiste (ardoise) → micaschiste → gneiss**
 
-D'une roche à l'autre :
+D’une roche à l’autre :
 
 - les **cristaux** deviennent de plus en plus **gros** et visibles ;
 - la roche se débite en **feuillets** (schistosité, foliation) ;
 - la **composition chimique** reste à peu près la même.
 
-Le **métamorphisme** est la transformation d'une roche **à l'état solide**, sous l'effet d'une augmentation de la **température** et de la **pression**. Les minéraux changent et se réorganisent, mais la roche ne fond pas.
+Le **métamorphisme** est la transformation d’une roche **à l’état solide**, sous l’effet d’une augmentation de la **température** et de la **pression**. Les minéraux changent et se réorganisent, mais la roche ne fond pas.
 
 ## 2. Les caractères des roches métamorphiques
 
-- Elles sont formées de **cristaux** (visibles à l'œil nu ou au microscope).
+- Elles sont formées de **cristaux** (visibles à l’œil nu ou au microscope).
 - Leurs minéraux sont souvent **aplatis** et **alignés** en lits parallèles (foliation) : la roche se casse en plaques.
 - Elles ne contiennent **pas de fossiles** (détruits par la transformation) ou seulement des traces déformées.
 
@@ -46,7 +46,7 @@ Le **métamorphisme** est la transformation d'une roche **à l'état solide**, s
 
 | | Granite | Gneiss |
 |---|---|---|
-| Origine | roche **magmatique** (refroidissement lent d'un magma en profondeur) | roche **métamorphique** |
+| Origine | roche **magmatique** (refroidissement lent d’un magma en profondeur) | roche **métamorphique** |
 | Minéraux | quartz, feldspath, mica | quartz, feldspath, mica |
 | Disposition des cristaux | **en désordre**, dans tous les sens | **alignés en lits** clairs et sombres |
 
@@ -54,7 +54,7 @@ Les deux roches ont les mêmes minéraux, mais leur **architecture** diffère : 
 
 ## 4. Autres exemples
 
-| Roche d'origine | Roche métamorphique |
+| Roche d’origine | Roche métamorphique |
 |---|---|
 | Argile | schiste, micaschiste, gneiss |
 | Calcaire | **marbre** |
@@ -63,9 +63,9 @@ Les deux roches ont les mêmes minéraux, mais leur **architecture** diffère : 
 ## 5. Où se produit le métamorphisme ?
 
 - En **profondeur**, lors de la formation des chaînes de montagnes (collision de plaques) : pression et température élevées.
-- Au **contact d'un magma** chaud qui monte : la chaleur transforme les roches voisines.
+- Au **contact d’un magma** chaud qui monte : la chaleur transforme les roches voisines.
 
-Au Sénégal oriental, on trouve des roches anciennes, dont des roches métamorphiques, témoins d'anciennes chaînes de montagnes aujourd'hui usées par l'érosion.
+Au Sénégal oriental, on trouve des roches anciennes, dont des roches métamorphiques, témoins d’anciennes chaînes de montagnes aujourd’hui usées par l’érosion.
 
 ## À retenir
 
