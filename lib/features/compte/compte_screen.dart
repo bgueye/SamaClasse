@@ -12,6 +12,7 @@ import '../../data/data.dart';
 import '../liaison/fiche_code_liaison.dart';
 import '../liaison/outils_liaison.dart';
 import '../liaison/telephone_lie.dart';
+import '../emploi_du_temps/outils_emploi.dart';
 import 'fiche_enfant.dart';
 import 'outils_compte.dart';
 
@@ -668,6 +669,8 @@ class _MesEnfantsState extends State<MesEnfants> {
               onSupprimer: () => _supprimer(e),
               onLier: () => _lierTelephone(e),
               onDelier: (a) => _delierTelephone(e, a),
+              onEmploiDuTemps: () =>
+                  context.push(adresseEmploiDuTemps(enfantId: e.id, prenom: e.prenom, classeId: e.classeId)),
             ),
           // 10 profils au plus par compte (règle de la base) : bouton masqué
           // une fois la limite atteinte plutôt qu'une erreur après coup.
@@ -749,6 +752,7 @@ class _CarteEnfant extends StatelessWidget {
     required this.onSupprimer,
     required this.onLier,
     required this.onDelier,
+    required this.onEmploiDuTemps,
   });
 
   final Enfant enfant;
@@ -764,6 +768,9 @@ class _CarteEnfant extends StatelessWidget {
   final VoidCallback onSupprimer;
   final VoidCallback onLier;
   final ValueChanged<AppareilLie> onDelier;
+
+  /// Emploi du temps de l'enfant (D44).
+  final VoidCallback onEmploiDuTemps;
 
   @override
   Widget build(BuildContext context) {
@@ -825,6 +832,10 @@ class _CarteEnfant extends StatelessWidget {
           // les boutons passent à la ligne.
           Wrap(
             children: [
+              TextButton(
+                onPressed: occupe ? null : onEmploiDuTemps,
+                child: Text('Emploi du temps', semanticsLabel: 'Emploi du temps ${dePrenom(enfant.prenom)}'),
+              ),
               TextButton(
                 onPressed: occupe ? null : onLier,
                 child: Text('Lier un téléphone', semanticsLabel: 'Lier le téléphone ${dePrenom(enfant.prenom)}'),

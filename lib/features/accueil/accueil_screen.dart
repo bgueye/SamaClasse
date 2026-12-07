@@ -10,6 +10,8 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/composants.dart';
 import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
+import '../emploi_du_temps/carte_aujourdhui.dart';
+import '../emploi_du_temps/outils_emploi.dart';
 import 'choix_classe.dart';
 
 /// Accueil élève : choix de la classe, reprise de la dernière leçon,
@@ -30,6 +32,10 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
 
   /// Profil enfant choisi sur ce téléphone (« Bonjour Awa ! »), phase 2.
   EnfantActif? _enfant;
+
+  /// Emploi du temps de cet enfant (D44), pour la carte « Aujourd'hui » ;
+  /// `null` ou vide : pas de carte.
+  List<Creneau>? _emploi;
 
   @override
   void didChangeDependencies() {
@@ -74,6 +80,36 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
   Future<void> _chargerEnfant() async {
     final enfant = await _scope.preferences.enfantActif();
     if (mounted) setState(() => _enfant = enfant);
+    await _chargerEmploi();
+  }
+
+  /// Carte « Aujourd'hui » (D44) : d'abord la copie du téléphone, affichée
+  /// sans attendre, puis la version du serveur si une session le permet
+  /// (parent connecté ou téléphone lié). Une erreur réseau garde la copie.
+  Future<void> _chargerEmploi() async {
+    final enfant = _enfant;
+    if (enfant == null) {
+      if (mounted && _emploi != null) setState(() => _emploi = null);
+      return;
+    }
+    final service = _scope.emploisDuTemps;
+    final copie = await service.copieLocale(enfant.id);
+    if (!mounted || _enfant?.id != enfant.id) return;
+    setState(() => _emploi = copie);
+    final compte = _scope.compte;
+    if (!compte.estConnecte && !compte.estAnonyme) return;
+    try {
+      final lu = await service.charger(enfant.id);
+      if (mounted && _enfant?.id == enfant.id) setState(() => _emploi = lu.creneaux);
+    } catch (_) {
+      // Sans réseau : la copie reste affichée.
+    }
+  }
+
+  void _ouvrirEmploi() {
+    final enfant = _enfant;
+    if (enfant == null) return;
+    context.push(adresseEmploiDuTemps(enfantId: enfant.id, prenom: enfant.prenom, classeId: _classeId ?? 0));
   }
 
   /// Retour de l'espace parents : le profil de ce téléphone, et donc la
@@ -107,6 +143,7 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
   Future<void> _actualiser() async {
     // En profite pour envoyer les résultats qui attendaient (D24).
     _scope.suivi.envoyer().ignore();
+    _chargerEmploi().ignore();
     await _scope.repository.actualiser();
     if (!mounted) return;
     final classes = _chargerClasses();
@@ -150,6 +187,7 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     SliverToBoxAdapter(child: _entete(classes)),
+                    if (_emploi?.isNotEmpty ?? false) SliverToBoxAdapter(child: _carteAujourdhui()),
                     if (_derniere != null) SliverToBoxAdapter(child: _CarteReprise(lecon: _derniere!, onTap: () => _ouvrir('/lecon/${_derniere!.id}'))),
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(24, 6, 24, 8),
@@ -169,6 +207,20 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
           },
         ),
       ),
+    );
+  }
+
+  /// Carte « Aujourd'hui », avec les noms et couleurs des matières de la
+  /// classe affichée (attendus avant d'afficher, pour ne pas montrer
+  /// « Cours » un instant).
+  Widget _carteAujourdhui() {
+    return FutureBuilder<List<MatiereDeClasse>>(
+      future: _matieres,
+      builder: (context, instantane) {
+        if (!instantane.hasData && !instantane.hasError) return const SizedBox.shrink();
+        final matieres = {for (final m in instantane.data ?? const <MatiereDeClasse>[]) m.matiereId: m};
+        return CarteAujourdhui(creneaux: _emploi!, matieres: matieres, onTap: _ouvrirEmploi);
+      },
     );
   }
 

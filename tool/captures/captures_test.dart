@@ -22,6 +22,7 @@ import 'package:samaclasse/core/services/preferences.dart';
 import 'package:samaclasse/core/theme/theme.dart';
 import 'package:samaclasse/data/data.dart';
 import 'package:samaclasse/features/fiche/contenu_fiche.dart';
+import 'package:samaclasse/features/emploi_du_temps/outils_emploi.dart';
 import 'package:samaclasse/features/fiche/fiche_pdf.dart';
 import 'package:image/image.dart' as img;
 
@@ -263,6 +264,58 @@ void main() {
       await _capturer(tester, '${nom}_20_choix_classe_bouton');
       await tester.tap(find.text('Changer de classe'));
       await _capturer(tester, '${nom}_21_choix_classe_fenetre');
+    });
+  }
+
+  // Emploi du temps (D44) : carte « Aujourd'hui » de l'accueil, puis l'écran
+  // (onglets sur téléphone, grille sur le web). Seconde L, photo docs/photos.
+  for (final (nom, taille, echelle) in [
+    ('tel', tailleTelephone, 1.0),
+    ('tel_200', tailleTelephone, 2.0),
+    ('web', tailleWeb, 1.0),
+  ]) {
+    testWidgets('emploi du temps : $nom', (tester) async {
+      horlogeEmploi = () => DateTime(2026, 12, 7, 10, 30); // un lundi
+      addTearDown(() => horlogeEmploi = DateTime.now);
+      Creneau c(int jour, String debut, String fin, {int? matiere, String? libelle, String? note}) =>
+          Creneau(jour: jour, debut: Heure.parse(debut), fin: Heure.parse(fin), matiereId: matiere, libelle: libelle, note: note);
+      final emploi = [
+        c(1, '08:00', '08:55', matiere: 4),
+        c(1, '08:55', '09:55', matiere: 4),
+        c(1, '12:15', '13:10', libelle: 'Anglais', note: 'Salle 07'),
+        c(1, '13:10', '14:05', libelle: 'Anglais', note: 'Salle 07'),
+        c(1, '14:15', '15:10', matiere: 2),
+        c(2, '10:00', '10:55', matiere: 5),
+        c(2, '10:55', '11:50', matiere: 5),
+        c(2, '12:15', '13:10', libelle: 'Espagnol'),
+        c(3, '08:00', '08:55', libelle: 'Anglais'),
+        c(3, '10:00', '10:55', matiere: 6),
+        c(4, '08:00', '08:55', matiere: 3),
+        c(4, '12:15', '13:10', matiere: 4),
+        c(5, '08:00', '08:55', libelle: 'EPS'),
+        c(5, '10:00', '10:55', matiere: 10),
+        c(5, '12:15', '13:10', matiere: 1),
+      ];
+      const moussa = Enfant(id: 2, prenom: 'Moussa', classeId: 2);
+      final compte = FauxCompte(lieA: moussa, emplois: {2: emploi});
+      await lancerApp(
+        tester,
+        depot: FauxDepot(),
+        compte: compte,
+        preferences: FaussesPreferences(classe: 2, enfant: const EnfantActif(id: 2, prenom: 'Moussa', lie: true)),
+        taille: taille,
+        echelleTexte: echelle,
+      );
+      await _capturer(tester, '${nom}_40_accueil_aujourdhui');
+      await lancerApp(
+        tester,
+        depot: FauxDepot(),
+        compte: compte,
+        chemin: '/emploi-du-temps/2?prenom=Moussa&classe=2',
+        taille: taille,
+        echelleTexte: echelle,
+      );
+      await _capturer(tester, '${nom}_41_emploi_du_temps');
     });
   }
 

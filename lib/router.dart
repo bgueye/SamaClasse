@@ -5,6 +5,7 @@ import 'core/widgets/composants.dart';
 import 'core/widgets/etats.dart';
 import 'data/data.dart';
 import 'features/a_propos/a_propos_screen.dart';
+import 'features/emploi_du_temps/emploi_du_temps_screen.dart';
 import 'features/accueil/accueil_screen.dart';
 import 'features/compte/compte_screen.dart';
 import 'features/correction/correction_screen.dart';
@@ -51,6 +52,21 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
             GoRoute(path: 'lier', builder: (context, state) => const LierScreen()),
             GoRoute(path: 'suivi', builder: (context, state) => const SuiviScreen()),
             GoRoute(path: 'validation', builder: (context, state) => const ValidationScreen()),
+            // Emploi du temps d'un enfant (D44). Prénom et classe dans l'adresse :
+            // l'écran s'affiche sans relire le profil, même hors connexion.
+            GoRoute(
+              path: 'emploi-du-temps/:enfantId',
+              builder: (context, state) {
+                final enfantId = int.tryParse(state.pathParameters['enfantId'] ?? '');
+                if (enfantId == null) return const PageIntrouvable();
+                final prenom = state.uri.queryParameters['prenom']?.trim();
+                return EmploiDuTempsScreen(
+                  enfantId: enfantId,
+                  prenom: prenom == null || prenom.isEmpty ? 'ton enfant' : prenom,
+                  classeId: int.tryParse(state.uri.queryParameters['classe'] ?? ''),
+                );
+              },
+            ),
             GoRoute(
               path: 'classe/:classeId/matiere/:matiereId',
               builder: (context, state) {
