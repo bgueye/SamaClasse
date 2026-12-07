@@ -316,6 +316,28 @@ void main() {
         echelleTexte: echelle,
       );
       await _capturer(tester, '${nom}_41_emploi_du_temps');
+
+      // Saisie par le parent (étape 4) : les cours, une case, les horaires.
+      final parent = FauxCompte(connecte: 'parent@exemple.sn', enfants: const [moussa], emplois: {2: emploi});
+      await lancerApp(
+        tester,
+        depot: FauxDepot(),
+        compte: parent,
+        chemin: '/emploi-du-temps/2/modifier?prenom=Moussa&classe=2',
+        taille: taille,
+        echelleTexte: echelle,
+      );
+      await _capturer(tester, '${nom}_42_saisie_cours');
+      await tester.tap(find.text('Français').first);
+      await _capturer(tester, '${nom}_43_saisie_case');
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1. Horaires et jours'));
+      await _capturer(tester, '${nom}_44_saisie_horaires');
+      await tester.ensureVisible(find.text('Ajouter un horaire'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ajouter un horaire'));
+      await _capturer(tester, '${nom}_45_saisie_fenetre_horaire');
     });
   }
 

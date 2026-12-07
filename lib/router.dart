@@ -6,6 +6,7 @@ import 'core/widgets/etats.dart';
 import 'data/data.dart';
 import 'features/a_propos/a_propos_screen.dart';
 import 'features/emploi_du_temps/emploi_du_temps_screen.dart';
+import 'features/emploi_du_temps/saisie_emploi_screen.dart';
 import 'features/accueil/accueil_screen.dart';
 import 'features/compte/compte_screen.dart';
 import 'features/correction/correction_screen.dart';
@@ -66,6 +67,22 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
                   classeId: int.tryParse(state.uri.queryParameters['classe'] ?? ''),
                 );
               },
+              routes: [
+                // Saisie par le parent (D44, étape 4).
+                GoRoute(
+                  path: 'modifier',
+                  builder: (context, state) {
+                    final enfantId = int.tryParse(state.pathParameters['enfantId'] ?? '');
+                    if (enfantId == null) return const PageIntrouvable();
+                    final prenom = state.uri.queryParameters['prenom']?.trim();
+                    return SaisieEmploiScreen(
+                      enfantId: enfantId,
+                      prenom: prenom == null || prenom.isEmpty ? 'votre enfant' : prenom,
+                      classeId: int.tryParse(state.uri.queryParameters['classe'] ?? ''),
+                    );
+                  },
+                ),
+              ],
             ),
             GoRoute(
               path: 'classe/:classeId/matiere/:matiereId',

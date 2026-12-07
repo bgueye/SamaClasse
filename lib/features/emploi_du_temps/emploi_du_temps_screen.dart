@@ -65,11 +65,59 @@ class _EmploiDuTempsScreenState extends State<EmploiDuTempsScreen> {
     return (emploi: emploi, matieres: {for (final m in matieres) m.matiereId: m});
   }
 
+  /// Parent : ouvre la saisie, puis relit l'emploi du temps au retour.
+  Future<void> _modifier() async {
+    await context.push(
+      adresseSaisieEmploi(enfantId: widget.enfantId, prenom: widget.prenom, classeId: widget.classeId ?? 0),
+    );
+    if (!mounted) return;
+    setState(() {
+      _chargement = _charger();
+    });
+  }
+
   Future<void> _actualiser() async {
     final chargement = _charger();
-    setState(() { _chargement = chargement; });
+    setState(() {
+      _chargement = chargement;
+    });
     await chargement;
   }
+
+  /// En-tête de l'écran : retour, titre, « Modifier » (parent). Il défile
+  /// avec les cours : à 200 %, un en-tête fixe ne laisserait presque plus de
+  /// place à la liste.
+  List<Widget> _entete() => [
+    const Padding(
+      padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
+      child: LienRetour(libelle: 'Retour'),
+    ),
+    Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+      child: Semantics(
+        header: true,
+        child: Text('Emploi du temps ${dePrenom(widget.prenom)}', style: Styles.cahier(taille: 24)),
+      ),
+    ),
+    // « Modifier » : parent connecté seulement (D44). Sous le titre
+    // plutôt qu'à côté : à 200 %, le titre garde toute la largeur.
+    ListenableBuilder(
+      listenable: _scope.compte,
+      builder: (context, _) => _scope.compte.estConnecte
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 24, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _modifier,
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Modifier l’emploi du temps'),
+                ),
+              ),
+            )
+          : const SizedBox.shrink(),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -80,43 +128,39 @@ class _EmploiDuTempsScreenState extends State<EmploiDuTempsScreen> {
             final large = contraintes.maxWidth >= largeurGrilleEmploi;
             return LargeurLecture(
               maxLargeur: large ? 1100 : 720,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
-                    child: LienRetour(libelle: 'Retour'),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-                    child: Semantics(
-                      header: true,
-                      child: Text('Emploi du temps ${dePrenom(widget.prenom)}', style: Styles.cahier(taille: 24)),
-                    ),
-                  ),
-                  Expanded(
-                    child: FutureBuilder<_DonneesEmploi>(
-                      future: _chargement,
-                      builder: (context, instantane) {
-                        if (instantane.hasError) {
-                          return MessageErreur(
-                            erreur: instantane.error!,
-                            onReessayer: () => setState(() { _chargement = _charger(); }),
-                          );
-                        }
-                        if (!instantane.hasData) return const Chargement();
-                        final donnees = instantane.data!;
-                        if (donnees.emploi.estVide) return _Vide(prenom: widget.prenom);
-                        return RefreshIndicator(
-                          onRefresh: _actualiser,
-                          child: large
-                              ? _GrilleSemaine(donnees: donnees, onOuvrir: _ouvrirMatiere)
-                              : _ParJour(donnees: donnees, onOuvrir: _ouvrirMatiere),
-                        );
-                      },
-                    ),
-                  ),
-                ],
+              child: FutureBuilder<_DonneesEmploi>(
+                future: _chargement,
+                builder: (context, instantane) {
+                  // Chargement, erreur, vide : l'en-tête au-dessus du message.
+                  Widget avecEntete(Widget message) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ..._entete(),
+                      Expanded(child: message),
+                    ],
+                  );
+                  if (instantane.hasError) {
+                    return avecEntete(
+                      MessageErreur(
+                        erreur: instantane.error!,
+                        onReessayer: () => setState(() {
+                          _chargement = _charger();
+                        }),
+                      ),
+                    );
+                  }
+                  if (!instantane.hasData) return avecEntete(const Chargement());
+                  final donnees = instantane.data!;
+                  if (donnees.emploi.estVide) {
+                    return avecEntete(_Vide(prenom: widget.prenom, onAjouter: _modifier));
+                  }
+                  return RefreshIndicator(
+                    onRefresh: _actualiser,
+                    child: large
+                        ? _GrilleSemaine(entete: _entete(), donnees: donnees, onOuvrir: _ouvrirMatiere)
+                        : _ParJour(entete: _entete(), donnees: donnees, onOuvrir: _ouvrirMatiere),
+                  );
+                },
               ),
             );
           },
@@ -139,9 +183,10 @@ typedef _Ouvrir = VoidCallback? Function(Creneau creneau, Map<int, MatiereDeClas
 /// Pas encore d'emploi du temps. Le parent le saisit depuis l'espace
 /// parents (vouvoiement) ; l'enfant le demande (tutoiement).
 class _Vide extends StatelessWidget {
-  const _Vide({required this.prenom});
+  const _Vide({required this.prenom, required this.onAjouter});
 
   final String prenom;
+  final VoidCallback onAjouter;
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +196,13 @@ class _Vide extends StatelessWidget {
       texte: parent
           ? 'L’emploi du temps ${dePrenom(prenom)} n’a pas encore été ajouté.'
           : 'Demande à ton parent de l’ajouter depuis son espace parents.',
+      action: parent
+          ? FilledButton.icon(
+              onPressed: onAjouter,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Ajouter l’emploi du temps'),
+            )
+          : null,
     );
   }
 }
@@ -173,8 +225,10 @@ class _MentionHorsLigne extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _ParJour extends StatefulWidget {
-  const _ParJour({required this.donnees, required this.onOuvrir});
+  const _ParJour({required this.entete, required this.donnees, required this.onOuvrir});
 
+  /// En-tête de l'écran, en tête de la liste (il défile avec elle).
+  final List<Widget> entete;
   final _DonneesEmploi donnees;
   final _Ouvrir onOuvrir;
 
@@ -185,7 +239,8 @@ class _ParJour extends StatefulWidget {
 class _ParJourState extends State<_ParJour> {
   /// Jour affiché : au départ, aujourd'hui s'il reste un cours, sinon le
   /// prochain jour de classe (le samedi soir, on prépare lundi).
-  late int _jour = prochainJourDeClasse(widget.donnees.emploi.creneaux, horlogeEmploi()) ??
+  late int _jour =
+      prochainJourDeClasse(widget.donnees.emploi.creneaux, horlogeEmploi()) ??
       joursDeClasse(widget.donnees.emploi.creneaux).first;
 
   @override
@@ -199,6 +254,7 @@ class _ParJourState extends State<_ParJour> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.only(bottom: 32),
       children: [
+        ...widget.entete,
         if (widget.donnees.emploi.horsLigne) const _MentionHorsLigne(),
         // Onglets des jours : défilent si besoin (samedi, texte à 200 %).
         SingleChildScrollView(
@@ -233,9 +289,7 @@ class _ParJourState extends State<_ParJour> {
             child: _CarteCours(
               creneau: c,
               matieres: widget.donnees.matieres,
-              enCours: c.jour == maintenant.weekday &&
-                  c.debut <= Heure.de(maintenant) &&
-                  Heure.de(maintenant) < c.fin,
+              enCours: c.jour == maintenant.weekday && c.debut <= Heure.de(maintenant) && Heure.de(maintenant) < c.fin,
               onTap: widget.onOuvrir(c, widget.donnees.matieres),
             ),
           ),
@@ -356,7 +410,10 @@ class _CarteCours extends StatelessWidget {
                       children: [
                         Text(plageHoraire(creneau), style: Styles.secondaire.copyWith(fontSize: 14)),
                         const SizedBox(height: 2),
-                        Text(nom, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Couleurs.texte)),
+                        Text(
+                          nom,
+                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Couleurs.texte),
+                        ),
                         if (creneau.note != null && creneau.note!.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(creneau.note!, style: Styles.secondaire),
@@ -388,8 +445,9 @@ class _CarteCours extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _GrilleSemaine extends StatelessWidget {
-  const _GrilleSemaine({required this.donnees, required this.onOuvrir});
+  const _GrilleSemaine({required this.entete, required this.donnees, required this.onOuvrir});
 
+  final List<Widget> entete;
   final _DonneesEmploi donnees;
   final _Ouvrir onOuvrir;
 
@@ -408,29 +466,34 @@ class _GrilleSemaine extends StatelessWidget {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      padding: const EdgeInsets.only(bottom: 32),
       children: [
+        ...entete,
         if (donnees.emploi.horsLigne) const _MentionHorsLigne(),
-        Table(
-          border: TableBorder.all(color: Couleurs.bordureCarte, width: 1),
-          columnWidths: const {0: IntrinsicColumnWidth()},
-          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-          children: [
-            TableRow(
-              decoration: const BoxDecoration(color: Couleurs.segment),
-              children: [
-                const _CaseEntete(texte: 'Horaires'),
-                for (final j in jours) _CaseEntete(texte: libelleJour(j), souligne: j == aujourdhui),
-              ],
-            ),
-            for (final h in horaires)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Table(
+            border: TableBorder.all(color: Couleurs.bordureCarte, width: 1),
+            columnWidths: const {0: IntrinsicColumnWidth()},
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            children: [
               TableRow(
+                decoration: const BoxDecoration(color: Couleurs.segment),
                 children: [
-                  _CaseEntete(texte: '${h.debut.libelle} – ${h.fin.libelle}'),
-                  for (final j in jours) _CaseGrille(creneau: caseDe(j, h), matieres: donnees.matieres, onOuvrir: onOuvrir),
+                  const _CaseEntete(texte: 'Horaires'),
+                  for (final j in jours) _CaseEntete(texte: libelleJour(j), souligne: j == aujourdhui),
                 ],
               ),
-          ],
+              for (final h in horaires)
+                TableRow(
+                  children: [
+                    _CaseEntete(texte: '${h.debut.libelle} – ${h.fin.libelle}'),
+                    for (final j in jours)
+                      _CaseGrille(creneau: caseDe(j, h), matieres: donnees.matieres, onOuvrir: onOuvrir),
+                  ],
+                ),
+            ],
+          ),
         ),
       ],
     );

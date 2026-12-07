@@ -17,6 +17,11 @@ DateTime Function() horlogeEmploi = DateTime.now;
 String adresseEmploiDuTemps({required int enfantId, required String prenom, required int classeId}) =>
     Uri(path: '/emploi-du-temps/$enfantId', queryParameters: {'prenom': prenom, 'classe': '$classeId'}).toString();
 
+/// Adresse de la saisie de l'emploi du temps (parent).
+String adresseSaisieEmploi({required int enfantId, required String prenom, required int classeId}) =>
+    Uri(path: '/emploi-du-temps/$enfantId/modifier', queryParameters: {'prenom': prenom, 'classe': '$classeId'})
+        .toString();
+
 /// Nom affiché d'un cours : la matière de l'application, le libellé libre
 /// (« EPS »), ou « Cours » pour une matière inconnue de la classe (profil
 /// changé de classe depuis la saisie).
