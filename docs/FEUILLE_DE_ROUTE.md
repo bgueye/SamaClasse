@@ -349,6 +349,18 @@ téléphone sauf mention :
   `3.0.0-dev` seulement au 13/11/2026) : suivre le guide de migration
   officiel ; le code utilise déjà `publishableKey`.
 
+### Emploi du temps des enfants (D44) ✅ livré le 07/12/2026
+
+Demande de Bocar (photos d'emplois du temps réels dans `docs/photos/`).
+Plan : `docs/PLAN_EMPLOI_DU_TEMPS.md`. Table `creneaux` (migration
+`emplois_du_temps`), saisie par le parent (horaires et jours, puis cours,
+copie d'un jour, chevauchements signalés), consultation par le parent et le
+téléphone lié (onglets par jour, grille sur le web, hors connexion), carte
+« Aujourd'hui » à l'accueil. Essayé sur le téléphone le 07/12/2026 : bon.
+Pour plus tard : lecture d'une photo, rappels, semaines A et B.
+
+---
+
 ## Phase 6 : tout le cursus (D40, D41) : commencée le 06/12/2026
 
 Décisions de Bocar du 06/12/2026 : toutes les classes (6ème à Terminale) et

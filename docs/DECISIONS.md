@@ -6,6 +6,26 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D44. Emploi du temps des enfants : grille saisie par le parent
+*Bocar, 07/12/2026 (plan `docs/PLAN_EMPLOI_DU_TEMPS.md`).*
+Le parent saisit l'emploi du temps de chaque enfant ; le parent et le
+téléphone lié de l'enfant (D32) le consultent, même hors connexion.
+**Grille saisie seule, pas de photo gardée** : un emploi du temps dit où se
+trouve un enfant à chaque heure, on ne garde que le jour, les heures, la
+matière (ou un libellé libre : EPS, arabe) et une note courte (salle,
+« tous les 15 jours ») ; ni nom d'école ni nom de professeur. Table
+`creneaux`, règles RLS (le parent écrit, le téléphone lié lit, une session
+anonyme n'écrit jamais), fonction `enregistrer_emploi_du_temps` en
+`security invoker` qui remplace toute la grille d'un coup. Les horaires de
+l'école ne sont pas une table : ce sont les couples (début, fin) présents.
+Saisie en deux étapes (horaires et jours, puis cours), heures de 5 en 5
+minutes, « Copier ce jour sur… », chevauchements signalés avant l'envoi.
+Consultation : un onglet par jour sur téléphone, la grille sur le web
+large ; toucher un cours ouvre sa matière. Carte « Aujourd'hui » à
+l'accueil pour l'enfant du téléphone (prochain cours mis en avant).
+Écartés pour plus tard : lecture automatique d'une photo (service externe),
+rappels par notification, semaines A et B.
+
 ### D43. Choix de classe rangé par type d'enseignement, puis par série
 *Bocar, 06/12/2026.*
 Avec les séries franco-arabes (22 classes), la fenêtre « Choisis ta

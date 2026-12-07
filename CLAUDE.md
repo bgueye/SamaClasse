@@ -115,10 +115,10 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 609/609, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 690/690, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
-  `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`).
+  `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`, `FauxStockageEmplois`).
 - Pour un nouvel écran : ses quatre états et 200 % dans un test d'écran
   (`test/features/`), et un coup d'œil avec `tool/captures/captures_test.dart`.
 - Écrans livrés : accueil, matière, leçon, exercices, « À propos », « Espace
@@ -126,7 +126,8 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   la leçon », « Lier ce téléphone », « Téléphone d'Awa », « Versions de la
   leçon », aperçu d'une correction, « Signaler une erreur » (fenêtre, D38), « Interroge-moi » (cartes de
   révision et mode parent, D35), « Envoyer cette leçon », « Fiche à imprimer »
-  (PDF, D36), mode projection (D35). La lecture ne
+  (PDF, D36), mode projection (D35), « Emploi du temps d'Awa » (consultation
+  et saisie par le parent, carte « Aujourd'hui » à l'accueil, D44). La lecture ne
   demande jamais de compte.
 - Les 13 leçons sont publiées (16/11/2026), ainsi que la leçon 28
   (anglais, 4ème, avec un script oral) au 19/11/2026.
@@ -137,10 +138,12 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 19 migrations, de `schema_programme_lecons` à `classes_filiere_serie`
+- Base : 20 migrations, de `schema_programme_lecons` à `emplois_du_temps`
   (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
   la classe d'un chapitre se lit par son programme ; `chapitres.classe_id`
-  retiré le 06/12/2026 ; D43 : `classes.filiere` et `classes.serie`).
+  retiré le 06/12/2026 ; D43 : `classes.filiere` et `classes.serie` ; D44 :
+  table `creneaux` et fonction `enregistrer_emploi_du_temps`, en
+  `security invoker`).
   Bocar est rédacteur et validateur. Conseiller de sécurité, attendu : les
   fonctions `security definer` appelables par `authenticated` (contrôles
   faits dans les fonctions), `signaler_erreur` appelable par `anon`

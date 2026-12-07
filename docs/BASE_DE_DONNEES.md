@@ -352,6 +352,19 @@ Les énumérations Dart (`lib/data/models.dart`) reprennent ces valeurs ; une
 valeur inconnue lève une `FormatException` explicite. Ajouter une valeur en
 base impose de l'ajouter côté Dart dans la même livraison.
 
+### `creneaux` : emploi du temps des enfants (D44)
+Une ligne par cours : `id`, `enfant_id` (supprimé avec l'enfant), `jour`
+(1 = lundi … 7 = dimanche), `debut`, `fin` (`time`, heure locale ;
+`fin > debut`), `matiere_id` (facultatif) ou `libelle` (1 à 30 caractères,
+matière absente de l'application), `note` (40 caractères au plus).
+Contraintes : matière ou libellé ; `unique (enfant_id, jour, debut)`.
+Ni photo, ni école, ni professeur.
+Fonction `enregistrer_emploi_du_temps(p_enfant_id, p_creneaux jsonb)`,
+`security invoker` : supprime puis réinsère toute la grille d'un enfant,
+dans la même transaction, sous les règles RLS (elle ne contourne rien) ;
+refuse un paramètre qui n'est pas un tableau (22023). Lecture par
+l'application : `from('creneaux').select(...).eq('enfant_id', id)`.
+
 ## Règles RLS
 
 RLS activée sur toutes les tables. Contenu en lecture seule pour `anon` et
@@ -366,6 +379,7 @@ RLS activée sur toutes les tables. Contenu en lecture seule pour `anon` et
 | `redacteurs` | `authenticated` : sa propre ligne (savoir s'il est rédacteur) ; aucune écriture ; `anon` : rien |
 | `lectures` | `authenticated` : celles de ses enfants (lecture, ajout, mise à jour), leçons publiées seulement ; pas de suppression ; `anon` : rien |
 | `resultats` | `authenticated` : ceux de ses enfants (lecture, ajout), exercices publiés seulement ; ni modification ni suppression ; `anon` : rien |
+| `creneaux` (D44) | parent : ceux de ses enfants (lecture, ajout, modification, suppression) ; téléphone lié : lecture de ceux de son enfant ; session anonyme : aucune écriture (règles restrictives) ; `anon` : rien |
 | `lecons`, `exercices`, `lecon_sources` (en plus) | rédacteur : tout, quel que soit le statut |
 | `points_leves` | rédacteur : lecture, ajout (point réellement à vérifier, en son nom), suppression avant publication ; `anon` et non-rédacteurs : rien |
 | `signalements` | rédacteur : lecture ; écriture par `signaler_erreur` (tous) et `traiter_signalement` (rédacteur) seulement ; `anon` et non-rédacteurs : rien en lecture |
@@ -382,6 +396,14 @@ Tests du 15/11/2026 (phase 4, leçons fictives annulées) : un parent ou `anon`
 ne voit que les leçons publiées, ne lève aucun point, ne publie pas ; un
 rédacteur voit tout, ne lève qu'un point réel en son nom, ne publie qu'une
 leçon « à vérifier » dont tous les points sont levés, une seule fois.
+Tests du 07/12/2026 (D44, deux parents et un téléphone lié fictifs,
+annulés) : un parent écrit, relit et remplace l'emploi du temps de son
+enfant, ne voit ni n'écrit celui d'un autre ; fin avant le début, case
+vide, paramètre mal formé refusés ; le téléphone lié lit sans rien pouvoir
+ajouter, modifier ou supprimer ; `anon` ne lit rien et n'appelle pas la
+fonction ; supprimer l'enfant efface ses créneaux. Conseiller : `creneaux`
+apparaît dans « Anonymous Access Policies » (lecture du téléphone lié),
+attendu.
 Conseiller de sécurité : avertissement attendu sur `publier_lecon`
 (`security definer` exécutable par `authenticated`), voulu, contrôles faits
 dans la fonction.

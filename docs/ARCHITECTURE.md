@@ -111,6 +111,11 @@ lib/
     correction/fiche_demande_correction.dart « Demander une correction » : raison, points
     correction/apercu_texte.dart      texte d'une leçon sur page Seyès (aperçu, version)
     correction/reserve_redacteurs.dart message « Réservé aux rédacteurs »
+    emploi_du_temps/emploi_du_temps_screen.dart « Emploi du temps d'Awa » : onglets des jours, grille (web), D44
+    emploi_du_temps/saisie_emploi_screen.dart   saisie par le parent : horaires et jours, puis cours
+    emploi_du_temps/grille_saisie.dart          état de la saisie (logique pure) : horaires, cases, copie
+    emploi_du_temps/carte_aujourdhui.dart       carte « Aujourd'hui » de l'accueil
+    emploi_du_temps/outils_emploi.dart          adresses, nomCours(), annonceProchainCours(), horlogeEmploi
     suivi/suivi_screen.dart           « Suivi de mes enfants » (maquette Parent, phase 3)
     suivi/statistiques.dart           debutSemaine(), bilanSemaine(), derniersExercices()…
     validation/validation_screen.dart « Leçons à vérifier » (maquette Validation, rédacteurs)
@@ -206,6 +211,8 @@ assets/fonts/                   polices embarquées (dont les polices de secours
 | `/lecon/:leconId/versions` | `VersionsScreen` | `redaction.versions(id)`, `estValidateur()`, `correctionDe(id)` (D33) |
 | `/validation` | `ValidationScreen` | `redaction.estRedacteur()`, puis `leconsAVerifier()` et `pointsLeves()` |
 | `/lecon/:leconId/schemas` | `SchemasScreen` | `redaction.estRedacteur()`, puis `texteLecon(id)` et `schemasLecon(id)` (en base, pas la copie locale) |
+| `/emploi-du-temps/:enfantId?prenom=&classe=` | `EmploiDuTempsScreen` | `emploisDuTemps.charger(id)` (copie locale sans réseau), `matieres(classe)` (D44) |
+| `/emploi-du-temps/:enfantId/modifier?prenom=&classe=` | `SaisieEmploiScreen` | parent connecté ; mêmes données ; `emploisDuTemps.enregistrer()` |
 | `/suivi` | `SuiviScreen` | envoie d'abord la file du suivi, puis `compte.enfants()`, `lectures()`, `resultats()`, `classes()`, `lecons()` |
 
 Règles :

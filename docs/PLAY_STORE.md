@@ -65,6 +65,7 @@ POUR LES PARENTS
 • Un espace parents facultatif : connexion par un code reçu par e-mail, sans mot de passe.
 • Un profil pour chaque enfant, avec son prénom et sa classe seulement. Son téléphone se lie à son profil avec un code.
 • Le suivi de la semaine : leçons lues, exercices réussis, jours travaillés, et « Que lui demander ce soir ? ».
+• L'emploi du temps de chaque enfant, saisi une fois par le parent : l'enfant voit sur son téléphone ses cours du jour et le prochain cours.
 • Jamais ce que l'enfant écrit dans les exercices : seulement le résultat.
 
 POUR LES ENSEIGNANTS
@@ -84,7 +85,7 @@ Politique de confidentialité : https://samaclasse.app/confidentialite/
 Contact : contact@samaclasse.app
 ```
 
-(2 033 caractères.)
+(2 174 caractères.)
 
 Points vérifiés dans le code : « Écouter l'essentiel » a un script pour les
 23 leçons ; « Écouter la leçon » n'en a qu'un (leçon 28), il n'est donc pas
@@ -206,6 +207,7 @@ Aucune n'est vendue ni utilisée pour de la publicité.
 | Infos personnelles › Nom | prénom de chaque enfant | Fonctionnalités de l'appli | Oui |
 | Activité dans l'appli › Interactions avec l'appli | leçons lues (date) ; résultats aux exercices (réussi ou non, score, date) ; jamais le texte saisi | Fonctionnalités de l'appli (suivi du parent) | Oui |
 | Activité dans l'appli › Autre contenu généré par l'utilisateur | précision facultative d'un signalement d'erreur (500 caractères au plus) | Fonctionnalités de l'appli (correction des leçons) | Oui |
+| Activité dans l'appli › Autre contenu généré par l'utilisateur | emploi du temps d'un enfant saisi par le parent : jour, heures, matière, note courte (D44) ; ni photo, ni école, ni professeur | Fonctionnalités de l'appli | Oui |
 | Photos et vidéos › Photos | schémas photographiés par les rédacteurs (comptes attribués à la main) | Fonctionnalités de l'appli | Oui |
 | Identifiants de l'appareil ou autres › Autres ID | identifiant technique anonyme d'un téléphone d'enfant lié ; type d'appareil (« Android ») | Fonctionnalités de l'appli | Oui |
 | Identifiants de l'appareil ou autres › Autres ID | empreinte de l'adresse IP d'un signalement, effacée après une heure (décision 3) | Prévention de la fraude, sécurité et conformité | Oui |

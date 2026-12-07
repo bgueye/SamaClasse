@@ -1,6 +1,7 @@
 # Plan : emploi du temps des enfants
 
-Plan rédigé le 07/12/2026 à la demande de Bocar. **Rien n'est encore fait.**
+Plan rédigé le 07/12/2026 à la demande de Bocar. **Réalisé le 07/12/2026**
+(étapes 1 à 5, décision D44), essayé sur le téléphone : bon.
 Décisions de Bocar : grille saisie seule (pas de photo gardée), salle dans
 une note libre, carte « Aujourd'hui » à l'accueil. Une fois le plan validé,
 il devient la décision D44 dans `DECISIONS.md` et une étape de
