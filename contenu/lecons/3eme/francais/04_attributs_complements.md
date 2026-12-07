@@ -79,7 +79,7 @@ Un CC peut être un groupe nominal (avec ou sans préposition), un adverbe (*hie
   {
     "type": "qcm",
     "niveau": "je_connais",
-    "enonce": "Quelle est la fonction du groupe en gras ?",
+    "enonce": "Quelle est la fonction du groupe entre guillemets ?",
     "donnees": {
       "questions": [
         {

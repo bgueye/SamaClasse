@@ -76,7 +76,7 @@ Le complément d’agent de la phrase passive devient le **sujet** de la phrase 
   {
     "type": "qcm",
     "niveau": "je_connais",
-    "enonce": "Quel est le sujet du verbe en gras ?",
+    "enonce": "Quel est le sujet du verbe entre guillemets ?",
     "donnees": {
       "questions": [
         {
@@ -116,7 +116,7 @@ Le complément d’agent de la phrase passive devient le **sujet** de la phrase 
   {
     "type": "relier",
     "niveau": "je_connais",
-    "enonce": "Relie chaque groupe en gras à sa fonction.",
+    "enonce": "Relie chaque groupe entre guillemets à sa fonction.",
     "donnees": {
       "gauche": [
         "Elle lit « un roman ».",

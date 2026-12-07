@@ -75,7 +75,7 @@ Certains adjectifs sont complétés par un groupe introduit par une préposition
   {
     "type": "relier",
     "niveau": "je_connais",
-    "enonce": "Relie chaque groupe en gras à sa fonction.",
+    "enonce": "Relie chaque groupe entre guillemets à sa fonction.",
     "donnees": {
       "gauche": [
         "un pagne « coloré »",
@@ -102,7 +102,7 @@ Certains adjectifs sont complétés par un groupe introduit par une préposition
   {
     "type": "qcm",
     "niveau": "j_applique",
-    "enonce": "Quelle est la fonction du groupe en gras ?",
+    "enonce": "Quelle est la fonction du groupe entre guillemets ?",
     "donnees": {
       "questions": [
         {

@@ -105,7 +105,7 @@ Pour trouver la classe, on observe **ce que le mot accompagne** ou **ce qu’il 
   {
     "type": "relier",
     "niveau": "je_connais",
-    "enonce": "Relie chaque mot souligné à sa classe : « Le **petit** garçon court **vers** la mer **et** il plonge **courageusement**. »",
+    "enonce": "Relie chaque mot en gras à sa classe : « Le **petit** garçon court **vers** la mer **et** il plonge **courageusement**. »",
     "donnees": {
       "gauche": [
         "petit",
@@ -132,7 +132,7 @@ Pour trouver la classe, on observe **ce que le mot accompagne** ou **ce qu’il 
   {
     "type": "qcm",
     "niveau": "j_applique",
-    "enonce": "Quelle est la classe du mot en gras ?",
+    "enonce": "Quelle est la classe du mot entre guillemets ?",
     "donnees": {
       "questions": [
         {
