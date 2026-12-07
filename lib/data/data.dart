@@ -3,6 +3,7 @@ export 'compte.dart';
 export 'contenu_hors_ligne.dart';
 export 'copie_locale.dart';
 export 'correction.dart';
+export 'emploi_du_temps.dart';
 export 'instantane.dart';
 export 'liaison.dart';
 export 'models.dart';

@@ -17,6 +17,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'emploi_du_temps.dart';
 import 'liaison.dart';
 import 'suivi.dart';
 
@@ -91,6 +92,17 @@ abstract class Compte extends ChangeNotifier {
   /// aux [limite] derniers (assez pour « Cette semaine » et « Derniers
   /// exercices »).
   Future<List<ResultatExercice>> resultats({int limite = 500});
+
+  // --- Emploi du temps (D44) ---
+
+  /// Créneaux de l'emploi du temps de l'enfant [enfantId]. Le parent lit
+  /// ceux de ses enfants, le téléphone lié ceux de son enfant (règles RLS).
+  /// Passer de préférence par `EmploisDuTemps`, qui garde une copie locale.
+  Future<List<Creneau>> emploiDuTemps(int enfantId);
+
+  /// Parent : remplace tout l'emploi du temps de l'enfant [enfantId]
+  /// (fonction `enregistrer_emploi_du_temps`, d'un seul coup).
+  Future<void> enregistrerEmploiDuTemps(int enfantId, List<Creneau> creneaux);
 
   // --- Téléphones des enfants (D32) ---
 
@@ -218,6 +230,25 @@ class CompteSupabase extends Compte {
         .limit(limite);
     return lignes.map(ResultatExercice.fromJson).toList();
   }
+
+  // --- Emploi du temps (D44) ---
+
+  @override
+  Future<List<Creneau>> emploiDuTemps(int enfantId) async {
+    final lignes = await _client
+        .from('creneaux')
+        .select('jour, debut, fin, matiere_id, libelle, note')
+        .eq('enfant_id', enfantId)
+        .order('jour')
+        .order('debut');
+    return lignes.map(Creneau.fromJson).toList();
+  }
+
+  @override
+  Future<void> enregistrerEmploiDuTemps(int enfantId, List<Creneau> creneaux) => _client.rpc<void>(
+        'enregistrer_emploi_du_temps',
+        params: {'p_enfant_id': enfantId, 'p_creneaux': [for (final c in creneaux) c.toJson()]},
+      );
 
   // --- Téléphones des enfants (D32) ---
 

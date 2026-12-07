@@ -77,6 +77,9 @@ Future<void> main() async {
     // « Signaler une erreur » (D38) : fonction `signaler_erreur`, ouverte à
     // tous, limitée par la base.
     signalement: EnvoiSignalementSupabase(Supabase.instance.client),
+    // Emploi du temps des enfants (D44) : lu par le compte (règles RLS),
+    // dernière version gardée sur l'appareil.
+    emploisDuTemps: EmploisDuTemps(compte: compte, stockage: StockageEmploisLocal()),
     child: const SamaClasseApp(),
   ));
 }

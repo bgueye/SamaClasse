@@ -20,6 +20,7 @@ class AppScope extends InheritedWidget {
     required this.suivi,
     required this.redaction,
     required this.signalement,
+    required this.emploisDuTemps,
     this.choixImage = const ChoixImageSysteme(),
     this.creerMoteurVocal = MoteurFlutterTts.new,
     this.partage = const PartageSysteme(),
@@ -45,6 +46,10 @@ class AppScope extends InheritedWidget {
   /// « Signaler une erreur » (D38) : ouvert à tous, même sans compte. Un
   /// faux dans les tests.
   final EnvoiSignalement signalement;
+
+  /// Emplois du temps des enfants (D44), avec copie locale pour la
+  /// consultation hors connexion.
+  final EmploisDuTemps emploisDuTemps;
 
   /// Appareil photo et galerie, pour ajouter un schéma à une leçon
   /// (rédacteurs, phase 5). Remplacé par un faux dans les tests.
@@ -76,6 +81,7 @@ class AppScope extends InheritedWidget {
       suivi != oldWidget.suivi ||
       redaction != oldWidget.redaction ||
       signalement != oldWidget.signalement ||
+      emploisDuTemps != oldWidget.emploisDuTemps ||
       choixImage != oldWidget.choixImage ||
       creerMoteurVocal != oldWidget.creerMoteurVocal ||
       partage != oldWidget.partage ||

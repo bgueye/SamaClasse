@@ -252,13 +252,42 @@ class FauxCompte extends Compte {
     List<LectureLecon>? lectures,
     List<ResultatExercice>? resultats,
     List<AppareilLie>? appareils,
+    Map<int, List<Creneau>>? emplois,
     this.lieA,
   })  : _email = connecte,
+        emploisEnBase = {...?emplois},
         _enfants = [...?enfants],
         lecturesEnBase = [...?lectures],
         resultatsEnBase = [...?resultats],
         appareilsEnBase = [...?appareils],
         anonyme = lieA != null;
+
+  // --- Emploi du temps (D44) ---
+
+  /// Emplois du temps « en base », par enfant.
+  final Map<int, List<Creneau>> emploisEnBase;
+
+  /// Enregistrements reçus (enfant, créneaux), dans l'ordre.
+  final emploisEnregistres = <(int, List<Creneau>)>[];
+
+  @override
+  Future<List<Creneau>> emploiDuTemps(int enfantId) async {
+    await _avant('emploiDuTemps');
+    // Comme les règles RLS : le parent lit ses enfants, le téléphone lié le
+    // sien ; sinon, rien (pas d'erreur, une liste vide).
+    final autorise = anonyme ? lieA?.id == enfantId : _email != null && _enfants.any((e) => e.id == enfantId);
+    return autorise ? List.of(emploisEnBase[enfantId] ?? const []) : const [];
+  }
+
+  @override
+  Future<void> enregistrerEmploiDuTemps(int enfantId, List<Creneau> creneaux) async {
+    await _avant('enregistrerEmploiDuTemps');
+    if (anonyme || _email == null || !_enfants.any((e) => e.id == enfantId)) {
+      throw StateError('Refusé par les règles RLS (test)');
+    }
+    emploisEnBase[enfantId] = List.of(creneaux);
+    emploisEnregistres.add((enfantId, List.of(creneaux)));
+  }
 
   // --- Téléphones des enfants (D32) ---
 
@@ -483,6 +512,17 @@ class FauxEnvoi implements EnvoiSuivi {
 }
 
 /// File d'envoi en mémoire (le vrai stockage demande une plateforme).
+/// Copie locale des emplois du temps, en mémoire (D44).
+class FauxStockageEmplois implements StockageEmplois {
+  final textes = <int, String>{};
+
+  @override
+  Future<String?> lire(int enfantId) async => textes[enfantId];
+
+  @override
+  Future<void> ecrire(int enfantId, String texte) async => textes[enfantId] = texte;
+}
+
 class FauxStockageFile implements StockageFile {
   String? texte;
 
@@ -1097,6 +1137,7 @@ Future<void> lancerApp(
   MoteurVocal? moteurVocal,
   Partage? partage,
   Impression? impression,
+  StockageEmplois? stockageEmplois,
   String chemin = '/',
   Size taille = tailleTelephone,
   double echelleTexte = 1,
@@ -1132,6 +1173,7 @@ Future<void> lancerApp(
     creerMoteurVocal: () => moteurVocal ?? FauxMoteurVocal(),
     partage: partage ?? FauxPartage(),
     impression: impression ?? FausseImpression(),
+    emploisDuTemps: EmploisDuTemps(compte: leCompte, stockage: stockageEmplois ?? FauxStockageEmplois()),
     child: SamaClasseApp(emplacementInitial: chemin),
   ));
 }
