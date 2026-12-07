@@ -26,3 +26,7 @@ ios/Flutter/flutter_export_environment.sh
 # Divers
 .DS_Store
 Thumbs.db
+
+# Photos de travail (emplois du temps réels : noms d’école et de professeurs),
+# jamais dans le dépôt.
+docs/photos/
