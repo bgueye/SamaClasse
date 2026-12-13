@@ -1,0 +1,20 @@
+[
+  {
+    "lecon_id": 242,
+    "fichier": "lecon242_schema1_commerce_triangulaire.png",
+    "repere": "*[Schéma : carte simplifiée de l’océan Atlantique avec le commerce triangulaire, flèche de l’Europe vers l’Afrique (pacotille, tissus, armes, alcool), flèche de l’Afrique vers l’Amérique (captifs), flèche de l’Amérique vers l’Europe (sucre, café, coton, tabac)]*",
+    "description": "Carte du commerce triangulaire : 1. de l’Europe vers l’Afrique, tissus, armes, alcool et pacotille ; 2. de l’Afrique vers l’Amérique, les captifs africains ; 3. de l’Amérique vers l’Europe, sucre, café, coton et tabac"
+  },
+  {
+    "lecon_id": 252,
+    "fichier": "lecon252_schema1_cornes_du_buffle.png",
+    "repere": "*[Schéma : la tactique des « cornes du buffle » de l’armée zouloue, vue de dessus ; au centre la « poitrine » qui affronte l’ennemi, sur les côtés les deux « cornes » qui l’encerclent, derrière les « reins » en réserve]*",
+    "description": "Tactique zouloue des cornes du buffle vue de dessus : la poitrine attaque l’ennemi de face, les deux cornes l’encerclent par les côtés, les reins restent en réserve derrière"
+  },
+  {
+    "lecon_id": 257,
+    "fichier": "lecon257_schema1_pouvoirs_etats_unis.png",
+    "repere": "*[Schéma : organisation des pouvoirs dans la Constitution des États-Unis de 1787 ; trois cases reliées, le pouvoir exécutif (le Président), le pouvoir législatif (le Congrès : Sénat et Chambre des représentants) et le pouvoir judiciaire (la Cour suprême) ; en bas, les citoyens qui élisent le Président et le Congrès]*",
+    "description": "Pouvoirs dans la Constitution des États-Unis de 1787 : le Congrès vote les lois, le Président les applique et peut les refuser, la Cour suprême juge ; les citoyens élisent les représentants et, par de grands électeurs, le Président"
+  }
+]
