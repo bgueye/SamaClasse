@@ -61,7 +61,7 @@ Pendant un changement d’état d’un corps pur, la température **reste consta
 
 ## 4. L’électrolyse et la synthèse de l’eau
 
-*Électrolyse :* le courant électrique fait passer dans de l’eau (rendue conductrice par un peu de soude) décompose l’eau en deux gaz :
+*Électrolyse :* le courant électrique que l’on fait passer dans de l’eau (rendue conductrice par un peu de soude) la décompose en deux gaz :
 
 - à la **cathode** (électrode reliée à la borne −), du **dihydrogène** ; il produit une petite **détonation** à l’approche d’une flamme ;
 - à l’**anode** (électrode reliée à la borne +), du **dioxygène** ; il **rallume** une bûchette qui présente un point incandescent.
