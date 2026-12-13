@@ -1,0 +1,248 @@
+[
+ {
+  "lecon_id": 45,
+  "fichier": "lecon45_schema1_configurations_thales.png",
+  "repere": "*[Schéma : les deux configurations de Thalès, triangle emboîté et figure papillon]*",
+  "description": "Les deux configurations de Thalès : triangle emboîté (M sur AB, N sur AC) et figure papillon (M et N de l'autre côté de A) ; dans les deux cas (MN) // (BC) et AM/AB = AN/AC = MN/BC"
+ },
+ {
+  "lecon_id": 45,
+  "fichier": "lecon45_schema2_partage_segment.png",
+  "repere": "*[Schéma : partage du segment [AB] en cinq parts égales sur une demi-droite auxiliaire]*",
+  "description": "Partage de AB en cinq parts égales : cinq longueurs égales reportées sur une demi-droite d'origine A, droite (A₅B), puis parallèle passant par A₂ qui coupe AB en M, avec AM/AB = 2/5"
+ },
+ {
+  "lecon_id": 46,
+  "fichier": "lecon46_schema1_montage_dosage.png",
+  "repere": "*[Schéma : montage du dosage, burette au-dessus d’un bécher sur agitateur]*",
+  "description": "Montage du dosage : burette graduée contenant la soude au-dessus d'un bécher d'acide avec du BBT, posé sur un agitateur magnétique avec un barreau aimanté"
+ },
+ {
+  "lecon_id": 47,
+  "fichier": "lecon47_schema1_coupe_oeil.png",
+  "repere": "*[Schéma : coupe du globe oculaire avec ses légendes]*",
+  "description": "Coupe horizontale de l'œil : sclérotique, choroïde, rétine, cornée, humeur aqueuse, iris et pupille, cristallin, humeur vitrée, nerf optique et tache aveugle"
+ },
+ {
+  "lecon_id": 49,
+  "fichier": "lecon49_schema1_intervalle.png",
+  "repere": "*[Schéma : représentation de [−2 ; +∞[ sur une droite graduée, partie hachurée pour les nombres exclus]*",
+  "description": "Droite graduée : les nombres supérieurs ou égaux à −2 en bleu (−2 compris, crochet tourné vers les solutions), nombres exclus hachurés à gauche"
+ },
+ {
+  "lecon_id": 50,
+  "fichier": "lecon50_schema1_systeme_graphique.png",
+  "repere": "*[Schéma : deux droites sécantes dans un repère, point d’intersection (4 ; 3)]*",
+  "description": "Les droites x + y = 7 et 2x − y = 5 dans un repère se coupent au point (4 ; 3) : S = {(4 ; 3)}"
+ },
+ {
+  "lecon_id": 51,
+  "fichier": "lecon51_schema1_demi_plan.png",
+  "repere": "*[Schéma : droite 2x + 3y = 6 en pointillés, demi-plan au-dessus hachuré, O dans la partie non hachurée]*",
+  "description": "Droite 2x + 3y = 6 en pointillés passant par (0 ; 2) et (3 ; 0) ; le demi-plan au-dessus est hachuré ; O est dans la partie blanche, qui contient les solutions de 2x + 3y < 6"
+ },
+ {
+  "lecon_id": 51,
+  "fichier": "lecon51_schema2_triangle_solutions.png",
+  "repere": "*[Schéma : triangle des solutions, les trois demi-plans exclus hachurés]*",
+  "description": "Système x ≥ 0, y ≥ 0, x + y ≤ 4 : les demi-plans exclus sont hachurés ; les solutions forment le triangle blanc de sommets O, (4 ; 0) et (0 ; 4), côtés compris"
+ },
+ {
+  "lecon_id": 52,
+  "fichier": "lecon52_schema1_histogramme.png",
+  "repere": "*[Schéma : histogramme des tailles, quatre rectangles accolés]*",
+  "description": "Histogramme des tailles de 18 élèves : classes de 1,30 à 2,10 m d'amplitude 0,20, effectifs 1, 9, 7 et 1"
+ },
+ {
+  "lecon_id": 53,
+  "fichier": "lecon53_schema1_droites_affines.png",
+  "repere": "*[Schéma : droites y = 2x − 5 (croissante) et y = −x + 3 (décroissante) dans un repère]*",
+  "description": "Droites y = 2x − 5 (croissante, passe par (0 ; −5)) et y = −x + 3 (décroissante, passe par (0 ; 3)) dans un repère"
+ },
+ {
+  "lecon_id": 53,
+  "fichier": "lecon53_schema2_valeur_absolue.png",
+  "repere": "*[Schéma : représentation de |x − 2| en forme de V]*",
+  "description": "Représentation de f(x) = |x − 2| : deux demi-droites en forme de V qui se rejoignent au point (2 ; 0) ; f(x) = −x + 2 pour x < 2 et x − 2 pour x ≥ 2"
+ },
+ {
+  "lecon_id": 54,
+  "fichier": "lecon54_schema1_angle_inscrit.png",
+  "repere": "*[Schéma : cercle de centre O, angle au centre AOB et angle inscrit AMB interceptant le même arc AB]*",
+  "description": "Cercle de centre O : l'angle au centre AOB et l'angle inscrit AMB interceptent le même arc AB ; mes AMB = ½ mes AOB"
+ },
+ {
+  "lecon_id": 55,
+  "fichier": "lecon55_schema1_triangle_rectangle.png",
+  "repere": "*[Schéma : triangle ABC rectangle en A, hypoténuse [BC], côtés opposé et adjacent à l’angle B]*",
+  "description": "Triangle ABC rectangle en A : hypoténuse BC, côté opposé à l'angle B AC, côté adjacent AB ; cos B = AB/BC, sin B = AC/BC, tan B = AC/AB"
+ },
+ {
+  "lecon_id": 56,
+  "fichier": "lecon56_schema1_pyramide.png",
+  "repere": "*[Schéma : pyramide régulière à base carrée, sommet S, hauteur [SH], apothème]*",
+  "description": "Pyramide régulière à base carrée : sommet S, hauteur SH (H centre de la base) et apothème SI (hauteur d'une face latérale)"
+ },
+ {
+  "lecon_id": 56,
+  "fichier": "lecon56_schema2_cone.png",
+  "repere": "*[Schéma : cône de révolution, sommet S, centre O, rayon r, hauteur h, génératrice]*",
+  "description": "Cône de révolution : sommet S, centre O de la base, rayon r = OA, hauteur h = SO, génératrice SA ; SA² = h² + r²"
+ },
+ {
+  "lecon_id": 57,
+  "fichier": "lecon57_schema1_somme_vecteurs.png",
+  "repere": "*[Schéma : somme de deux vecteurs bout à bout, et règle du parallélogramme]*",
+  "description": "Relation de Chasles →AB + →BC = →AC (vecteurs bout à bout) et règle du parallélogramme →AB + →AD = →AC"
+ },
+ {
+  "lecon_id": 59,
+  "fichier": "lecon59_schema1_transformations.png",
+  "repere": "*[Schéma : un triangle et ses images par une translation, une symétrie centrale, une symétrie orthogonale et une rotation de 90°]*",
+  "description": "Une figure F et ses images : F₁ par une translation de vecteur →u, F₂ par la symétrie de centre O, F₃ par la symétrie d'axe (D), F₄ image de F₁ par une rotation de 90°"
+ },
+ {
+  "lecon_id": 59,
+  "fichier": "lecon59_schema2_deux_symetries_centrales.png",
+  "repere": "*[Schéma : un point M, son image M₁ par la symétrie de centre A, puis M’ par la symétrie de centre B]*",
+  "description": "Le point M, son image M₁ par la symétrie de centre A, puis M′ image de M₁ par la symétrie de centre B : →MM′ = 2→AB"
+ },
+ {
+  "lecon_id": 60,
+  "fichier": "lecon60_schema1_lentilles.png",
+  "repere": "*[Schéma : symboles et effets des deux lentilles sur un faisceau parallèle]*",
+  "description": "Symboles des lentilles : la convergente (flèches vers l'extérieur) resserre un faisceau parallèle en F′, la divergente (flèches vers l'intérieur) l'ouvre"
+ },
+ {
+  "lecon_id": 60,
+  "fichier": "lecon60_schema2_construction_image.png",
+  "repere": "*[Schéma : construction de l’image A’B’ d’un objet AB placé avant F, avec deux rayons particuliers]*",
+  "description": "Construction de l'image d'un objet AB placé avant F : le rayon par O n'est pas dévié, le rayon parallèle à l'axe ressort par F′ ; l'image A′B′ est réelle et renversée"
+ },
+ {
+  "lecon_id": 61,
+  "fichier": "lecon61_schema1_prisme.png",
+  "repere": "*[Schéma : faisceau de lumière blanche traversant un prisme et spectre sur un écran, rouge le moins dévié, violet le plus dévié]*",
+  "description": "Un faisceau de lumière blanche traverse un prisme ; sur l'écran, le spectre va du rouge (le moins dévié) au violet (le plus dévié) : rouge, orangé, jaune, vert, bleu, indigo, violet"
+ },
+ {
+  "lecon_id": 62,
+  "fichier": "lecon62_schema1_lampe_equilibre.png",
+  "repere": "*[Schéma : lampe suspendue, flèches du poids et de la tension du fil, de même longueur et de sens contraires]*",
+  "description": "Lampe suspendue en équilibre : tension du fil T vers le haut et poids P vers le bas, même droite d'action verticale, sens contraires, même longueur (T = P)"
+ },
+ {
+  "lecon_id": 66,
+  "fichier": "lecon66_schema1_caracteristique.png",
+  "repere": "*[Schéma : caractéristique tension-intensité d’un conducteur ohmique, droite passant par l’origine]*",
+  "description": "Caractéristique d'un conducteur ohmique de 220 Ω : la tension U en fonction de l'intensité I est une droite qui passe par l'origine (50 mA donne 11 V)"
+ },
+ {
+  "lecon_id": 71,
+  "fichier": "lecon71_schema1_trajet_message_nerveux.png",
+  "repere": "*[Schéma : trajet du message nerveux dans un réflexe (arc réflexe) et dans un acte volontaire]*",
+  "description": "Trajet du message nerveux : récepteur de la peau, nerf sensitif, moelle épinière, nerf moteur, muscle ; dans un acte volontaire, le message monte au cerveau qui décide, puis redescend"
+ },
+ {
+  "lecon_id": 72,
+  "fichier": "lecon72_schema1_appareil_respiratoire.png",
+  "repere": "*[Schéma : appareil respiratoire légendé, des fosses nasales aux alvéoles]*",
+  "description": "Appareil respiratoire : fosses nasales, pharynx, larynx, trachée, bronches, bronchioles et poumons, avec un agrandissement des alvéoles pulmonaires où ont lieu les échanges gazeux"
+ },
+ {
+  "lecon_id": 75,
+  "fichier": "lecon75_schema1_appareil_urinaire.png",
+  "repere": "*[Schéma : appareil urinaire légendé]*",
+  "description": "Appareil urinaire : deux reins reliés à l'aorte et à la veine cave par les artères et veines rénales, uretères, vessie et urètre ; trajet de l'urine : rein, uretère, vessie, urètre"
+ },
+ {
+  "lecon_id": 76,
+  "fichier": "lecon76_schema1_phagocytose.png",
+  "repere": "*[Schéma : les quatre étapes de la phagocytose]*",
+  "description": "Les quatre étapes de la phagocytose : 1. adhésion du globule blanc au microbe, 2. ingestion, 3. digestion dans une vésicule, 4. rejet des débris"
+ },
+ {
+  "lecon_id": 76,
+  "fichier": "lecon76_schema2_graphique_anticorps.png",
+  "repere": "*[Graphique : quantité d’anticorps en fonction du temps, après un 1er puis un 2e contact]*",
+  "description": "Quantité d'anticorps en fonction du temps : après le 1er contact, réponse primaire lente et faible ; après le 2e contact avec le même antigène, réponse secondaire rapide, forte et durable"
+ },
+ {
+  "lecon_id": 80,
+  "fichier": "lecon80_schema1_graphique_vih.png",
+  "repere": "*[Graphique : évolution du nombre de lymphocytes T4 et de la quantité de virus au cours des années]*",
+  "description": "Évolution de l'infection par le VIH sans traitement : le nombre de lymphocytes T4 baisse pendant des années tandis que la quantité de virus, forte à la primo-infection, remonte ; au-dessous de 200 T4 par mm³, c'est le sida"
+ },
+ {
+  "lecon_id": 83,
+  "fichier": "lecon83_schema1_cycle_des_roches.png",
+  "repere": "*[Schéma : le cycle des roches, avec les trois familles reliées par érosion, sédimentation, métamorphisme, fusion, refroidissement et soulèvement]*",
+  "description": "Le cycle des roches : érosion et sédimentation donnent les roches sédimentaires, le métamorphisme les roches métamorphiques, la fusion le magma, le refroidissement les roches magmatiques, puis le soulèvement et l'érosion"
+ },
+ {
+  "lecon_id": 84,
+  "fichier": "lecon84_schema1_coupe_geologique.png",
+  "repere": "*[Schéma : coupe de couches sédimentaires traversées par une faille et un filon]*",
+  "description": "Coupe géologique : couches A, B et C de bas en haut, décalées par une faille F et traversées par un filon ; A est la plus ancienne, la faille et le filon sont plus récents que les couches qu'ils traversent"
+ },
+ {
+  "lecon_id": 166,
+  "fichier": "lecon166_schema1_intervalle.png",
+  "repere": "*[Schéma : droite graduée avec l’intervalle [−3 ; +∞[ ; la partie non solution est hachurée]*",
+  "description": "Droite graduée : les nombres supérieurs ou égaux à −3 en bleu (−3 compris), la partie non solution est hachurée"
+ },
+ {
+  "lecon_id": 167,
+  "fichier": "lecon167_schema1_applications_lineaires.png",
+  "repere": "*[Schéma : droites représentant x ↦ 2x et x ↦ −x dans un repère]*",
+  "description": "Droites des applications linéaires x ↦ 2x (monte, passe par A(2 ; 4)) et x ↦ −x (descend, passe par B(3 ; −3)), toutes deux par l'origine"
+ },
+ {
+  "lecon_id": 168,
+  "fichier": "lecon168_schema1_diagrammes.png",
+  "repere": "*[Schéma : diagramme en bâtons et diagramme circulaire de l’exemple]*",
+  "description": "Diagramme en bâtons et diagramme circulaire du nombre de frères et sœurs de 30 élèves : effectifs 3, 6, 9, 7, 5 pour 0 à 4 ; angles 36°, 72°, 108°, 84°, 60°"
+ },
+ {
+  "lecon_id": 169,
+  "fichier": "lecon169_schema1_droite_des_milieux.png",
+  "repere": "*[Schéma : triangle ABC, I milieu de [AB], J milieu de [AC], segment [IJ] parallèle à [BC]]*",
+  "description": "Triangle ABC avec I milieu de AB et J milieu de AC : (IJ) est parallèle à (BC) et IJ = BC / 2"
+ },
+ {
+  "lecon_id": 170,
+  "fichier": "lecon170_schema1_medianes_cercle_circonscrit.png",
+  "repere": "*[Schéma : un triangle avec ses trois médianes et son centre de gravité ; un triangle avec son cercle circonscrit]*",
+  "description": "À gauche, un triangle avec ses trois médianes concourantes au centre de gravité G ; à droite, un triangle avec ses médiatrices et son cercle circonscrit de centre O (OA = OB = OC)"
+ },
+ {
+  "lecon_id": 171,
+  "fichier": "lecon171_schema1_triangle_rectangle.png",
+  "repere": "*[Schéma : triangle ABC rectangle en A, hypoténuse et côté adjacent à l’angle B]*",
+  "description": "Triangle ABC rectangle en A inscrit dans le cercle de diamètre BC, de centre I milieu de BC ; hypoténuse BC, côté adjacent à l'angle B AB"
+ },
+ {
+  "lecon_id": 172,
+  "fichier": "lecon172_schema1_translation.png",
+  "repere": "*[Schéma : points A, B, M et son image M′ ; parallélogramme ABM′M]*",
+  "description": "M′ image de M par la translation de vecteur →AB : →MM′ = →AB et ABM′M est un parallélogramme"
+ },
+ {
+  "lecon_id": 173,
+  "fichier": "lecon173_schema1_projete.png",
+  "repere": "*[Schéma : droite (D), point M, perpendiculaire à (D) passant par M, projeté H]*",
+  "description": "Droite (D), point M, perpendiculaire à (D) passant par M ; son pied H est le projeté orthogonal de M sur (D)"
+ },
+ {
+  "lecon_id": 174,
+  "fichier": "lecon174_schema1_rotation.png",
+  "repere": "*[Schéma : centre O, point M, image M′ par la rotation de 60° dans le sens contraire des aiguilles d’une montre]*",
+  "description": "Rotation de centre O et d'angle 60°, dans le sens contraire des aiguilles d'une montre : M′ est l'image de M et OM′ = OM"
+ },
+ {
+  "lecon_id": 175,
+  "fichier": "lecon175_schema1_patron_pyramide.png",
+  "repere": "*[Schéma : patron d’une pyramide régulière à base carrée]*",
+  "description": "Patron d'une pyramide régulière à base carrée : un carré entouré de quatre triangles isocèles superposables"
+ }
+]
