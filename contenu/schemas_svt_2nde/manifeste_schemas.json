@@ -1,0 +1,20 @@
+[
+  {
+    "lecon_id": 276,
+    "fichier": "lecon276_schema1_pyramide_biomasses.png",
+    "repere": "*[Schéma : pyramide des biomasses à quatre niveaux, de bas en haut : producteurs 10 000 kg, herbivores 1 000 kg, carnivores 100 kg, superprédateurs 10 kg, chaque niveau ne recevant qu’environ 10 % du niveau inférieur]*",
+    "description": "Pyramide des biomasses d’une savane : producteurs 10 000 kg, herbivores 1 000 kg, carnivores 100 kg, superprédateurs 10 kg ; chaque étage reçoit environ 10 % du précédent ; largeurs non proportionnelles"
+  },
+  {
+    "lecon_id": 278,
+    "fichier": "lecon278_schema1_eprouvette_terre.png",
+    "repere": "*[Schéma : éprouvette d’eau dans laquelle on a agité de la terre, après repos ; de bas en haut : graviers, sables, limons, eau trouble chargée d’argile, débris organiques flottant en surface]*",
+    "description": "Terre agitée dans une éprouvette d’eau, après repos : de bas en haut, graviers, sables, limons, eau trouble où les argiles restent en suspension, et débris organiques qui flottent en surface"
+  },
+  {
+    "lecon_id": 279,
+    "fichier": "lecon279_schema1_cycle_eau.png",
+    "repere": "*[Schéma : cycle de l’eau entre l’océan, les nuages et un continent ; flèches de l’évaporation, de la condensation, des précipitations, du ruissellement vers le fleuve et la mer, et de l’infiltration jusqu’à une nappe souterraine posée sur une couche imperméable]*",
+    "description": "Cycle de l’eau : évaporation de l’océan et transpiration des plantes, condensation en nuages poussés par le vent, précipitations, ruissellement vers le fleuve et la mer, infiltration jusqu’à une nappe posée sur une couche imperméable"
+  }
+]
