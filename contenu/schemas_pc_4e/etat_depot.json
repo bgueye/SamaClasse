@@ -1,0 +1,74 @@
+{
+  "lecon176_schema1_deplacement_eau.png": {
+    "uuid": "623e3931-1df2-48ec-adde-277b4fb11966",
+    "depose": true
+  },
+  "lecon176_schema2_liquides_superposes.png": {
+    "uuid": "699b798f-a5ec-44c0-8758-8a5632851efe",
+    "depose": true
+  },
+  "lecon177_schema1_poids_boule.png": {
+    "uuid": "bbc5e633-3b4f-4574-b620-d93f45edcbe4",
+    "depose": true
+  },
+  "lecon177_schema2_suspensions.png": {
+    "uuid": "8d961904-1fe8-4c15-9b9e-09fa59be1926",
+    "depose": true
+  },
+  "lecon178_schema1_symboles.png": {
+    "uuid": "81cd3dcb-7302-487e-bdab-47cc9fd2bff1",
+    "depose": true
+  },
+  "lecon178_schema2_serie_derivation.png": {
+    "uuid": "8d723586-5ee0-45aa-b97d-1de499811e66",
+    "depose": true
+  },
+  "lecon179_schema1_soleil_lune_oeil.png": {
+    "uuid": "ac8e375b-77ae-4ff7-9541-815aaa463293",
+    "depose": true
+  },
+  "lecon180_schema1_ombre.png": {
+    "uuid": "50cea985-c15b-4081-a07d-b54893fcc556",
+    "depose": true
+  },
+  "lecon180_schema2_eclipse_lune.png": {
+    "uuid": "5c1b0fcf-70dc-420f-8a60-5059d12f7dc0",
+    "depose": true
+  },
+  "lecon180_schema3_chambre_noire.png": {
+    "uuid": "08f9df2b-bdc7-4b85-ac36-531358e04d91",
+    "depose": true
+  },
+  "lecon181_schema1_reflexion.png": {
+    "uuid": "3bc77289-256f-4845-b5f7-7ab6553cf908",
+    "depose": true
+  },
+  "lecon181_schema2_image_miroir.png": {
+    "uuid": "fd7ef7c4-24e1-4e1b-bd13-3a8fc8b4c4c1",
+    "depose": true
+  },
+  "lecon181_schema3_refraction.png": {
+    "uuid": "fde8e2f2-0856-41a5-8cfc-905b7f224880",
+    "depose": true
+  },
+  "lecon182_schema1_distillation.png": {
+    "uuid": "3381cfbe-4af6-4f85-8991-c35c4ed59031",
+    "depose": true
+  },
+  "lecon182_schema2_electrolyse.png": {
+    "uuid": "31ed06a1-ac62-474b-911f-b710e574c742",
+    "depose": true
+  },
+  "lecon183_schema1_atome.png": {
+    "uuid": "1c3f881e-8121-4d1b-9095-f2296256037a",
+    "depose": true
+  },
+  "lecon183_schema2_modeles_moleculaires.png": {
+    "uuid": "4f6e23ba-825e-4500-9f34-dd470ed7d4e7",
+    "depose": true
+  },
+  "lecon185_schema1_combustion_carbone.png": {
+    "uuid": "9d0005c8-c742-479c-94a5-81e5e4d6ac4e",
+    "depose": true
+  }
+}

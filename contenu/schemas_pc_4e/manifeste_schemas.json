@@ -1,0 +1,110 @@
+[
+  {
+    "lecon_id": 176,
+    "fichier": "lecon176_schema1_deplacement_eau.png",
+    "repere": "*[Schéma : mesure du volume d’un caillou par déplacement d’eau, éprouvette graduée avant (V₁) et après (V₂) immersion du caillou]*",
+    "description": "Mesure du volume d’un caillou : l’eau de l’éprouvette passe de V₁ = 50 mL à V₂ = 70 mL quand on y plonge le caillou ; V = V₂ − V₁ = 20 mL = 20 cm³"
+  },
+  {
+    "lecon_id": 176,
+    "fichier": "lecon176_schema2_liquides_superposes.png",
+    "repere": "*[Schéma : bécher contenant trois liquides non miscibles superposés, mercure au fond, eau au milieu, huile en haut]*",
+    "description": "Trois liquides non miscibles superposés dans un bécher : huile en haut (d ≈ 0,9), eau au milieu (d = 1), mercure au fond (d = 13,6)"
+  },
+  {
+    "lecon_id": 177,
+    "fichier": "lecon177_schema1_poids_boule.png",
+    "repere": "*[Schéma : boule posée sur le sol, son poids représenté par une flèche verticale vers le bas partant du centre de gravité G]*",
+    "description": "Boule posée sur le sol : son poids P est représenté par une flèche verticale, vers le bas, partant du centre de gravité G ; 5 N avec l’échelle 1 cm pour 2 N donnent une flèche de 2,5 cm"
+  },
+  {
+    "lecon_id": 177,
+    "fichier": "lecon177_schema2_suspensions.png",
+    "repere": "*[Schéma : recherche du centre de gravité d’une plaque de carton par deux suspensions successives, les deux verticales se coupent en G]*",
+    "description": "Recherche du centre de gravité d’une plaque de carton : on la suspend par A puis par B en traçant chaque fois la verticale du fil à plomb ; les deux verticales se coupent en G"
+  },
+  {
+    "lecon_id": 178,
+    "fichier": "lecon178_schema1_symboles.png",
+    "repere": "*[Schéma : symboles normalisés de la pile, de la lampe, de l’interrupteur ouvert et fermé, du moteur, de l’ampèremètre et du voltmètre]*",
+    "description": "Symboles normalisés : pile (grand trait +, petit trait épais −), lampe (cercle barré d’une croix), interrupteur ouvert et fermé, moteur (M), ampèremètre (A) et voltmètre (V)"
+  },
+  {
+    "lecon_id": 178,
+    "fichier": "lecon178_schema2_serie_derivation.png",
+    "repere": "*[Schéma : à gauche, circuit en série (générateur, interrupteur, deux lampes, ampèremètre) ; à droite, circuit en dérivation (générateur, deux lampes sur deux branches) ; le sens du courant est indiqué]*",
+    "description": "À gauche, circuit en série en une seule boucle : pile, interrupteur K, lampes L₁ et L₂, ampèremètre ; à droite, circuit en dérivation : les lampes L₁ et L₂ sont sur deux branches reliées par deux nœuds ; le courant va de la borne + vers la borne −"
+  },
+  {
+    "lecon_id": 179,
+    "fichier": "lecon179_schema1_soleil_lune_oeil.png",
+    "repere": "*[Schéma : la lumière du Soleil éclaire la Lune, qui la renvoie vers l’œil d’un observateur sur la Terre]*",
+    "description": "Le Soleil, source primaire, éclaire la Lune ; la Lune, source secondaire, renvoie une partie de cette lumière vers l’œil d’un observateur sur la Terre"
+  },
+  {
+    "lecon_id": 180,
+    "fichier": "lecon180_schema1_ombre.png",
+    "repere": "*[Schéma : ombre propre, ombre portée et cône d’ombre d’une boule éclairée par une source ponctuelle]*",
+    "description": "Une source ponctuelle éclaire une boule opaque : la partie non éclairée de la boule est l’ombre propre, la zone sans lumière derrière elle est le cône d’ombre, la zone sombre sur l’écran est l’ombre portée"
+  },
+  {
+    "lecon_id": 180,
+    "fichier": "lecon180_schema2_eclipse_lune.png",
+    "repere": "*[Schéma : éclipse de Lune, le Soleil, la Terre et son cône d’ombre, la Lune dans le cône d’ombre de la Terre]*",
+    "description": "Éclipse de Lune : la Terre est entre le Soleil et la Lune, et la Lune se trouve dans le cône d’ombre de la Terre (dessin sans échelle)"
+  },
+  {
+    "lecon_id": 180,
+    "fichier": "lecon180_schema3_chambre_noire.png",
+    "repere": "*[Schéma : chambre noire, les rayons partis du haut et du bas d’une bougie se croisent au trou et donnent une image renversée sur le papier huilé]*",
+    "description": "Chambre noire : les rayons partis du haut et du bas de la bougie passent en ligne droite par le petit trou, s’y croisent et donnent une image renversée sur le papier huilé"
+  },
+  {
+    "lecon_id": 181,
+    "fichier": "lecon181_schema1_reflexion.png",
+    "repere": "*[Schéma : réflexion sur un miroir plan, rayon incident, normale en pointillés, rayon réfléchi, angles i et r égaux]*",
+    "description": "Réflexion sur un miroir plan : le rayon incident arrive en I, la normale est en pointillés, le rayon réfléchi repart avec un angle de réflexion r égal à l’angle d’incidence i"
+  },
+  {
+    "lecon_id": 181,
+    "fichier": "lecon181_schema2_image_miroir.png",
+    "repere": "*[Schéma : image A′B′ d’un objet AB, symétrique par rapport au miroir plan, avec les rayons qui arrivent à l’œil]*",
+    "description": "Image A′B′ de l’objet AB dans un miroir plan : A′B′ est le symétrique de AB, à la même distance d derrière le miroir ; les rayons réfléchis arrivent à l’œil comme s’ils venaient de A′ et de B′"
+  },
+  {
+    "lecon_id": 181,
+    "fichier": "lecon181_schema3_refraction.png",
+    "repere": "*[Schéma : réfraction d’un rayon passant de l’air dans l’eau, le rayon réfracté se rapproche de la normale]*",
+    "description": "Réfraction de l’air dans l’eau : le rayon incident arrive en I avec un angle i = 50°, le rayon réfracté repart dans l’eau avec un angle r ≈ 35° : il se rapproche de la normale"
+  },
+  {
+    "lecon_id": 182,
+    "fichier": "lecon182_schema1_distillation.png",
+    "repere": "*[Schéma : montage de distillation, ballon chauffé, thermomètre, réfrigérant à circulation d’eau, distillat recueilli dans un erlenmeyer]*",
+    "description": "Montage de distillation : l’eau salée bout dans le ballon posé sur un chauffe-ballon, un thermomètre mesure la température de la vapeur, la vapeur se liquéfie dans le réfrigérant refroidi par un courant d’eau, le distillat (eau pure) est recueilli dans un erlenmeyer"
+  },
+  {
+    "lecon_id": 182,
+    "fichier": "lecon182_schema2_electrolyse.png",
+    "repere": "*[Schéma : électrolyse de l’eau, deux tubes retournés sur les électrodes, volume de dihydrogène à la cathode double de celui du dioxygène à l’anode]*",
+    "description": "Électrolyse de l’eau additionnée d’un peu de soude : deux tubes retournés sur les électrodes ; à la cathode (−), le dihydrogène occupe un volume double de celui du dioxygène recueilli à l’anode (+)"
+  },
+  {
+    "lecon_id": 183,
+    "fichier": "lecon183_schema1_atome.png",
+    "repere": "*[Schéma : modèle de l’atome, petit noyau central chargé positivement entouré d’électrons chargés négativement]*",
+    "description": "Modèle de l’atome : un petit noyau central chargé positivement, entouré d’électrons chargés négativement ; entre eux, surtout du vide (dessin sans échelle)"
+  },
+  {
+    "lecon_id": 183,
+    "fichier": "lecon183_schema2_modeles_moleculaires.png",
+    "repere": "*[Schéma : modèles moléculaires éclatés de H₂O, O₂, CO₂ et CH₄, avec les couleurs conventionnelles des atomes]*",
+    "description": "Modèles moléculaires éclatés de l’eau H₂O, du dioxygène O₂, du dioxyde de carbone CO₂ et du méthane CH₄ ; hydrogène en blanc, carbone en noir, oxygène en rouge"
+  },
+  {
+    "lecon_id": 185,
+    "fichier": "lecon185_schema1_combustion_carbone.png",
+    "repere": "*[Schéma : combustion du carbone dans un flacon de dioxygène, puis test du dioxyde de carbone qui trouble l’eau de chaux]*",
+    "description": "Combustion du carbone : le charbon de bois incandescent brûle vivement dans un flacon de dioxygène ; on y verse ensuite de l’eau de chaux, qui se trouble : il s’est formé du dioxyde de carbone (C + O₂ → CO₂)"
+  }
+]
