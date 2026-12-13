@@ -1,0 +1,104 @@
+[
+  {
+    "lecon_id": 187,
+    "fichier": "lecon187_schema1_frottis.png",
+    "repere": "*[Schéma : frottis sanguin observé au microscope, avec de nombreuses hématies sans noyau, un polynucléaire au noyau lobé, un lymphocyte au gros noyau rond et quelques plaquettes]*",
+    "description": "Frottis de sang vu au microscope : de nombreuses hématies sans noyau, un polynucléaire au noyau lobé, un lymphocyte au gros noyau rond et quelques plaquettes, dans le plasma"
+  },
+  {
+    "lecon_id": 187,
+    "fichier": "lecon187_schema2_tubes_sang.png",
+    "repere": "*[Schéma : à gauche, tube de sang sédimenté (hématies au fond, couche blanchâtre de leucocytes et plaquettes, plasma au-dessus) ; à droite, tube de sang coagulé (caillot baignant dans le sérum)]*",
+    "description": "À gauche, sang additionné d’anticoagulant et laissé au repos : hématies au fond (≈ 45 %), fine couche de globules blancs et de plaquettes, plasma au-dessus (≈ 55 %) ; à droite, sang frais coagulé : un caillot de fibrine qui retient les cellules baigne dans le sérum"
+  },
+  {
+    "lecon_id": 188,
+    "fichier": "lecon188_schema1_coeur.png",
+    "repere": "*[Schéma : coupe du cœur, avec les deux oreillettes, les deux ventricules, la cloison, les valvules, l’aorte, l’artère pulmonaire, les veines caves et les veines pulmonaires ; flèches du trajet du sang]*",
+    "description": "Cœur vu de face : à gauche du dessin, le cœur droit (sang pauvre en dioxygène, en bleu) reçoit les veines caves et envoie le sang dans l’artère pulmonaire ; à droite, le cœur gauche (sang riche en dioxygène, en rouge) reçoit les veines pulmonaires et envoie le sang dans l’aorte"
+  },
+  {
+    "lecon_id": 188,
+    "fichier": "lecon188_schema2_double_circulation.png",
+    "repere": "*[Schéma : double circulation, avec le cœur au centre, la petite circulation vers les poumons et la grande circulation vers les organes ; sang riche en dioxygène en rouge, sang pauvre en dioxygène en bleu]*",
+    "description": "Double circulation : petite circulation du ventricule droit aux poumons (artère pulmonaire), retour à l’oreillette gauche (veines pulmonaires) ; grande circulation du ventricule gauche aux organes (aorte), retour à l’oreillette droite (veines caves) ; sang riche en dioxygène en rouge, pauvre en bleu"
+  },
+  {
+    "lecon_id": 189,
+    "fichier": "lecon189_schema1_tension.png",
+    "repere": "*[Schéma : mesure de la tension artérielle avec un brassard gonflable autour du bras, relié à un manomètre, et un stéthoscope posé au pli du coude]*",
+    "description": "Mesure de la tension artérielle : un brassard gonflé avec une poire serre le haut du bras, un manomètre gradué en cm Hg indique la pression, un stéthoscope posé au pli du coude permet d’entendre le passage du sang dans l’artère"
+  },
+  {
+    "lecon_id": 190,
+    "fichier": "lecon190_schema1_appareils_reproducteurs.png",
+    "repere": "*[Schéma : appareils reproducteurs masculin et féminin, vus en coupe simplifiée, avec leurs organes annotés]*",
+    "description": "Appareils reproducteurs simplifiés, vus de face : chez l’homme, testicules dans les bourses, spermiductes, vésicules séminales, prostate, urètre et pénis ; chez la femme, ovaires, trompes, utérus et son col, vagin et vulve"
+  },
+  {
+    "lecon_id": 190,
+    "fichier": "lecon190_schema2_cycle_menstruel.png",
+    "repere": "*[Schéma : cycle menstruel de 28 jours sur une frise, avec les règles, la croissance de la muqueuse utérine, l’ovulation vers le 14e jour, et la courbe de température qui monte après l’ovulation]*",
+    "description": "Cycle menstruel de 28 jours : règles du 1er au 5e jour, muqueuse de l’utérus qui s’épaissit ensuite, ovulation vers le 14e jour, température du matin plus haute (vers 37 °C) après l’ovulation jusqu’aux règles suivantes"
+  },
+  {
+    "lecon_id": 191,
+    "fichier": "lecon191_schema1_fecondation_nidation.png",
+    "repere": "*[Schéma : trajet des spermatozoïdes du vagin jusqu’à la trompe, fécondation dans la trompe, divisions de la cellule-œuf pendant sa descente, nidation dans la paroi de l’utérus vers le 7e jour]*",
+    "description": "Les spermatozoïdes remontent le vagin, l’utérus puis la trompe ; l’ovule libéré par l’ovaire est fécondé dans la trompe ; la cellule-œuf se divise (2, 4, 8 cellules…) en descendant la trompe, puis l’embryon s’implante dans la paroi de l’utérus vers le 7e jour : c’est la nidation"
+  },
+  {
+    "lecon_id": 191,
+    "fichier": "lecon191_schema2_foetus.png",
+    "repere": "*[Schéma : fœtus dans l’utérus, entouré de l’amnios et du liquide amniotique, relié au placenta par le cordon ombilical]*",
+    "description": "Fœtus dans l’utérus, tête en bas : il baigne dans le liquide amniotique, à l’intérieur de l’amnios (la poche des eaux), et il est relié au placenta, collé à la paroi musclée de l’utérus, par le cordon ombilical ; le col de l’utérus est fermé"
+  },
+  {
+    "lecon_id": 193,
+    "fichier": "lecon193_schema1_arbre_albinisme.png",
+    "repere": "*[Schéma : arbre généalogique sur trois générations d’une famille où apparaît l’albinisme, avec carrés pour les hommes, ronds pour les femmes, symboles coloriés pour les personnes albinos]*",
+    "description": "Arbre généalogique sur trois générations : le grand-père (I-1) est albinos ; ses enfants ne le sont pas ; sa fille II-2 et son mari II-3, non albinos, ont une fille albinos (III-1) : le caractère était caché chez ses parents"
+  },
+  {
+    "lecon_id": 193,
+    "fichier": "lecon193_schema2_transfert_noyau.png",
+    "repere": "*[Schéma : expérience de transfert de noyau, ovule de la vache noire privé de son noyau, noyau d’une cellule de la vache blanche introduit, cellule placée dans l’utérus d’une vache porteuse, naissance d’un veau blanc]*",
+    "description": "Transfert de noyau : on retire le noyau d’un ovule de vache noire, on y place le noyau d’une cellule de vache blanche, puis on implante la cellule dans l’utérus d’une vache porteuse ; il naît un veau blanc, comme la vache qui a donné le noyau"
+  },
+  {
+    "lecon_id": 194,
+    "fichier": "lecon194_schema1_formes_bacteries.png",
+    "repere": "*[Schéma : formes des bactéries vues au microscope, coques isolés, staphylocoques en amas, streptocoques en chaînette, bacilles en bâtonnet et vibrions en virgule]*",
+    "description": "Formes des bactéries vues au microscope : coques isolés (ronds), staphylocoques en amas, streptocoques en chaînette, bacilles en bâtonnet et vibrions en virgule"
+  },
+  {
+    "lecon_id": 194,
+    "fichier": "lecon194_schema2_proliferation.png",
+    "repere": "*[Schéma : courbe de prolifération montrant le nombre de bactéries d’une plaie qui augmente très vite en fonction du temps]*",
+    "description": "Courbe de prolifération : 10 bactéries déposées dans une plaie, nombre qui double toutes les 30 minutes ; 640 après 3 heures, 40 960 après 6 heures"
+  },
+  {
+    "lecon_id": 195,
+    "fichier": "lecon195_schema1_coupe_volcan.png",
+    "repere": "*[Schéma : coupe d’un volcan, avec la chambre magmatique en profondeur, la cheminée, le cratère au sommet, le cône formé de couches de lave et de cendres, une cheminée secondaire et une coulée de lave]*",
+    "description": "Coupe d’un volcan : le magma de la chambre magmatique monte par la cheminée jusqu’au cratère ; le cône est fait de couches de lave et de cendres ; une cheminée secondaire alimente un petit cône ; une coulée de lave descend la pente ; un panache de cendres s’élève du cratère"
+  },
+  {
+    "lecon_id": 196,
+    "fichier": "lecon196_schema1_textures.png",
+    "repere": "*[Schéma : à gauche, texture grenue du granite au microscope, cristaux jointifs de quartz, feldspath et mica ; à droite, texture microlitique du basalte, phénocristaux et microlites dans du verre]*",
+    "description": "À gauche, granite vu au microscope : texture grenue, cristaux jointifs de quartz, de feldspath et de mica ; à droite, basalte : texture microlitique, quelques phénocristaux et de nombreux microlites dans du verre"
+  },
+  {
+    "lecon_id": 197,
+    "fichier": "lecon197_schema1_faille_foyer_epicentre.png",
+    "repere": "*[Schéma : coupe du sous-sol montrant une faille, le foyer en profondeur, l’épicentre à la verticale en surface et les ondes sismiques qui se propagent en cercles]*",
+    "description": "Coupe du sous-sol : les roches se sont rompues le long d’une faille ; le foyer est le point de rupture en profondeur, l’épicentre est le point de la surface à sa verticale ; les ondes sismiques partent du foyer dans toutes les directions"
+  },
+  {
+    "lecon_id": 197,
+    "fichier": "lecon197_schema2_structure_globe.png",
+    "repere": "*[Schéma : coupe du globe terrestre avec la croûte, le manteau, le noyau externe liquide et le noyau interne solide, les profondeurs (Moho, 2 900 km, 5 100 km, 6 370 km), et la lithosphère sur l’asthénosphère]*",
+    "description": "Coupe du globe : croûte, manteau solide jusqu’à 2 900 km, noyau externe liquide jusqu’à 5 100 km, noyau interne solide jusqu’au centre (6 370 km) ; en zoom, croûte continentale (30 à 70 km) et océanique (≈ 7 km), Moho, et lithosphère rigide (≈ 100 km) posée sur l’asthénosphère"
+  }
+]
