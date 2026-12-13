@@ -18,7 +18,7 @@ L’Amérique : la diversité des peuples
 
 ## Introduction
 
-Le samba du Brésil, le jazz des États-Unis, le vaudou d’Haïti : beaucoup de musiques et de croyances d’Amérique ont des racines africaines. C’est que l’Amérique est un continent de **peuplement récent** et **mélangé** : aux premiers habitants, les Amérindiens, se sont ajoutés des Européens, des millions d’Africains déportés par la traite, puis des Asiatiques.
+La samba du Brésil, le jazz des États-Unis, le vaudou d’Haïti : beaucoup de musiques et de croyances d’Amérique ont des racines africaines. C’est que l’Amérique est un continent de **peuplement récent** et **mélangé** : aux premiers habitants, les Amérindiens, se sont ajoutés des Européens, des millions d’Africains déportés par la traite, puis des Asiatiques.
 
 ## Corps
 
