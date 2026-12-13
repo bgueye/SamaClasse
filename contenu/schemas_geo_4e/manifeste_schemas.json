@@ -1,0 +1,14 @@
+[
+  {
+    "lecon_id": 229,
+    "fichier": "lecon229_schema1_pyramides_ages.png",
+    "repere": "*[Schéma : deux pyramides des âges simplifiées côte à côte, l’une pour l’Europe (base étroite, sommet large, forme de toupie) et l’autre pour l’Afrique de l’Ouest (base très large, sommet pointu, forme de triangle)]*",
+    "description": "Deux pyramides des âges à la même échelle : en Europe, base étroite et sommet large (forme de toupie), peu de jeunes et beaucoup de personnes âgées ; en Afrique de l’Ouest, base très large et sommet pointu (triangle), beaucoup d’enfants"
+  },
+  {
+    "lecon_id": 237,
+    "fichier": "lecon237_schema1_mousson.png",
+    "repere": "*[Schéma : deux cartes simplifiées du sud de l’Asie côte à côte, avec des flèches ; en été (à gauche), les flèches de la mousson vont de l’océan Indien vers l’Inde et apportent la pluie ; en hiver (à droite), les flèches vont du continent vers l’océan, temps sec]*",
+    "description": "Mousson du sud de l’Asie : en été, le vent humide souffle de l’océan Indien vers l’Inde et apporte la pluie ; en hiver, le vent sec souffle du continent vers l’océan, il ne pleut presque pas"
+  }
+]
