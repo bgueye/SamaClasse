@@ -1,0 +1,44 @@
+[
+  {
+    "lecon_id": 266,
+    "fichier": "lecon266_schema1_dynamometre.png",
+    "repere": "*[Schéma : un objet de 500 g accroché à un dynamomètre ; son poids représenté par une flèche verticale vers le bas partant du centre de gravité G, de longueur 4,9 cm avec l’échelle 1 cm pour 1 N]*",
+    "description": "Objet de 500 g accroché à un dynamomètre qui indique 4,9 N ; son poids est une flèche verticale vers le bas, partant du centre de gravité G, longue de 4,9 cm avec l’échelle 1 cm pour 1 N"
+  },
+  {
+    "lecon_id": 267,
+    "fichier": "lecon267_schema1_livre_table.png",
+    "repere": "*[Schéma : un livre posé sur une table ; son poids P⃗ vertical vers le bas, partant du centre de gravité G, et la réaction R⃗ de la table, verticale vers le haut, de même longueur]*",
+    "description": "Livre posé sur une table : son poids P, vertical vers le bas, part du centre de gravité G ; la réaction R de la table, verticale vers le haut, part de la surface de contact ; les deux flèches ont la même longueur"
+  },
+  {
+    "lecon_id": 268,
+    "fichier": "lecon268_schema1_chronophotographies.png",
+    "repere": "*[Schéma : trois chronophotographies d’un mobile sur une droite, positions marquées à intervalles de temps égaux ; écarts égaux (uniforme), écarts croissants (accéléré), écarts décroissants (ralenti)]*",
+    "description": "Trois chronophotographies d’un mobile sur une droite, une position toutes les τ secondes : écarts égaux pour le mouvement uniforme, de plus en plus grands pour l’accéléré, de plus en plus petits pour le ralenti"
+  },
+  {
+    "lecon_id": 269,
+    "fichier": "lecon269_schema1_derivation.png",
+    "repere": "*[Schéma : circuit en dérivation, une pile et un interrupteur dans la branche principale, deux lampes L₁ et L₂ dans deux branches dérivées reliées aux nœuds A et B ; le sens conventionnel du courant indiqué par des flèches]*",
+    "description": "Circuit en dérivation : la pile et l’interrupteur K dans la branche principale, les lampes L₁ et L₂ dans deux branches dérivées reliées aux nœuds A et B ; flèches du sens conventionnel, I = I₁ + I₂ au nœud A"
+  },
+  {
+    "lecon_id": 270,
+    "fichier": "lecon270_schema1_amperemetre_voltmetre.png",
+    "repere": "*[Schéma : circuit avec une pile, un interrupteur et une lampe ; un ampèremètre branché en série dans la boucle, un voltmètre branché en dérivation aux bornes de la lampe ; bornes A, V et COM indiquées]*",
+    "description": "Circuit avec une pile, un interrupteur et une lampe : l’ampèremètre est en série, le courant entre par la borne A et sort par COM ; le voltmètre est en dérivation aux bornes de la lampe, borne V côté P, COM côté N"
+  },
+  {
+    "lecon_id": 272,
+    "fichier": "lecon272_schema1_atome_sodium.png",
+    "repere": "*[Schéma : modèle en couches de l’atome de sodium, un noyau marqué 11 protons et 12 neutrons, entouré de trois cercles K, L, M portant 2, 8 et 1 électrons]*",
+    "description": "Modèle en couches de l’atome de sodium, sans échelle : un noyau de 11 protons et 12 neutrons, entouré des couches K, L et M qui portent 2, 8 et 1 électrons"
+  },
+  {
+    "lecon_id": 275,
+    "fichier": "lecon275_schema1_echelle_ph.png",
+    "repere": "*[Schéma : échelle de pH de 0 à 14 graduée, zone acide de 0 à 7, neutre à 7, basique de 7 à 14 ; quelques produits placés sur l’échelle : jus de citron, vinaigre, lait, eau pure, eau de mer, eau savonneuse, eau de Javel]*",
+    "description": "Échelle de pH de 0 à 14 : acide en dessous de 7, neutre à 7, basique au-dessus ; jus de citron 2,5, vinaigre 3, lait 6,5, eau pure 7, eau de mer 8, eau savonneuse 10, eau de Javel 11,5"
+  }
+]
