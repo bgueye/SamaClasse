@@ -1,0 +1,74 @@
+[
+  {
+    "lecon_id": 291,
+    "fichier": "lecon291_schema1_saisons.png",
+    "repere": "*[Schéma : la Terre en quatre positions autour du Soleil, avec l’axe des pôles toujours incliné dans la même direction ; 21 juin (solstice, Soleil au zénith sur le tropique du Cancer), 21 décembre (solstice, Soleil au zénith sur le tropique du Capricorne), 21 mars et 23 septembre (équinoxes, Soleil au zénith sur l’équateur)]*",
+    "description": "La Terre en quatre positions autour du Soleil, axe des pôles toujours incliné dans la même direction : solstices du 21 juin (tropique du Cancer) et du 21 décembre (tropique du Capricorne), équinoxes du 21 mars et du 23 septembre (équateur)"
+  },
+  {
+    "lecon_id": 292,
+    "fichier": "lecon292_schema1_projections.png",
+    "repere": "*[Schéma : trois petits dessins côte à côte montrant le globe avec un cylindre autour de l’équateur (projection cylindrique), un cône posé sur l’hémisphère Nord (projection conique) et un plan touchant le pôle Nord (projection azimutale)]*",
+    "description": "Trois projections : un cylindre qui touche le globe à l’équateur (cylindrique), un cône posé sur l’hémisphère Nord (conique), un plan qui touche le pôle Nord (azimutale)"
+  },
+  {
+    "lecon_id": 294,
+    "fichier": "lecon294_schema1_fond_oceanique.png",
+    "repere": "*[Schéma : coupe d’un fond océanique, de gauche à droite : la côte, le plateau continental (jusqu’à 200 m), le talus continental, la plaine abyssale (4 000 à 6 000 m), une dorsale au milieu et une fosse océanique au bord opposé]*",
+    "description": "Coupe d’un fond océanique : côte, plateau continental jusqu’à 200 m, talus continental, plaine abyssale de 4 000 à 6 000 m, dorsale au milieu et fosse océanique au bord opposé ; sans échelle"
+  },
+  {
+    "lecon_id": 295,
+    "fichier": "lecon295_schema1_couches_atmosphere.png",
+    "repere": "*[Schéma : coupe verticale de l’atmosphère de 0 à 120 km ; les quatre couches empilées (troposphère, stratosphère, mésosphère, thermosphère) avec leurs limites ; à droite, la courbe de la température qui baisse, monte, baisse puis monte ; repères : nuages et Everest (8 849 m) dans la troposphère, couche d’ozone vers 25 km, étoiles filantes dans la mésosphère]*",
+    "description": "Les quatre couches de l’atmosphère de 0 à 120 km (troposphère, stratosphère, mésosphère, thermosphère) et la courbe de la température qui baisse, monte, baisse puis monte ; Everest, couche d’ozone vers 25 km, étoiles filantes"
+  },
+  {
+    "lecon_id": 296,
+    "fichier": "lecon296_schema1_versants.png",
+    "repere": "*[Schéma : coupe d’une montagne avec un vent humide venant de la mer à gauche ; l’air monte sur le versant au vent, forme des nuages et donne des pluies ; il redescend sec et plus chaud sur le versant sous le vent, à droite, où le paysage est aride]*",
+    "description": "Coupe d’une montagne : le vent humide venu de la mer monte sur le versant au vent, forme des nuages et donne des pluies ; il redescend sec et plus chaud sur le versant sous le vent, au paysage aride"
+  },
+  {
+    "lecon_id": 308,
+    "fichier": "lecon308_schema1_diagramme_dakar.png",
+    "repere": "*[Schéma : diagramme ombrothermique de Dakar construit avec les données du tableau ; barres bleues des précipitations (axe de droite, 0 à 200 mm), courbe rouge des températures (axe de gauche, 0 à 100 °C à la même hauteur, 1 °C pour 2 mm) ; les barres ne dépassent la courbe qu’en juillet, août et septembre]*",
+    "description": "Diagramme ombrothermique de Dakar : barres des précipitations (0 à 200 mm à droite) et courbe des températures (0 à 100 °C à gauche, 1 °C pour 2 mm) ; les barres ne dépassent la courbe qu’en juillet, août et septembre"
+  },
+  {
+    "lecon_id": 298,
+    "fichier": "lecon298_schema1_dorsale_subduction.png",
+    "repere": "*[Schéma : coupe de la lithosphère de gauche à droite ; au milieu de l’océan, une dorsale où les deux plaques s’écartent (flèches opposées) et où le magma remonte ; à droite, la plaque océanique plonge sous une plaque continentale (subduction), avec une fosse océanique et une chaîne de montagnes volcanique sur le continent ; en dessous, l’asthénosphère]*",
+    "description": "Coupe de la lithosphère : à la dorsale, les plaques s’écartent et le magma remonte ; à droite, la plaque océanique plonge sous la plaque continentale (subduction), avec une fosse et une chaîne volcanique ; en dessous, l’asthénosphère"
+  },
+  {
+    "lecon_id": 299,
+    "fichier": "lecon299_schema1_cycle_roches.png",
+    "repere": "*[Schéma : cycle des roches en boucle ; magma, refroidissement, roches magmatiques ; érosion et dépôt, roches sédimentaires ; enfouissement, chaleur et pression, roches métamorphiques ; fusion, retour au magma ; flèches entre les étapes]*",
+    "description": "Cycle des roches : le magma refroidit en roches magmatiques ; l’érosion et le dépôt donnent des roches sédimentaires ; l’enfouissement, la chaleur et la pression des roches métamorphiques ; la fusion ramène au magma"
+  },
+  {
+    "lecon_id": 300,
+    "fichier": "lecon300_schema1_cuesta.png",
+    "repere": "*[Schéma : coupe d’une cuesta ; couches inclinées vers la droite, alternant une couche dure (calcaire) au-dessus d’une couche tendre (argile) ; à gauche une dépression, puis le front raide, le sommet et le revers en pente douce vers la droite ; une butte-témoin isolée dans la dépression]*",
+    "description": "Coupe d’une cuesta : couches inclinées, calcaire dur sur argile tendre ; dépression creusée dans l’argile, front raide, sommet, revers en pente douce, et une butte-témoin isolée dans la dépression"
+  },
+  {
+    "lecon_id": 300,
+    "fichier": "lecon300_schema2_horst_fosse.png",
+    "repere": "*[Schéma : coupe d’un relief faillé avec trois failles verticales ; un bloc soulevé (horst) à gauche, un bloc effondré (fossé d’effondrement) au centre, des flèches montrant le mouvement des blocs]*",
+    "description": "Relief faillé : trois failles verticales, un bloc soulevé (horst) à gauche et un bloc effondré (fossé d’effondrement, avec un lac) au centre ; les mêmes couches sont décalées d’un bloc à l’autre"
+  },
+  {
+    "lecon_id": 309,
+    "fichier": "lecon309_schema1_coupe_topographique.png",
+    "repere": "*[Schéma : en haut, une petite carte avec des courbes de niveau de 20 m en 20 m formant une colline (sommet à 120 m) et une vallée, et un trait de coupe A-B ; en bas, la coupe topographique correspondante, avec la ligne de base, l’axe des altitudes de 0 à 140 m et le profil qui monte vers la colline puis descend vers la vallée]*",
+    "description": "En haut, carte avec des courbes de niveau tous les 20 m (colline vers 120 m, vallée et rivière) et un trait de coupe A-B ; en bas, la coupe topographique A-B, avec la ligne de base et les altitudes de 0 à 140 m"
+  },
+  {
+    "lecon_id": 306,
+    "fichier": "lecon306_schema1_etages_kilimandjaro.png",
+    "repere": "*[Schéma : profil du Kilimandjaro avec ses étages de végétation, du pied au sommet : savane et cultures (jusqu’à 1 800 m environ), forêt dense de montagne (1 800 à 2 800 m), landes et bruyères (2 800 à 4 000 m), désert alpin de cailloux (4 000 à 5 000 m), glaciers et neiges au sommet (environ 5 895 m)]*",
+    "description": "Étages de végétation du Kilimandjaro : savane et cultures jusqu’à 1 800 m, forêt dense de 1 800 à 2 800 m, landes et bruyères jusqu’à 4 000 m, désert alpin jusqu’à 5 000 m, glaciers et neiges au sommet (5 895 m)"
+  }
+]
