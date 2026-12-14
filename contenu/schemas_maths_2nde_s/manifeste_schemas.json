@@ -1,0 +1,32 @@
+[
+  {
+    "lecon_id": 333,
+    "fichier": "lecon333_schema1_region_solution.png",
+    "repere": "*[Schéma : région du plan solution du système x ≥ 0, y ≥ 0, x + y ≤ 6, x + 2y ≤ 8, avec les quatre sommets (0 ; 0), (6 ; 0), (4 ; 2) et (0 ; 4)]*",
+    "description": "Région solution du système x ≥ 0, y ≥ 0, x + y ≤ 6, x + 2y ≤ 8 : le quadrilatère de sommets (0 ; 0), (6 ; 0), (4 ; 2) et (0 ; 4) est laissé blanc, le reste est hachuré ; le bénéfice est maximal au sommet (4 ; 2)"
+  },
+  {
+    "lecon_id": 335,
+    "fichier": "lecon335_schema1_barycentre.png",
+    "repere": "*[Schéma : construction du barycentre G de (A ; 1), (B ; 1), (C ; 2) : H milieu de [AB], puis G milieu de [HC]]*",
+    "description": "Construction du barycentre G de (A ; 1), (B ; 1), (C ; 2) : H est le milieu du segment AB, affecté du poids 2, puis G est le milieu du segment HC"
+  },
+  {
+    "lecon_id": 340,
+    "fichier": "lecon340_schema1_cercle_trigonometrique.png",
+    "repere": "*[Schéma : cercle trigonométrique de centre O et de rayon 1, avec un point M repéré par l’angle x, ses coordonnées cos x sur l’axe des abscisses et sin x sur l’axe des ordonnées, et les points des angles 0, π/2, π et −π/2]*",
+    "description": "Cercle trigonométrique de centre O et de rayon 1 : le point M associé à l’angle x a pour coordonnées cos x, lue sur l’axe des abscisses, et sin x, lue sur l’axe des ordonnées ; les points des angles 0, π/2, π et −π/2 sont marqués"
+  },
+  {
+    "lecon_id": 342,
+    "fichier": "lecon342_schema1_transformations.png",
+    "repere": "*[Schéma : un triangle ABC et ses images par une translation de vecteur u⃗, par une homothétie de centre Ω et de rapport 2, et par une rotation de centre Ω et d’angle π/2]*",
+    "description": "Trois panneaux : un triangle ABC et son image A′B′C′ par une translation de vecteur u, par une homothétie de centre Ω et de rapport 2, puis par une rotation de centre Ω et d’angle π/2"
+  },
+  {
+    "lecon_id": 343,
+    "fichier": "lecon343_schema1_cube.png",
+    "repere": "*[Schéma : cube ABCDEFGH en perspective cavalière, face ABCD en bas et EFGH en haut, avec les arêtes cachées en pointillés]*",
+    "description": "Cube ABCDEFGH en perspective cavalière, face ABCD en bas et EFGH en haut, E au-dessus de A ; les arêtes cachées AD, DC et DH sont en pointillés"
+  }
+]
