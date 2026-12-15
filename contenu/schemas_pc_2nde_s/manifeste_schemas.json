@@ -1,0 +1,86 @@
+[
+  {
+    "lecon_id": 347,
+    "fichier": "lecon347_schema1_caracteristiques_dipoles.png",
+    "repere": "*[Schéma : caractéristiques intensité-tension d’un résistor, droite passant par l’origine, et d’une diode à jonction, nulle en sens inverse et qui monte brusquement après la tension de seuil]*",
+    "description": "Caractéristiques intensité-tension : pour un résistor de 100 Ω, une droite qui passe par l’origine ; pour une diode, un courant nul en sens inverse puis une montée brusque après la tension de seuil de 0,6 V"
+  },
+  {
+    "lecon_id": 348,
+    "fichier": "lecon348_schema1_caracteristique_pile.png",
+    "repere": "*[Schéma : caractéristique d’une pile, droite décroissante U = E − r × I coupant l’axe des tensions en E et l’axe des intensités en I_cc]*",
+    "description": "Caractéristique d’une pile : droite décroissante U = E − r × I passant par les points mesurés, qui coupe l’axe des tensions en E = 4,5 V et l’axe des intensités en I_cc = 3 A ; pente − r, avec r = 1,5 Ω"
+  },
+  {
+    "lecon_id": 349,
+    "fichier": "lecon349_schema1_inverseur.png",
+    "repere": "*[Schéma : montage amplificateur inverseur, entrée U_e reliée à l’entrée inverseuse par R₁, sortie reliée à l’entrée inverseuse par R₂, entrée non inverseuse à la masse]*",
+    "description": "Montage inverseur : la tension d’entrée U_e arrive sur l’entrée inverseuse par R₁, la sortie revient sur cette entrée par R₂, l’entrée non inverseuse est reliée à la masse ; A = U_s ÷ U_e = − R₂ ÷ R₁"
+  },
+  {
+    "lecon_id": 350,
+    "fichier": "lecon350_schema1_enregistrements.png",
+    "repere": "*[Schéma : trois enregistrements de positions à intervalles de temps égaux ; écarts égaux pour un mouvement uniforme, croissants pour un mouvement accéléré, décroissants pour un mouvement ralenti]*",
+    "description": "Trois enregistrements de positions prises à intervalles de temps égaux : écarts égaux pour un mouvement uniforme, de plus en plus grands pour un mouvement accéléré, de plus en plus petits pour un mouvement ralenti"
+  },
+  {
+    "lecon_id": 351,
+    "fichier": "lecon351_schema1_forces_reciproques.png",
+    "repere": "*[Schéma : forces réciproques entre un livre et une table ; force du livre sur la table vers le bas et force de la table sur le livre vers le haut, de même longueur]*",
+    "description": "Forces réciproques, en vue éclatée : la table exerce sur le livre une force verticale vers le haut, le livre exerce sur la table une force verticale vers le bas ; même droite d’action, même longueur, deux corps différents"
+  },
+  {
+    "lecon_id": 352,
+    "fichier": "lecon352_schema1_centre_gravite.png",
+    "repere": "*[Schéma : détermination du centre de gravité d’une plaque suspendue par deux points différents ; les deux verticales tracées au fil à plomb se coupent en G]*",
+    "description": "Centre de gravité d’une plaque : on la suspend par le point A puis par le point B et on trace chaque fois la verticale au fil à plomb ; les deux verticales se coupent au centre de gravité G"
+  },
+  {
+    "lecon_id": 353,
+    "fichier": "lecon353_schema1_plan_incline.png",
+    "repere": "*[Schéma : caisse en équilibre sur un plan incliné de 30°, avec le poids vertical, la réaction perpendiculaire au plan et la tension du fil parallèle à la pente ; axes Ox le long de la pente et Oy perpendiculaire]*",
+    "description": "Caisse retenue par un fil sur un plan incliné de 30° sans frottement : poids vertical de 20 N, réaction perpendiculaire au plan de 17,3 N, tension du fil parallèle à la pente de 10 N ; axe Ox le long de la pente, Oy perpendiculaire"
+  },
+  {
+    "lecon_id": 354,
+    "fichier": "lecon354_schema1_moments.png",
+    "repere": "*[Schéma : barre en équilibre autour d’un axe O, avec deux poids accrochés de part et d’autre à des distances d₁ et d₂, et les bras de levier indiqués]*",
+    "description": "Barre en équilibre autour d’un axe O : une charge de 300 N à 2 m à gauche, une charge de 400 N à 1,5 m à droite ; bras de levier d₁ et d₂ cotés ; 300 × 2 = 400 × 1,5"
+  },
+  {
+    "lecon_id": 355,
+    "fichier": "lecon355_schema1_distillation.png",
+    "repere": "*[Schéma : montage de distillation, avec ballon chauffé, thermomètre, réfrigérant à eau et erlenmeyer recueillant le distillat]*",
+    "description": "Montage de distillation : ballon d’eau salée sur un chauffe-ballon, thermomètre en haut du col, réfrigérant parcouru d’eau froide, erlenmeyer qui recueille le distillat, de l’eau pure"
+  },
+  {
+    "lecon_id": 356,
+    "fichier": "lecon356_schema1_atome_sodium.png",
+    "repere": "*[Schéma : modèle de l’atome de sodium avec son noyau et ses 11 électrons répartis sur les couches K (2), L (8) et M (1)]*",
+    "description": "Modèle en couches de l’atome de sodium, sans échelle : un noyau de 11 protons et 12 neutrons, entouré des couches K, L et M qui portent 2, 8 et 1 électrons"
+  },
+  {
+    "lecon_id": 357,
+    "fichier": "lecon357_schema1_maille_nacl.png",
+    "repere": "*[Schéma : maille du cristal de chlorure de sodium, cube où les ions Na⁺ et Cl⁻ alternent sur les sommets et les milieux des arêtes]*",
+    "description": "Maille du cristal de chlorure de sodium : un cube où les gros ions chlorure et les petits ions sodium alternent le long de chaque arête ; chaque ion est entouré de 6 ions de signe contraire"
+  },
+  {
+    "lecon_id": 360,
+    "fichier": "lecon360_schema1_dilution.png",
+    "repere": "*[Schéma : étapes d’une dilution, prélèvement à la pipette jaugée dans la solution mère, transfert dans la fiole jaugée, ajout d’eau distillée jusqu’au trait de jauge]*",
+    "description": "Trois étapes d’une dilution : prélever un volume V₁ de solution mère à la pipette jaugée, le verser dans une fiole jaugée, compléter à l’eau distillée jusqu’au trait de jauge ; C₁ × V₁ = C₂ × V₂"
+  },
+  {
+    "lecon_id": 363,
+    "fichier": "lecon363_schema1_echelle_ph.png",
+    "repere": "*[Schéma : échelle de pH de 0 à 14, avec la zone acide à gauche, neutre à 7 et basique à droite, et des exemples placés dessus]*",
+    "description": "Échelle de pH de 0 à 14 : acide en dessous de 7, neutre à 7, basique au-dessus ; suc gastrique 1,5 à 2, jus de citron 2,5, vinaigre 3, eau pure 7, sang 7,4, eau de mer 8,2, eau de Javel 11,5"
+  },
+  {
+    "lecon_id": 364,
+    "fichier": "lecon364_schema1_hydroxydes.png",
+    "repere": "*[Schéma : quatre tubes à essais avec les précipités d’hydroxydes de cuivre (bleu), de fer II (vert), de fer III (rouille) et de zinc (blanc)]*",
+    "description": "Quatre tubes à essais après ajout de soude : précipité bleu d’hydroxyde de cuivre II, vert d’hydroxyde de fer II, rouille d’hydroxyde de fer III et blanc d’hydroxyde de zinc"
+  }
+]
