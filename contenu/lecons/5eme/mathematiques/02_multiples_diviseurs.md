@@ -164,7 +164,7 @@ On décompose chaque nombre en facteurs premiers.
     "niveau": "je_reflechis",
     "enonce": "À la gare routière, un car pour Thiès part toutes les 12 minutes et un car pour Mbour toutes les 18 minutes. Les deux partent ensemble à 7 h. Au bout de combien de minutes repartiront-ils de nouveau ensemble ?",
     "donnees": null,
-    "reponse": 36,
+    "reponse": {"minutes": 36},
     "corrige": "Les cars repartent ensemble après un multiple commun de 12 et de 18 ; le premier est le PPCM. 12 = 2² × 3 et 18 = 2 × 3², donc PPCM(12 ; 18) = 2² × 3² = 36. Ils repartiront ensemble au bout de 36 minutes, à 7 h 36.",
     "indice": "On cherche le plus petit multiple commun à 12 et à 18."
   }
