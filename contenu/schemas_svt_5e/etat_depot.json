@@ -1,0 +1,38 @@
+{
+  "lecon390_schema1_tube_digestif_vache.png": {
+    "uuid": "27588aee-1b40-4239-8a61-b9ac71b73401",
+    "depose": true
+  },
+  "lecon395_schema1_respiration_criquet.png": {
+    "uuid": "05008962-6684-4eb5-9efb-6447aa4c9c79",
+    "depose": true
+  },
+  "lecon396_schema1_oeuf_poule.png": {
+    "uuid": "1ffda73c-f2f0-4e7d-9530-6b0eda0b5c81",
+    "depose": true
+  },
+  "lecon396_schema2_croissance_criquet.png": {
+    "uuid": "2a1613b1-ff34-453c-b8cf-73826b728aee",
+    "depose": true
+  },
+  "lecon397_schema1_coupe_fleur.png": {
+    "uuid": "22fb2137-85d4-48e3-92b6-7c54f2df4a3b",
+    "depose": true
+  },
+  "lecon398_schema1_cycle_fougere.png": {
+    "uuid": "07f6fe98-d473-40bf-8877-b8c8c2987475",
+    "depose": true
+  },
+  "lecon392_schema1_bocal_sedimentation.png": {
+    "uuid": "5a184721-edbf-4fe2-a034-d049e0e7c404",
+    "depose": true
+  },
+  "lecon399_schema1_profil_sol.png": {
+    "uuid": "c217f746-3627-4448-802a-567044593ebc",
+    "depose": true
+  },
+  "lecon393_schema1_grains_sable.png": {
+    "uuid": "06ca264e-e1c3-4344-8983-345fda73f8e6",
+    "depose": true
+  }
+}
