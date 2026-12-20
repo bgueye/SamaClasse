@@ -96,7 +96,7 @@ Cette différence a du sens : *pêcher* (le poisson) et *pécher* (commettre une
   {
     "type": "tableau",
     "niveau": "j_applique",
-    "enonce": "Classe ces mots selon le son de la syllabe en gras, [e] fermé ou [ɛ] ouvert : « été », « mère », « nez », « fête », « chanter », « lait ».",
+    "enonce": "Classe ces mots selon qu’on y entend le son [e] fermé ou le son [ɛ] ouvert : « été », « mère », « nez », « fête », « chanter », « lait ».",
     "donnees": {"categories": {"ferme": "[e] fermé", "ouvert": "[ɛ] ouvert"}},
     "reponse": {"ferme": ["été", "nez", "chanter"], "ouvert": ["mère", "fête", "lait"]},
     "corrige": "[e] fermé : été, nez, chanter (terminaison -er). [ɛ] ouvert : mère, fête, lait.",
