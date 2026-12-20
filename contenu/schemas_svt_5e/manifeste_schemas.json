@@ -1,0 +1,56 @@
+[
+  {
+    "lecon_id": 390,
+    "fichier": "lecon390_schema1_tube_digestif_vache.png",
+    "repere": "*[Schéma : tube digestif de la vache avec l’œsophage, la panse, le bonnet, le feuillet, la caillette et l’intestin, et une flèche montrant la remontée de l’herbe vers la bouche pendant la rumination]*",
+    "description": "Tube digestif de la vache : bouche, œsophage, panse, bonnet, feuillet, caillette et intestin ; flèches bleues pour la première descente de l’herbe, flèche orange pour sa remontée vers la bouche (rumination), flèches vertes pour la deuxième descente"
+  },
+  {
+    "lecon_id": 395,
+    "fichier": "lecon395_schema1_respiration_criquet.png",
+    "repere": "*[Schéma : appareil respiratoire du criquet, avec les stigmates sur le côté de l’abdomen et du thorax, et les trachées ramifiées en trachéoles jusqu’aux organes]*",
+    "description": "Criquet vu de profil : une rangée de stigmates sur le côté du thorax et de l’abdomen, reliés à une trachée principale ; des trachéoles ramifiées partent vers les organes, comme un muscle du thorax ; des flèches montrent l’air qui entre et ressort par un stigmate"
+  },
+  {
+    "lecon_id": 396,
+    "fichier": "lecon396_schema1_oeuf_poule.png",
+    "repere": "*[Schéma : coupe d’un œuf de poule avec la coquille, la membrane coquillière, la chambre à air, le blanc, le jaune et le germe]*",
+    "description": "Coupe d’un œuf de poule : la coquille, la membrane coquillière juste dessous, la chambre à air au gros bout, le blanc (albumen), le jaune et, posé sur le jaune, le germe qui deviendra l’embryon"
+  },
+  {
+    "lecon_id": 396,
+    "fichier": "lecon396_schema2_croissance_criquet.png",
+    "repere": "*[Schéma : courbe de croissance en escalier du criquet, taille en fonction du temps, avec une montée brusque à chacune des 5 mues]*",
+    "description": "Courbe de la taille du criquet en millimètres en fonction du temps en jours : des paliers où la taille ne change pas, séparés par cinq montées brusques, une à chaque mue ; après la 5e mue, l’adulte ne grandit plus"
+  },
+  {
+    "lecon_id": 397,
+    "fichier": "lecon397_schema1_coupe_fleur.png",
+    "repere": "*[Schéma : coupe d’une fleur avec le pédoncule, le réceptacle, les sépales, les pétales, les étamines (filet et anthère) et le pistil (stigmate, style, ovaire contenant les ovules)]*",
+    "description": "Coupe d’une fleur : pédoncule, réceptacle, sépales et pétales ; les étamines, formées d’un filet et d’une anthère qui libère des grains de pollen ; au centre le pistil, avec le stigmate, le style et l’ovaire qui contient trois ovules"
+  },
+  {
+    "lecon_id": 398,
+    "fichier": "lecon398_schema1_cycle_fougere.png",
+    "repere": "*[Schéma : cycle de développement de la fougère, en boucle : plante feuillée, sporanges, spores, germination, prothalle, gamètes mâles et femelles, fécondation dans l’eau, cellule œuf, jeune fougère, plante feuillée]*",
+    "description": "Cycle de la fougère en boucle : la plante feuillée porte des sporanges sous ses feuilles, qui libèrent des spores ; la spore germe sur un sol humide en prothalle, qui produit des gamètes ; la fécondation dans l’eau donne une cellule œuf, puis une jeune fougère"
+  },
+  {
+    "lecon_id": 392,
+    "fichier": "lecon392_schema1_bocal_sedimentation.png",
+    "repere": "*[Schéma : bocal de sédimentation d’un sol, avec de bas en haut les graviers, le sable, le limon, l’argile, l’eau trouble et les débris végétaux flottant en surface]*",
+    "description": "Bocal où un sol a été agité dans l’eau puis laissé au repos : de bas en haut, les graviers, le sable, le limon, l’argile, l’eau trouble et les débris végétaux qui flottent ; les plus grosses particules se sont déposées en premier"
+  },
+  {
+    "lecon_id": 399,
+    "fichier": "lecon399_schema1_profil_sol.png",
+    "repere": "*[Schéma : profil pédologique d’un sol évolué, avec de haut en bas la litière, l’horizon A humifère, l’horizon B, l’horizon C de roche altérée et la roche-mère, et des flèches montrant l’eau de pluie qui entraîne des particules vers le bas]*",
+    "description": "Profil d’un sol évolué sous des herbes et un arbre : de haut en bas la litière, l’horizon A sombre et humifère traversé de racines, l’horizon B coloré, l’horizon C de roche en morceaux et la roche-mère ; des flèches montrent l’eau de pluie qui entraîne des particules de A vers B"
+  },
+  {
+    "lecon_id": 393,
+    "fichier": "lecon393_schema1_grains_sable.png",
+    "repere": "*[Schéma : trois grains de sable vus à la loupe, un grain non usé anguleux, un grain émoussé luisant arrondi et brillant, un grain rond mat dépoli, avec l’agent de transport sous chacun]*",
+    "description": "Trois grains de quartz vus à la loupe : un grain non usé, anguleux, peu transporté ; un grain émoussé luisant, arrondi et brillant, roulé par l’eau ; un grain rond mat, dépoli, transporté par le vent"
+  }
+]
