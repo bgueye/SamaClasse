@@ -1,0 +1,38 @@
+[
+  {
+    "lecon_id": 378,
+    "fichier": "lecon378_schema1_repere.png",
+    "repere": "*[Schéma : repère orthonormal (O, I, J) avec les points A(2 ; 3), B(−3 ; 2), C(−3 ; −2), D(4 ; 0) et E(0 ; −2)]*",
+    "description": "Repère orthonormal (O, I, J) sur un quadrillage, avec les points A(2 ; 3), B(−3 ; 2), C(−3 ; −2), D(4 ; 0) sur l’axe des abscisses et E(0 ; −2) sur l’axe des ordonnées ; des tirets montrent comment placer A"
+  },
+  {
+    "lecon_id": 379,
+    "fichier": "lecon379_schema1_symetrie_centrale.png",
+    "repere": "*[Schéma : triangle ABC et son symétrique A′B′C′ par rapport au point O, avec les segments [AA′], [BB′] et [CC′] qui passent par O]*",
+    "description": "Triangle ABC en trait plein et son symétrique A′B′C′ en tirets par rapport au point O ; O est le milieu des segments AA′, BB′ et CC′, codé par des petits traits égaux"
+  },
+  {
+    "lecon_id": 380,
+    "fichier": "lecon380_schema1_angles_secante.png",
+    "repere": "*[Schéma : deux droites parallèles (D) et (D′) coupées par une sécante (Δ) en A et B ; en A et en B, les angles numérotés 1 (en haut à droite), 2 (en bas à droite), 3 (en bas à gauche) et 4 (en haut à gauche)]*",
+    "description": "Deux droites parallèles (D) et (D′) coupées par une sécante (Δ) en A et en B ; en chaque point, les angles sont numérotés 1 en haut à droite, 2 en bas à droite, 3 en bas à gauche et 4 en haut à gauche ; les angles 1 mesurent 65°"
+  },
+  {
+    "lecon_id": 382,
+    "fichier": "lecon382_schema1_mediatrices.png",
+    "repere": "*[Schéma : triangle ABC avec ses trois médiatrices qui se coupent en O, et le cercle circonscrit de centre O qui passe par A, B et C]*",
+    "description": "Triangle ABC et ses trois médiatrices, perpendiculaires aux côtés en leur milieu, qui se coupent en O ; le cercle de centre O passe par A, B et C"
+  },
+  {
+    "lecon_id": 383,
+    "fichier": "lecon383_schema1_trapezes.png",
+    "repere": "*[Schéma : trois trapèzes côte à côte, un trapèze quelconque, un trapèze isocèle avec ses côtés égaux codés et son axe de symétrie, et un trapèze rectangle avec ses deux angles droits codés ; les bases parallèles sont repérées]*",
+    "description": "Trois trapèzes : un trapèze quelconque avec sa grande et sa petite base, un trapèze isocèle avec ses côtés non parallèles égaux et son axe de symétrie, un trapèze rectangle avec ses deux angles droits ; les bases parallèles sont marquées"
+  },
+  {
+    "lecon_id": 387,
+    "fichier": "lecon387_schema1_prisme_patron.png",
+    "repere": "*[Schéma : un prisme droit à base triangulaire (triangle rectangle de côtés 3 cm et 4 cm, hypoténuse 5 cm, hauteur 6 cm) en perspective cavalière, avec les arêtes cachées en pointillés, et à côté son patron : un rectangle de 12 cm sur 6 cm formé de trois faces et les deux triangles accolés]*",
+    "description": "Prisme droit à base triangle rectangle de côtés 3 cm et 4 cm, hypoténuse 5 cm, hauteur 6 cm, en perspective cavalière, arêtes cachées en pointillés ; à côté, son patron : une bande de 12 cm sur 6 cm formée de trois faces et les deux triangles"
+  }
+]
