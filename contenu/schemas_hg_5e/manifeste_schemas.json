@@ -1,0 +1,26 @@
+[
+  {
+    "lecon_id": 445,
+    "fichier": "lecon445_schema1_frise_etats_afrique_ouest.png",
+    "repere": "*[Schéma : frise chronologique du VIIe au XVIe siècle avec les périodes des principaux États : Ghana (VIIe-XIIIe), Tékrour (IXe-XVIe), Mali (XIIIe-XVIe), Jolof (XIVe-XVIe), Songhaï (XVe-1591), Gaabu (XVIe), royaumes mossis et royaume du Bénin.]*",
+    "description": "Frise chronologique de 600 à 1600 : une barre par État, Ghana, Tékrour, royaumes mossis, royaume du Bénin, Mali, Jolof, Songhaï et Gaabu ; une flèche quand l’État dure après 1600 ; couleurs pour le Sahel, la Sénégambie et le sud"
+  },
+  {
+    "lecon_id": 446,
+    "fichier": "lecon446_schema1_pyramide_feodale.png",
+    "repere": "*[Schéma : pyramide féodale : le roi au sommet, puis les grands seigneurs (ducs, comtes), les petits seigneurs et les chevaliers, et les paysans à la base ; à côté, le clergé.]*",
+    "description": "Pyramide féodale : le roi au sommet, les grands seigneurs (ducs, comtes), les petits seigneurs et les chevaliers, les paysans à la base ; flèches : le suzerain donne un fief et sa protection, le vassal doit fidélité, aide et conseil ; à côté, le clergé, ceux qui prient"
+  },
+  {
+    "lecon_id": 462,
+    "fichier": "lecon462_schema1_ombrothermique_ziguinchor.png",
+    "repere": "*[Schéma : diagramme ombrothermique de Ziguinchor : histogrammes bleus des précipitations mensuelles (presque nulles de novembre à mai, maximum en août), courbe rouge des températures moyennes (entre 24 et 29 °C), axe des précipitations gradué deux fois plus que celui des températures (P = 2T).]*",
+    "description": "Diagramme ombrothermique de Ziguinchor : barres bleues des précipitations, presque nulles de novembre à mai et maximales en août (environ 430 mm) ; courbe rouge des températures, entre 24 et 29 °C ; P = 2T ; mois humides de juin à octobre"
+  },
+  {
+    "lecon_id": 468,
+    "fichier": "lecon468_schema1_pyramide_ages_senegal.png",
+    "repere": "*[Schéma : pyramide des âges du Sénégal, par tranches de 5 ans : hommes à gauche, femmes à droite ; base très large (0-4 ans), côtés qui se resserrent régulièrement, sommet très étroit (80 ans et plus).]*",
+    "description": "Pyramide des âges du Sénégal par tranches de 5 ans, hommes à gauche et femmes à droite : base très large, côtés qui se resserrent, sommet très étroit ; environ la moitié de la population a moins de 20 ans"
+  }
+]
