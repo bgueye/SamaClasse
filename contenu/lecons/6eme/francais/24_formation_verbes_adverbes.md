@@ -55,7 +55,7 @@ L’adverbe en **-ment** se forme le plus souvent à partir d’un **adjectif**.
 | adjectif en **-ant** → **-amment** | courant → couramment ; méchant → méchamment |
 | adjectif en **-ent** → **-emment** (prononcé [amã]) | prudent → prudemment ; évident → évidemment |
 
-Quelques exceptions : *gentil → gentiment ; précis → précisément ; énorme → énormément ; lent → lentement (et non « lentemment »).*
+Quelques exceptions : *gentil → gentiment ; précis → précisément ; énorme → énormément.*
 
 ## 4. Adverbe ou nom ?
 
@@ -81,15 +81,15 @@ Ne confonds pas l’**adverbe** en -ment (formé sur un adjectif, invariable) et
     "type": "relier",
     "niveau": "je_connais",
     "enonce": "Relie chaque mot au verbe qui en est formé.",
-    "donnees": {"gauche": ["la pêche", "maigre", "moderne", "la peinture", "faible"], "droite": ["affaiblir", "pêcher", "maigrir", "peindre", "moderniser"]},
-    "reponse": {"la pêche": "pêcher", "maigre": "maigrir", "moderne": "moderniser", "la peinture": "peindre", "faible": "affaiblir"},
-    "corrige": "la pêche → pêcher ; maigre → maigrir ; moderne → moderniser ; la peinture → peindre ; faible → affaiblir (préfixe a- et suffixe -ir).",
+    "donnees": {"gauche": ["la pêche", "maigre", "moderne", "le savon", "faible"], "droite": ["affaiblir", "pêcher", "maigrir", "savonner", "moderniser"]},
+    "reponse": {"la pêche": "pêcher", "maigre": "maigrir", "moderne": "moderniser", "le savon": "savonner", "faible": "affaiblir"},
+    "corrige": "la pêche → pêcher ; maigre → maigrir ; moderne → moderniser ; le savon → savonner ; faible → affaiblir (préfixe a- et suffixe -ir).",
     "indice": "Les adjectifs donnent souvent des verbes en -ir."
   },
   {
     "type": "tableau",
     "niveau": "j_applique",
-    "enonce": "Ajoute un préfixe pour obtenir le contraire ou la répétition, dans l’ordre : monter (de nouveau), faire (défaire le contraire), boutonner (le contraire), lire (de nouveau).",
+    "enonce": "Ajoute un préfixe pour obtenir le contraire ou la répétition, dans l’ordre : monter (de nouveau), faire (le contraire), boutonner (le contraire), lire (de nouveau).",
     "donnees": null,
     "reponse": ["remonter", "défaire", "déboutonner", "relire"],
     "corrige": "remonter (re- : de nouveau) ; défaire (dé- : le contraire) ; déboutonner (dé-) ; relire (re-).",

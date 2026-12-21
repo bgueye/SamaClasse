@@ -82,7 +82,7 @@ Le suffixe **-âtre** donne un sens proche (« un peu ») ou péjoratif : *une e
     "niveau": "je_connais",
     "enonce": "Choisis le groupe nominal correct.",
     "donnees": {"questions": [
-      {"q": "Une case ... (petite)", "choix": ["une petite case", "une case petite petite"]},
+      {"q": "Une case ... (petite)", "choix": ["une petite case", "une case petite"]},
       {"q": "Un boubou ... (blanc)", "choix": ["un blanc boubou", "un boubou blanc"]},
       {"q": "Un plat ... (sénégalais)", "choix": ["un sénégalais plat", "un plat sénégalais"]}
     ]},

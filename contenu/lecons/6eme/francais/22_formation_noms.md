@@ -130,7 +130,7 @@ Le nom peut être précédé d’un déterminant (*le changement*) ; l’adverbe
     "enonce": "Trouve quatre mots de la famille de « terre » et souligne (en majuscules) le préfixe ou le suffixe de chacun. Dis ensuite lesquels sont des noms.",
     "donnees": null,
     "reponse": null,
-    "corrige": "Exemples : terrAIN (nom), terrIER (nom), ENterrER (verbe, préfixe en- et terminaison -er), SOUSterrAIN (adjectif ou nom), atterrISSAGE (nom), terrASSE (nom). Toute réponse juste est acceptée ; le radical commun est « terr- ».",
+    "corrige": "Exemples : terrAIN (nom), terrIER (nom), ENterrER (verbe, préfixe en- et terminaison -er), SOUterrAIN (adjectif ou nom ; préfixe sou-, de « sous »), atterrISSAGE (nom), terrASSE (nom). Toute réponse juste est acceptée ; le radical commun est « terr- ».",
     "indice": "Pense à un trou d’animal, à un champ de football, à un avion qui se pose."
   }
 ]
