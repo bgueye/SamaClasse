@@ -1,0 +1,44 @@
+[
+  {
+    "lecon_id": 509,
+    "fichier": "lecon509_schema1_feuille_cache.png",
+    "repere": "*[Schéma : une feuille avec un cache sur une partie ; à côté, la même feuille après le test à l’eau iodée, la partie éclairée bleu-violet et la partie cachée jaune-brun]*",
+    "description": "À gauche, une feuille verte dont une bande est couverte d’un cache en papier aluminium ; à droite, la même feuille après l’alcool chaud et l’eau iodée : les parties éclairées sont bleu-violet (amidon), la bande cachée est restée jaune-brun"
+  },
+  {
+    "lecon_id": 511,
+    "fichier": "lecon511_schema1_saut_grenouille.png",
+    "repere": "*[Schéma : les quatre étapes du saut de la grenouille, de l’appui pattes repliées en Z à la réception sur les pattes antérieures]*",
+    "description": "Les quatre étapes du saut de la grenouille le long de sa trajectoire : l’appui, pattes postérieures repliées en Z ; la détente, où elles se déplient ; la suspension, corps allongé en l’air ; la réception sur les pattes antérieures"
+  },
+  {
+    "lecon_id": 512,
+    "fichier": "lecon512_schema1_cellules.png",
+    "repere": "*[Schéma : une cellule végétale et une cellule animale côte à côte, avec membrane, cytoplasme et noyau pour les deux, paroi, vacuole et chloroplastes pour la cellule végétale]*",
+    "description": "À gauche, une cellule végétale : paroi de cellulose, membrane, cytoplasme, grande vacuole, noyau repoussé sur le côté et chloroplastes verts ; à droite, une cellule animale arrondie avec seulement une membrane, du cytoplasme et un noyau"
+  },
+  {
+    "lecon_id": 513,
+    "fichier": "lecon513_schema1_graine_haricot.png",
+    "repere": "*[Schéma : graine de haricot ouverte, avec le tégument, les deux cotylédons et la plantule (radicule, tigelle, gemmule)]*",
+    "description": "Une graine de haricot entière avec son tégument et son hile ; à côté, la graine ouverte : deux cotylédons pleins de réserves et, entre eux, la plantule formée de la radicule, de la tigelle et de la gemmule"
+  },
+  {
+    "lecon_id": 514,
+    "fichier": "lecon514_schema1_cycle_anophele.png",
+    "repere": "*[Schéma : cycle de l’anophèle, avec les œufs, la larve et la nymphe dans l’eau et l’adulte dans l’air, et la transmission du plasmodium d’une personne malade à une personne saine par la piqûre de la femelle]*",
+    "description": "À gauche, le cycle de l’anophèle : œufs à la surface de l’eau stagnante, larve et nymphe dans l’eau, moustique adulte dans l’air ; à droite, l’anophèle femelle pique une personne malade et aspire des plasmodiums, puis pique une personne saine et les lui injecte"
+  },
+  {
+    "lecon_id": 515,
+    "fichier": "lecon515_schema1_cycle_ascaris.png",
+    "repere": "*[Schéma : cycle de l’ascaris, des œufs rejetés avec les selles aux œufs avalés avec des aliments ou des mains sales, puis le trajet des larves de l’intestin aux poumons, la remontée à la gorge et le retour dans l’intestin où elles deviennent adultes]*",
+    "description": "Cycle de l’ascaris en six étapes numérotées : œufs rejetés avec les selles dans le sol, œufs avalés avec des légumes ou des mains sales, éclosion dans l’intestin, larves dans le sang jusqu’au foie et aux poumons, remontée à la gorge, vers adultes dans l’intestin grêle"
+  },
+  {
+    "lecon_id": 517,
+    "fichier": "lecon517_schema1_courbes_niveau.png",
+    "repere": "*[Schéma : une colline vue en courbes de niveau (altitudes 10, 20, 30, 40 m, équidistance 10 m), avec en dessous son profil topographique le long d’une ligne AB]*",
+    "description": "En haut, une colline vue de dessus avec ses courbes de niveau de 10, 20, 30 et 40 m, écartées à gauche et serrées à droite, coupée par une ligne AB ; en dessous, le profil topographique le long de AB : pente douce à gauche, pente forte à droite"
+  }
+]
