@@ -1,0 +1,44 @@
+[
+  {
+    "lecon_id": 501,
+    "fichier": "lecon501_schema1_repere.png",
+    "repere": "*[Schéma : repère orthonormal (O, I, J) gradué de −5 à 5 sur chaque axe, avec les points A(2 ; 4), B(−1 ; −3), S(0 ; 5) et R(−4 ; 0), et des pointillés montrant comment lire les coordonnées de A]*",
+    "description": "Repère orthonormal (O, I, J) gradué de −5 à 5 sur un quadrillage, avec les points A(2 ; 4), B(−1 ; −3), S(0 ; 5) sur l’axe des ordonnées et R(−4 ; 0) sur l’axe des abscisses ; des tirets montrent comment placer A"
+  },
+  {
+    "lecon_id": 495,
+    "fichier": "lecon495_schema1_droite_segment.png",
+    "repere": "*[Schéma : trois tracés côte à côte avec deux points A et B : la droite (AB) qui dépasse des deux côtés, la demi-droite [AB) qui part de A et dépasse du côté de B, le segment [AB] qui s’arrête en A et en B]*",
+    "description": "Trois tracés avec deux points A et B : la droite (AB), illimitée des deux côtés ; la demi-droite d’origine A, illimitée du côté de B ; le segment AB, qui s’arrête en A et en B"
+  },
+  {
+    "lecon_id": 496,
+    "fichier": "lecon496_schema1_cercle.png",
+    "repere": "*[Schéma : cercle de centre O avec un rayon [OA], un diamètre [BC] passant par O, une corde [DE] qui ne passe pas par O, et un arc de cercle DE repassé en couleur]*",
+    "description": "Cercle de centre O avec un rayon OA, un diamètre BC qui passe par O, une corde DE qui ne passe pas par O, et l’arc DE repassé en trait épais"
+  },
+  {
+    "lecon_id": 498,
+    "fichier": "lecon498_schema1_symetrie.png",
+    "repere": "*[Schéma : une droite (D) verticale, un point M à gauche, la perpendiculaire à (D) passant par M qui coupe (D) en I, et le point M′ à droite tel que IM = IM′, avec le codage de l’angle droit et des deux longueurs égales]*",
+    "description": "Une droite (D) verticale, un point M à gauche et son symétrique M′ à droite ; la droite MM′ est perpendiculaire à (D) en I et IM = IM′, avec l’angle droit et les longueurs égales codés"
+  },
+  {
+    "lecon_id": 499,
+    "fichier": "lecon499_schema1_angles.png",
+    "repere": "*[Schéma : cinq angles dessinés côte à côte avec leur nom et leur mesure : angle nul (0°), angle aigu (40°), angle droit (90°, avec le petit carré), angle obtus (130°), angle plat (180°)]*",
+    "description": "Cinq angles côte à côte avec leur nom et leur mesure : angle nul de 0°, angle aigu de 40°, angle droit de 90° avec son petit carré, angle obtus de 130° et angle plat de 180°"
+  },
+  {
+    "lecon_id": 504,
+    "fichier": "lecon504_schema1_pave_patron.png",
+    "repere": "*[Schéma : un pavé droit ABCDEFGH dessiné en perspective cavalière (arêtes cachées en pointillés), de dimensions 10 cm, 7 cm et 5 cm, et à côté un de ses patrons en croix formé de six rectangles]*",
+    "description": "Pavé droit ABCDEFGH en perspective cavalière, de 10 cm, 7 cm et 5 cm, arêtes cachées en pointillés ; à côté, son patron en croix formé de six rectangles nommés, avec la base ABCD et le dessus EFGH"
+  },
+  {
+    "lecon_id": 505,
+    "fichier": "lecon505_schema1_globe.png",
+    "repere": "*[Schéma : globe terrestre avec l’axe des pôles vertical (pôle Nord en haut, pôle Sud en bas), l’équateur en trait épais, deux parallèles au nord et au sud, le méridien de Greenwich en couleur et deux autres méridiens, l’hémisphère Nord légèrement teinté]*",
+    "description": "Globe terrestre avec l’axe des pôles, le pôle Nord en haut et le pôle Sud en bas, l’équateur en trait épais, des parallèles et des méridiens, le méridien de Greenwich en couleur et l’hémisphère Nord teinté"
+  }
+]
