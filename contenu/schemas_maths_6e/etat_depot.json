@@ -1,0 +1,30 @@
+{
+  "lecon501_schema1_repere.png": {
+    "uuid": "399e4157-0599-40da-be60-be1b5821d8fb",
+    "depose": true
+  },
+  "lecon495_schema1_droite_segment.png": {
+    "uuid": "833bc5c2-2ba8-4e94-b0b7-1b6edd8ca165",
+    "depose": true
+  },
+  "lecon496_schema1_cercle.png": {
+    "uuid": "722a8429-d534-4dcf-8f70-7c0ce7b8ea94",
+    "depose": true
+  },
+  "lecon498_schema1_symetrie.png": {
+    "uuid": "d9f3f835-2da0-4650-83bb-e34eb85867ee",
+    "depose": true
+  },
+  "lecon499_schema1_angles.png": {
+    "uuid": "33a5a16c-70d9-44fa-877c-64780d44ca01",
+    "depose": true
+  },
+  "lecon504_schema1_pave_patron.png": {
+    "uuid": "238546dc-6673-477e-abc2-11dfec6b57da",
+    "depose": true
+  },
+  "lecon505_schema1_globe.png": {
+    "uuid": "4d95b89d-22b7-4205-9e98-5aaffd4e413f",
+    "depose": true
+  }
+}
