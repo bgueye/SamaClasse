@@ -102,7 +102,7 @@ Elles s’allient contre les Perses, puis s’affrontent pendant la guerre du P�
     "enonce": "Range ces périodes dans l’ordre : période classique, période hellénistique, période mycénienne, période archaïque.",
     "donnees": null,
     "reponse": ["période mycénienne", "période archaïque", "période classique", "période hellénistique"],
-    "corrige": "Mycénienne (vers −1600), archaïque (−800), classique (−500), hellénistique (−323).",
+    "corrige": "Mycénienne (vers −2000 à −1200), archaïque (−800), classique (−500), hellénistique (−323).",
     "indice": "Relis le tableau de la partie 3."
   },
   {
