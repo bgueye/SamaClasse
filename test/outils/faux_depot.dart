@@ -224,6 +224,16 @@ class FaussesPreferences implements Preferences {
   DerniereLecon? derniere;
   EnfantActif? enfant;
 
+  /// Leçons lues (D47), une seule liste : le rangement par enfant est
+  /// testé sur les vraies préférences (test/core/preferences_test.dart).
+  final lues = <int>{};
+
+  @override
+  Future<Set<int>> leconsLues() async => {...lues};
+
+  @override
+  Future<void> noterLeconLue(int leconId) async => lues.add(leconId);
+
   @override
   Future<EnfantActif?> enfantActif() async => enfant;
 
@@ -1125,6 +1135,8 @@ const tailleWeb = Size(1280, 800);
 /// [echelleTexte] simule la taille de texte système (2.0 = 200 %, exigé par
 /// DESIGN.md). Un débordement (bandes jaunes et noires) fait échouer le test
 /// tout seul : Flutter le signale comme une erreur pendant le test.
+Finder classeAffichee(String libelle) => find.bySemanticsLabel('Classe : $libelle. Changer de classe');
+
 Future<void> lancerApp(
   WidgetTester tester, {
   required SamaClasseRepository depot,
@@ -1148,7 +1160,9 @@ Future<void> lancerApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-  final prefs = preferences ?? FaussesPreferences();
+  // Par défaut, un élève de 4ème qui a déjà choisi sa classe ; la première
+  // ouverture (aucune classe retenue) se teste avec `FaussesPreferences()`.
+  final prefs = preferences ?? FaussesPreferences(classe: 1);
   final leCompte = compte ?? FauxCompte();
   final suivi = SuiviResultats(
     compte: leCompte,

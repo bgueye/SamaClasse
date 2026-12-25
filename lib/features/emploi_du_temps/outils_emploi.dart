@@ -45,26 +45,26 @@ String libelleLecteurCours(Creneau creneau, String nom, {bool avecJour = true}) 
   return morceaux.join(', ');
 }
 
-/// Ce que la carte « Aujourd'hui » annonce en tête, pour [jour] (déjà
-/// choisi par `prochainJourDeClasse`) :
-/// * aujourd'hui, pendant un cours : « En ce moment : Français » ;
-/// * aujourd'hui, avant un cours : « Prochain cours à 12h15 : Anglais » ;
-/// * un autre jour : « Premier cours à 8h00 : Français ».
-String annonceProchainCours(
+/// Le cours que la carte « Aujourd'hui » met en avant pour [jour] (déjà
+/// choisi par `prochainJourDeClasse`), et la phrase qui l'accompagne :
+/// * aujourd'hui, pendant un cours : « En ce moment » ;
+/// * aujourd'hui, avant un cours : « Ton prochain cours » ;
+/// * un autre jour : « Ton premier cours ».
+/// Suivent les cours d'après, s'il y en a : « Ensuite : SVT, Anglais ».
+({Creneau cours, String phrase}) annonceCours(
   List<Creneau> creneaux,
   int jour,
   DateTime maintenant,
   Map<int, MatiereDeClasse> matieres,
 ) {
-  if (jour == maintenant.weekday) {
-    final prochain = prochainCours(creneaux, maintenant);
-    if (prochain != null) {
-      final nom = nomCours(prochain, matieres);
-      return Heure.de(maintenant) < prochain.debut
-          ? 'Prochain cours à ${prochain.debut.libelle} : $nom'
-          : 'En ce moment : $nom';
-    }
-  }
-  final premier = coursDuJour(creneaux, jour).first;
-  return 'Premier cours à ${premier.debut.libelle} : ${nomCours(premier, matieres)}';
+  final duJour = coursDuJour(creneaux, jour);
+  final prochain = jour == maintenant.weekday ? prochainCours(creneaux, maintenant) : null;
+  final cours = prochain ?? duJour.first;
+  final moment = prochain == null
+      ? 'Ton premier cours'
+      : Heure.de(maintenant) < prochain.debut
+          ? 'Ton prochain cours'
+          : 'En ce moment';
+  final suite = [for (final c in duJour.skip(duJour.indexOf(cours) + 1)) nomCours(c, matieres)];
+  return (cours: cours, phrase: suite.isEmpty ? moment : '$moment. Ensuite : ${suite.join(', ')}');
 }

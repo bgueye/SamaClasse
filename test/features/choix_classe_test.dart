@@ -146,22 +146,70 @@ void main() {
   });
 
   group('Accueil avec tout le cursus', () {
-    testWidgets('deux classes : toujours les segments', (tester) async {
-      await lancerApp(tester, depot: FauxDepot());
-      await tester.pumpAndSettle();
-      expect(find.text('Seconde L'), findsOneWidget);
-      expect(find.text('Changer de classe'), findsNothing);
-    });
-
-    testWidgets('bouton « Changer de classe », fenêtre par cycle, choix retenu', (tester) async {
+    testWidgets('première ouverture : la classe est demandée, puis retenue', (tester) async {
       final preferences = FaussesPreferences();
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
       await tester.pumpAndSettle();
-      // Le serveur met la 6ème en premier, mais rien n'est retenu : première classe.
-      expect(find.text('Tes matières en 6ème'), findsOneWidget);
-      expect(find.bySemanticsLabel('Classe : 6ème. Changer de classe'), findsOneWidget);
+      expect(find.text('Tu es en quelle classe\u00A0?'), findsOneWidget);
+      expect(find.text('Tes cahiers'), findsNothing);
+      // Tout le collège et les Secondes générales, sans fenêtre.
+      for (final c in ['6ème', '5ème', '4ème', '3ème', 'Seconde L', 'Seconde S']) {
+        expect(find.text(c), findsOneWidget);
+      }
+      expect(find.text('Terminale S1'), findsNothing);
+      expect(preferences.classe, isNull);
 
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.text('4ème'));
+      await tester.pumpAndSettle();
+      expect(classeAffichee('4ème'), findsOneWidget);
+      expect(find.text('Tes cahiers'), findsOneWidget);
+      expect(preferences.classe, 1);
+    });
+
+    testWidgets('première ouverture : les autres classes par la fenêtre', (tester) async {
+      final preferences = FaussesPreferences();
+      await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
+      await tester.pumpAndSettle();
+      final autres = find.text('Première, Terminale et autres séries');
+      await tester.ensureVisible(autres);
+      await tester.pumpAndSettle();
+      await tester.tap(autres);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
+      await tester.ensureVisible(find.text('Terminale S1'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Terminale S1'));
+      await tester.pumpAndSettle();
+      expect(classeAffichee('Terminale S1'), findsOneWidget);
+      expect(preferences.classe, 17);
+    });
+
+    testWidgets('deux classes seulement : pas de bouton « autres séries »', (tester) async {
+      await lancerApp(tester, depot: FauxDepot(), preferences: FaussesPreferences());
+      await tester.pumpAndSettle();
+      expect(find.text('Seconde L'), findsOneWidget);
+      expect(find.textContaining('autres séries'), findsNothing);
+    });
+
+    for (final (nom, taille, echelle) in [
+      ('téléphone à 200 %', const Size(360, 3000), 2.0),
+      ('web large', tailleWeb, 1.0),
+    ]) {
+      testWidgets('première ouverture sans débordement : $nom', (tester) async {
+        await lancerApp(tester,
+            depot: FauxDepot(_cursus()), preferences: FaussesPreferences(), taille: taille, echelleTexte: echelle);
+        await tester.pumpAndSettle();
+        expect(find.text('Tu es en quelle classe\u00A0?'), findsOneWidget);
+      });
+    }
+
+    testWidgets('pastille de classe, fenêtre par cycle, choix retenu', (tester) async {
+      final preferences = FaussesPreferences(classe: 10);
+      await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
+      await tester.pumpAndSettle();
+      expect(classeAffichee('6ème'), findsOneWidget);
+
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       expect(find.text('Choisis ta classe'), findsOneWidget);
       expect(find.text('COLLÈGE'), findsOneWidget);
@@ -178,7 +226,7 @@ void main() {
       await tester.tap(find.text('Seconde L'));
       await tester.pumpAndSettle();
       expect(find.text('Choisis ta classe'), findsNothing);
-      expect(find.text('Tes matières en Seconde L'), findsOneWidget);
+      expect(classeAffichee('Seconde L'), findsOneWidget);
       expect(find.text('Économie'), findsOneWidget);
       expect(preferences.classe, 2);
     });
@@ -187,7 +235,7 @@ void main() {
       final preferences = FaussesPreferences(classe: 1);
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Franco-arabe'));
       await tester.pumpAndSettle();
@@ -195,18 +243,18 @@ void main() {
       expect(find.text('Première S1A'), findsOneWidget);
       expect(find.text('Seconde L'), findsNothing);
       // Le collège ne change pas d'un onglet à l'autre.
-      expect(find.text('4ème'), findsOneWidget);
+      expect(find.text('3ème'), findsOneWidget);
 
       await tester.tap(find.text('Première S1A'));
       await tester.pumpAndSettle();
-      expect(find.text('Tes matières en Première S1A'), findsOneWidget);
+      expect(classeAffichee('Première S1A'), findsOneWidget);
       expect(preferences.classe, 19);
     });
 
     testWidgets('classe franco-arabe actuelle : la fenêtre s’ouvre sur son onglet', (tester) async {
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: FaussesPreferences(classe: 19));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       expect(find.text('Seconde L-AR'), findsOneWidget);
       expect(find.text('Seconde L'), findsNothing);
@@ -217,7 +265,7 @@ void main() {
       final preferences = FaussesPreferences(classe: 1);
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences, echelleTexte: 2);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Technique'));
       await tester.tap(find.text('Technique'));
@@ -227,7 +275,7 @@ void main() {
       expect(find.text('Seconde L'), findsNothing);
       await tester.tap(find.text('Première STEG'));
       await tester.pumpAndSettle();
-      expect(find.text('Tes matières en Première STEG'), findsOneWidget);
+      expect(classeAffichee('Première STEG'), findsOneWidget);
       expect(preferences.classe, 22);
     });
 
@@ -235,26 +283,26 @@ void main() {
       final preferences = FaussesPreferences(classe: 1);
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: preferences);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       await tester.tapAt(const Offset(195, 20)); // au-dessus de la fenêtre
       await tester.pumpAndSettle();
       expect(find.text('Choisis ta classe'), findsNothing);
-      expect(find.text('Tes matières en 4ème'), findsOneWidget);
+      expect(classeAffichee('4ème'), findsOneWidget);
       expect(preferences.classe, 1);
     });
 
     testWidgets('classe sans programme : « Pas encore de matière »', (tester) async {
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: FaussesPreferences(classe: 17));
       await tester.pumpAndSettle();
-      expect(find.text('Tes matières en Terminale S1'), findsOneWidget);
+      expect(classeAffichee('Terminale S1'), findsOneWidget);
       expect(find.text('Pas encore de matière'), findsOneWidget);
     });
 
     testWidgets('téléphone à 200 % : bouton et fenêtre sans débordement', (tester) async {
       await lancerApp(tester, depot: FauxDepot(_cursus()), preferences: FaussesPreferences(classe: 1), echelleTexte: 2);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       // Les onglets tiennent à 200 % et restent utilisables.
       await tester.ensureVisible(find.text('Franco-arabe'));
@@ -269,13 +317,13 @@ void main() {
       await tester.scrollUntilVisible(find.text('Terminale S1'), 100, scrollable: find.byType(Scrollable).last);
       await tester.tap(find.text('Terminale S1'));
       await tester.pumpAndSettle();
-      expect(find.text('Tes matières en Terminale S1'), findsOneWidget);
+      expect(classeAffichee('Terminale S1'), findsOneWidget);
     });
 
     testWidgets('web large : bouton et fenêtre', (tester) async {
       await lancerApp(tester, depot: FauxDepot(_cursus()), taille: tailleWeb);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await tester.pumpAndSettle();
       expect(find.text('Choisis ta classe'), findsOneWidget);
     });

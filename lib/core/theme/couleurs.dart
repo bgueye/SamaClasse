@@ -29,6 +29,9 @@ abstract final class Couleurs {
   static const segment = Color(0xFFE8ECF8);
   static const selection = Color(0xFFEEF1FA);
 
+  // Dos d'un cahier : assombrit la couleur du protège-cahier (accueil, D47)
+  static const ombreDos = Color(0x33000000);
+
   // Lignes Seyès
   static const ligneSeyes = Color(0xFFCBD5EF);
   static const ligneSeyesFine = Color(0xFFEEF1FA);

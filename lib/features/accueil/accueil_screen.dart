@@ -5,17 +5,21 @@ import '../../core/app_scope.dart';
 import '../../core/recharge.dart';
 import '../../core/services/preferences.dart';
 import '../../core/theme/couleurs.dart';
-import '../../core/theme/matieres.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/composants.dart';
 import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
 import '../emploi_du_temps/carte_aujourdhui.dart';
 import '../emploi_du_temps/outils_emploi.dart';
+import 'cahiers.dart';
+import 'carte_reprise.dart';
 import 'choix_classe.dart';
+import 'outils_accueil.dart';
+import 'premier_choix.dart';
 
-/// Accueil élève : choix de la classe, reprise de la dernière leçon,
-/// liste des matières avec leurs compteurs.
+/// Accueil élève (D47) : recherche, reprise de la dernière leçon, prochain
+/// cours et matières en pile de cahiers. Tant qu'aucune classe n'a été
+/// choisie, la question « Tu es en quelle classe ? » prend toute la place.
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
 
@@ -29,6 +33,9 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
   Future<List<MatiereDeClasse>>? _matieres;
   int? _classeId;
   DerniereLecon? _derniere;
+
+  /// Leçons lues sur ce téléphone, par matière de la classe affichée (D47).
+  Map<int, int> _lues = const {};
 
   /// Profil enfant choisi sur ce téléphone (« Bonjour Awa ! »), phase 2.
   EnfantActif? _enfant;
@@ -52,12 +59,17 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
     final classes = await _scope.repository.classes();
     if (classes.isEmpty) return classes;
     final memorisee = await _scope.preferences.classeChoisie();
-    final id = classes.any((c) => c.id == memorisee) ? memorisee! : classes.first.id;
+    // La classe retenue, sinon celle déjà affichée (stockage en panne), sinon
+    // la seule qui existe. Sinon `null` : l'écran pose la question.
+    final id = [memorisee, _classeId, if (classes.length == 1) classes.single.id]
+        .where((id) => classes.any((c) => c.id == id))
+        .firstOrNull;
     if (mounted) {
       setState(() {
         _classeId = id;
-        _matieres = _chargerMatieres(id);
+        _matieres = id == null ? null : _chargerMatieres(id);
       });
+      _chargerLues().ignore();
     }
     return classes;
   }
@@ -71,6 +83,29 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
   /// quand même l'erreur et affiche « Réessayer ».
   Future<List<MatiereDeClasse>> _chargerMatieres(int classeId) =>
       _scope.repository.matieres(classeId)..ignore();
+
+  /// Compte les leçons lues de chaque matière. Sans lecture, aucune requête ;
+  /// une erreur laisse simplement les cahiers sans compteur.
+  Future<void> _chargerLues() async {
+    final classeId = _classeId;
+    final matieresDemandees = _matieres;
+    if (classeId == null || matieresDemandees == null) return;
+    final lues = await _scope.preferences.leconsLues();
+    final comptes = <int, int>{};
+    if (lues.isNotEmpty) {
+      try {
+        for (final m in await matieresDemandees) {
+          if (m.nbLecons == 0) continue;
+          final chapitres = await _scope.repository.chapitres(classeId: classeId, matiereId: m.matiereId);
+          comptes[m.matiereId] = compterLues(chapitres, lues);
+        }
+      } catch (_) {
+        return;
+      }
+    }
+    // La classe a pu changer pendant le calcul.
+    if (mounted && classeId == _classeId) setState(() => _lues = comptes);
+  }
 
   Future<void> _chargerDerniereLecon() async {
     final derniere = await _scope.preferences.derniereLecon();
@@ -123,6 +158,8 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
       final classes = await _classes;
       if (mounted && (classes?.any((c) => c.id == memorisee) ?? false)) _choisirClasse(memorisee);
     }
+    // Un autre enfant a ses propres leçons lues.
+    await _chargerLues();
   }
 
   void _choisirClasse(int id) {
@@ -130,8 +167,10 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
     setState(() {
       _classeId = id;
       _matieres = _chargerMatieres(id);
+      _lues = const {};
     });
     _scope.preferences.choisirClasse(id);
+    _chargerLues().ignore();
   }
 
   /// Contenu nouveau arrivé en arrière-plan (RechargeSiNouveauContenu).
@@ -154,9 +193,12 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
 
   Future<void> _ouvrir(String chemin) async {
     await context.push(chemin);
-    // Au retour, la dernière leçon lue a pu changer.
+    // Au retour, la dernière leçon lue et les compteurs ont pu changer.
     await _chargerDerniereLecon();
+    await _chargerLues();
   }
+
+  void _ouvrirMatiere(MatiereDeClasse m) => _ouvrir('/classe/${m.classeId}/matiere/${m.matiereId}');
 
   @override
   Widget build(BuildContext context) {
@@ -179,28 +221,22 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
                 texte: 'Le programme n’a pas encore été ajouté.',
               );
             }
-            final classe = classes.firstWhere((c) => c.id == _classeId, orElse: () => classes.first);
+            final classe = classes.where((c) => c.id == _classeId).firstOrNull;
+            if (classe == null) {
+              return LargeurLecture(
+                maxLargeur: 560,
+                child: PremierChoixClasse(classes: classes, onChoisir: _choisirClasse, onParent: _ouvrirCompte),
+              );
+            }
             return RefreshIndicator(
               onRefresh: _actualiser,
-              child: LargeurLecture(
-                child: CustomScrollView(
+              child: LayoutBuilder(
+                builder: (context, contraintes) => SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverToBoxAdapter(child: _entete(classes)),
-                    if (_emploi?.isNotEmpty ?? false) SliverToBoxAdapter(child: _carteAujourdhui()),
-                    if (_derniere != null) SliverToBoxAdapter(child: _CarteReprise(lecon: _derniere!, onTap: () => _ouvrir('/lecon/${_derniere!.id}'))),
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(24, 6, 24, 8),
-                      sliver: SliverToBoxAdapter(
-                        child: Semantics(
-                          header: true,
-                          child: Text('Tes matières en ${classe.libelle}', style: Styles.sectionTitre),
-                        ),
-                      ),
-                    ),
-                    _listeMatieres(),
-                    const SliverToBoxAdapter(child: SizedBox(height: 32)),
-                  ],
+                  child: LargeurLecture(
+                    maxLargeur: 1120,
+                    child: _contenu(classes, classe, contraintes.maxWidth),
+                  ),
                 ),
               ),
             );
@@ -210,220 +246,200 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
     );
   }
 
-  /// Carte « Aujourd'hui », avec les noms et couleurs des matières de la
-  /// classe affichée (attendus avant d'afficher, pour ne pas montrer
-  /// « Cours » un instant).
+  Widget _contenu(List<Classe> classes, Classe classe, double largeur) {
+    const ecart = SizedBox(height: 20);
+    final suite = [
+      if (_derniere != null)
+        CarteReprise(
+          lecon: _derniere!,
+          onContinuer: () => _ouvrir('/lecon/${_derniere!.id}'),
+          onExercer: () => _ouvrir('/lecon/${_derniere!.id}/exercices'),
+        ),
+      if (_emploi?.isNotEmpty ?? false) _carteAujourdhui(),
+    ];
+    final cahiers = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: const Text('Tes cahiers', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        ),
+        const SizedBox(height: 10),
+        _grille(),
+      ],
+    );
+    // Écran large : reprise et prochain cours à gauche, cahiers à droite.
+    final deuxColonnes = largeur >= 900 && suite.isNotEmpty;
+    return Padding(
+      // Petits téléphones (360 px) : la marge laisse la place aux cahiers.
+      padding: EdgeInsets.symmetric(horizontal: largeur < 380 ? 16 : 20, vertical: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _entete(classes, classe),
+          const SizedBox(height: 16),
+          _BarreRecherche(classe: classe, onTap: () => _ouvrir('/recherche?classe=${classe.id}')),
+          ecart,
+          if (deuxColonnes)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 360,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [for (final w in suite) ...[w, ecart]],
+                  ),
+                ),
+                const SizedBox(width: 32),
+                Expanded(child: cahiers),
+              ],
+            )
+          else ...[
+            for (final w in suite) ...[w, ecart],
+            cahiers,
+          ],
+          const SizedBox(height: 20),
+          Center(
+            child: TextButton.icon(
+              onPressed: () => context.push('/a-propos'),
+              icon: const Icon(Icons.info_outline_rounded, size: 20),
+              label: const Text('À propos de SamaClasse'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Carte « Aujourd'hui », avec les noms des matières de la classe affichée
+  /// (attendus avant d'afficher, pour ne pas montrer « Cours » un instant).
   Widget _carteAujourdhui() {
     return FutureBuilder<List<MatiereDeClasse>>(
       future: _matieres,
       builder: (context, instantane) {
         if (!instantane.hasData && !instantane.hasError) return const SizedBox.shrink();
         final matieres = {for (final m in instantane.data ?? const <MatiereDeClasse>[]) m.matiereId: m};
-        return CarteAujourdhui(creneaux: _emploi!, matieres: matieres, onTap: _ouvrirEmploi);
-      },
-    );
-  }
-
-  Widget _entete(List<Classe> classes) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: const Text(
-                    'SamaClasse',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Couleurs.encre),
-                  ),
-                ),
-              ),
-              // Discrets, mais cibles tactiles de 48 px et noms lus par TalkBack.
-              IconButton(
-                onPressed: _ouvrirCompte,
-                tooltip: 'Espace parents',
-                icon: const Icon(Icons.person_outline_rounded, color: Couleurs.texteSecondaire),
-              ),
-              IconButton(
-                onPressed: () => context.push('/a-propos'),
-                tooltip: 'À propos',
-                icon: const Icon(Icons.info_outline_rounded, color: Couleurs.texteSecondaire),
-              ),
-            ],
-          ),
-          if (_enfant != null) ...[
-            const SizedBox(height: 4),
-            Text('Bonjour ${_enfant!.prenom} !', style: Styles.cahier(taille: 20)),
-          ],
-          const SizedBox(height: 18),
-          // Segments pour 2 ou 3 classes, bouton et fenêtre au-delà (D40).
-          if (classes.length > 1) ChoixClasse(classes: classes, classeId: _classeId, onChanged: _choisirClasse),
-        ],
-      ),
-    );
-  }
-
-  Widget _listeMatieres() {
-    return FutureBuilder<List<MatiereDeClasse>>(
-      future: _matieres,
-      builder: (context, instantane) {
-        if (instantane.hasError) {
-          return SliverToBoxAdapter(
-            child: MessageErreur(
-              erreur: instantane.error!,
-              onReessayer: () => setState(() { _matieres = _chargerMatieres(_classeId!); }),
-            ),
-          );
-        }
-        if (!instantane.hasData) {
-          return const SliverToBoxAdapter(
-            child: Padding(padding: EdgeInsets.all(32), child: Chargement()),
-          );
-        }
-        final matieres = instantane.data!;
-        if (matieres.isEmpty) {
-          return const SliverToBoxAdapter(
-            child: MessageVide(
-              titre: 'Pas encore de matière',
-              texte: 'Le programme de cette classe n’a pas encore été ajouté.',
-            ),
-          );
-        }
-        return SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          sliver: SliverList.separated(
-            itemCount: matieres.length,
-            separatorBuilder: (_, _) => const Divider(),
-            itemBuilder: (context, i) {
-              final m = matieres[i];
-              return _LigneMatiere(
-                matiere: m,
-                onTap: () => _ouvrir('/classe/${m.classeId}/matiere/${m.matiereId}'),
-              );
-            },
-          ),
+        return CarteAujourdhui(
+          creneaux: _emploi!,
+          matieres: matieres,
+          onEmploi: _ouvrirEmploi,
+          onMatiere: _ouvrirMatiere,
         );
       },
     );
   }
-}
 
-/// Sous-titre d'une matière : « 1 leçon prête sur 12 chapitres »,
-/// « Pas encore de leçon, 1 chapitre au programme ». Accorde au singulier
-/// quand il n'y a qu'un seul chapitre (Éducation civique en 4ème).
-String detailMatiere(MatiereDeClasse m) {
-  final chapitres = m.nbChapitres == 1 ? '1 chapitre' : '${m.nbChapitres} chapitres';
-  if (m.nbLecons == 0) {
-    return 'Pas encore de leçon, $chapitres au programme';
-  }
-  final lecons = m.nbLecons == 1 ? '1 leçon prête' : '${m.nbLecons} leçons prêtes';
-  return '$lecons sur $chapitres';
-}
-
-class _LigneMatiere extends StatelessWidget {
-  const _LigneMatiere({required this.matiere, required this.onTap});
-
-  final MatiereDeClasse matiere;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 60),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
+  Widget _entete(List<Classe> classes, Classe classe) {
+    final titre = Semantics(
+      header: true,
+      child: _enfant == null
+          ? const Text(
+              'SamaClasse',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Couleurs.encre),
+            )
+          : Text('Bonjour ${_enfant!.prenom} !', style: Styles.cahier(taille: 20)),
+    );
+    final parents = IconButton(
+      onPressed: _ouvrirCompte,
+      tooltip: 'Espace parents',
+      icon: const Icon(Icons.person_outline_rounded, color: Couleurs.texteDoux),
+    );
+    final pastille = classes.length > 1
+        ? PastilleChoixClasse(classes: classes, classe: classe, onChanged: _choisirClasse)
+        : null;
+    // Texte agrandi : le titre sur sa propre ligne, sinon « SamaClasse »
+    // serait coupé en deux.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          titre,
+          const SizedBox(height: 8),
+          Row(
             children: [
-              DosCahier(couleur: couleurMatiere(matiere.slug)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(matiere.nom, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 2),
-                    Text(detailMatiere(matiere), style: Styles.secondaire),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right_rounded, color: Couleurs.texteSecondaire),
+              if (pastille != null) Flexible(child: pastille),
+              parents,
             ],
           ),
-        ),
-      ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: titre),
+        if (pastille != null) ConstrainedBox(constraints: const BoxConstraints(maxWidth: 180), child: pastille),
+        parents,
+      ],
+    );
+  }
+
+  Widget _grille() {
+    return FutureBuilder<List<MatiereDeClasse>>(
+      future: _matieres,
+      builder: (context, instantane) {
+        if (instantane.hasError) {
+          return MessageErreur(
+            erreur: instantane.error!,
+            onReessayer: () => setState(() { _matieres = _chargerMatieres(_classeId!); }),
+          );
+        }
+        if (!instantane.hasData) {
+          return const Padding(padding: EdgeInsets.all(32), child: Chargement());
+        }
+        final matieres = instantane.data!;
+        if (matieres.isEmpty) {
+          return const MessageVide(
+            titre: 'Pas encore de matière',
+            texte: 'Le programme de cette classe n’a pas encore été ajouté.',
+          );
+        }
+        return GrilleCahiers(matieres: ordonnerMatieres(matieres), lues: _lues, onOuvrir: _ouvrirMatiere);
+      },
     );
   }
 }
 
-class _CarteReprise extends StatelessWidget {
-  const _CarteReprise({required this.lecon, required this.onTap});
+/// Ressemble au champ de recherche mais ouvre l'écran de recherche : les
+/// résultats ont besoin de toute la hauteur, au-dessus du clavier.
+class _BarreRecherche extends StatelessWidget {
+  const _BarreRecherche({required this.classe, required this.onTap});
 
-  final DerniereLecon lecon;
+  final Classe classe;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(header: true, child: const Text('Reprendre où tu t’es arrêté', style: Styles.sectionTitre)),
-          const SizedBox(height: 10),
-          Material(
-            color: Couleurs.papier,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-              side: const BorderSide(color: Couleurs.bordureCarte, width: 1.5),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: Stack(
+    return Semantics(
+      button: true,
+      child: Material(
+        color: Couleurs.papier,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: Couleurs.bordureForte, width: 1.5),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              child: Row(
                 children: [
-                  const Positioned(
-                    left: 20,
-                    top: 0,
-                    bottom: 0,
-                    child: ExcludeSemantics(child: SizedBox(width: 2, child: ColoredBox(color: Couleurs.marge))),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(34, 18, 18, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${lecon.matiere}, ${lecon.classe}', style: Styles.etiquette.copyWith(fontSize: 13)),
-                        const SizedBox(height: 6),
-                        Text(lecon.titre, style: Styles.cahier(taille: 19)),
-                        const SizedBox(height: 14),
-                        const ExcludeSemantics(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: Couleurs.encre,
-                              borderRadius: BorderRadius.all(Radius.circular(12)),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                              child: Text(
-                                'Continuer la lecture',
-                                style: TextStyle(color: Couleurs.texteSurEncre, fontSize: 15, fontWeight: FontWeight.w600),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                  const Icon(Icons.search_rounded, color: Couleurs.encre),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Chercher une leçon de ${classe.libelle}',
+                      style: const TextStyle(fontSize: 16, color: Couleurs.texteSecondaire),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

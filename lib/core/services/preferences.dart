@@ -1,6 +1,7 @@
 // Préférences gardées sur l'appareil : classe choisie, dernière leçon
-// ouverte (pour « Reprendre où tu t'es arrêté ») et profil enfant utilisé sur
-// ce téléphone (phase 2). Rien n'est envoyé au serveur.
+// ouverte (pour « Tu en étais là »), leçons déjà ouvertes (pour « 6 lues
+// sur 17 », D47) et profil enfant utilisé sur ce téléphone (phase 2). Rien
+// n'est envoyé au serveur.
 
 import 'dart:convert';
 
@@ -76,6 +77,7 @@ class Preferences {
   static const _cleClasse = 'classe_id';
   static const _cleDerniereLecon = 'derniere_lecon';
   static const _cleEnfantActif = 'enfant_actif';
+  static const _cleLeconsLues = 'lecons_lues';
 
   /// Les préférences ne doivent jamais bloquer l'application : en cas
   /// d'erreur du stockage, on fait comme s'il était vide.
@@ -113,6 +115,33 @@ class Preferences {
     }
   }
 
+  /// Une liste par profil enfant : sur un téléphone familial, les lectures
+  /// d'Awa ne comptent pas pour Moussa.
+  Future<String> _cleLues() async {
+    final enfant = await enfantActif();
+    return enfant == null ? _cleLeconsLues : '${_cleLeconsLues}_${enfant.id}';
+  }
+
+  /// Identifiants des leçons déjà ouvertes sur ce téléphone (D47).
+  Future<Set<int>> leconsLues() async {
+    try {
+      final liste = await _stockage.getStringList(await _cleLues());
+      return {for (final id in liste ?? const <String>[]) ?int.tryParse(id)};
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<void> noterLeconLue(int leconId) async {
+    try {
+      final lues = await leconsLues();
+      if (lues.contains(leconId)) return;
+      await _stockage.setStringList(await _cleLues(), [for (final id in lues) '$id', '$leconId']);
+    } catch (_) {
+      // Sans gravité : la leçon ne sera simplement pas comptée.
+    }
+  }
+
   Future<EnfantActif?> enfantActif() async {
     try {
       final texte = await _stockage.getString(_cleEnfantActif);
@@ -124,10 +153,12 @@ class Preferences {
   }
 
   /// Retient [enfant] comme profil de ce téléphone ; `null` l'oublie (à la
-  /// déconnexion, ou quand le profil est supprimé).
+  /// déconnexion, ou quand le profil est supprimé), avec ses leçons lues.
   Future<void> choisirEnfant(EnfantActif? enfant) async {
     try {
       if (enfant == null) {
+        final cle = await _cleLues();
+        if (cle != _cleLeconsLues) await _stockage.remove(cle);
         await _stockage.remove(_cleEnfantActif);
       } else {
         await _stockage.setString(_cleEnfantActif, jsonEncode(enfant.toJson()));

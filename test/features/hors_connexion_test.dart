@@ -24,7 +24,7 @@ void main() {
     await lancerApp(tester, depot: contenu);
     await tester.pumpAndSettle();
 
-    expect(find.text('Tes matières en 4ème'), findsOneWidget);
+    expect(classeAffichee('4ème'), findsOneWidget);
     expect(find.text('Hors connexion · contenu du 13/11/2026'), findsOneWidget);
 
     // On peut lire une leçon et faire ses exercices sans réseau.
@@ -55,7 +55,7 @@ void main() {
     source.enPanne = false;
     await tester.tap(find.text('Réessayer'));
     await tester.pumpAndSettle();
-    expect(find.text('Tes matières en 4ème'), findsOneWidget);
+    expect(classeAffichee('4ème'), findsOneWidget);
   });
 
   testWidgets('leçon publiée pendant la lecture : l’écran se met à jour tout seul', (tester) async {
@@ -69,12 +69,12 @@ void main() {
 
     await lancerApp(tester, depot: ContenuHorsLigne(source: source, stockage: FauxStockage(_copieDuLundi())));
     await tester.pumpAndSettle();
-    expect(find.text('1 leçon prête sur 12 chapitres'), findsOneWidget);
+    expect(find.text('1 leçon'), findsOneWidget);
 
     source.attente!.complete();
     await tester.pumpAndSettle();
-    expect(find.text('2 leçons prêtes sur 12 chapitres'), findsOneWidget);
-    expect(find.text('1 leçon prête sur 12 chapitres'), findsNothing);
+    expect(find.text('2 leçons'), findsOneWidget);
+    expect(find.text('1 leçon'), findsNothing);
   });
 
   testWidgets('tirer pour actualiser sans réseau : la liste reste, le bandeau apparaît', (tester) async {
@@ -85,9 +85,9 @@ void main() {
     expect(find.textContaining('Hors connexion'), findsNothing);
 
     source.enPanne = true;
-    await tester.fling(find.byType(CustomScrollView), const Offset(0, 400), 1000);
+    await tester.fling(find.byType(RefreshIndicator), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
-    expect(find.text('Tes matières en 4ème'), findsOneWidget);
+    expect(classeAffichee('4ème'), findsOneWidget);
     expect(find.textContaining('Hors connexion'), findsOneWidget);
   });
 

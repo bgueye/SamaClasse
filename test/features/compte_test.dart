@@ -285,7 +285,7 @@ void main() {
       await tester.tap(find.text('Mes cours'));
       await tester.pumpAndSettle();
       expect(find.text('Bonjour Moussa !'), findsOneWidget);
-      expect(find.text('Tes matières en Seconde L'), findsOneWidget);
+      expect(classeAffichee('Seconde L'), findsOneWidget);
     });
 
     testWidgets('déconnexion : retour à la connexion, profil du téléphone oublié', (tester) async {
@@ -379,7 +379,7 @@ void main() {
           tester,
           depot: FauxDepot(),
           compte: FauxCompte(connecte: 'parent@exemple.sn', enfants: avecEnfants),
-          preferences: FaussesPreferences(enfant: actif),
+          preferences: FaussesPreferences(classe: 1, enfant: actif),
           chemin: '/compte',
           taille: taille,
           echelleTexte: 2,
@@ -393,7 +393,7 @@ void main() {
         await lancerApp(
           tester,
           depot: FauxDepot(),
-          preferences: FaussesPreferences(enfant: actif),
+          preferences: FaussesPreferences(classe: 1, enfant: actif),
           taille: taille,
           echelleTexte: 2,
         );

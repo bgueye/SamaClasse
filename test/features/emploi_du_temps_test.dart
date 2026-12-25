@@ -71,10 +71,18 @@ void main() {
     });
 
     test('annonce : en ce moment, prochain cours, premier cours d’un autre jour', () {
-      expect(annonceProchainCours(_secondeL, 1, _lundi(8, 30), matieres), 'En ce moment : Français');
-      expect(annonceProchainCours(_secondeL, 1, _lundi(10, 30), matieres), 'Prochain cours à 12h15 : Anglais');
-      expect(annonceProchainCours(_secondeL, 2, _lundi(14), matieres), 'Premier cours à 10h00 : Cours');
-      expect(annonceProchainCours(_secondeL, 5, _lundi(14), matieres), 'Premier cours à 8h00 : EPS');
+      (String, String) annonce(int jour, DateTime maintenant) {
+        final (:cours, :phrase) = annonceCours(_secondeL, jour, maintenant, matieres);
+        return ('${cours.debut.libelle} ${nomCours(cours, matieres)}', phrase.split('. ').first);
+      }
+
+      expect(annonce(1, _lundi(8, 30)), ('8h00 Français', 'En ce moment'));
+      expect(annonce(1, _lundi(10, 30)), ('12h15 Anglais', 'Ton prochain cours'));
+      expect(annonce(2, _lundi(14)), ('10h00 Cours', 'Ton premier cours'));
+      expect(annonce(5, _lundi(14)), ('8h00 EPS', 'Ton premier cours'));
+      // Les cours d'après, dans l'ordre ; rien après le dernier.
+      expect(annonceCours(_secondeL, 1, _lundi(8, 30), matieres).phrase, startsWith('En ce moment. Ensuite : '));
+      expect(annonceCours(_secondeL, 1, _lundi(8, 30), matieres).phrase, contains('Anglais'));
     });
   });
 
@@ -221,9 +229,9 @@ void main() {
       await lancerApp(tester, depot: FauxDepot(), compte: compte, preferences: preferences);
       await tester.pumpAndSettle();
       expect(find.text('Aujourd’hui'), findsOneWidget);
-      expect(find.text('Prochain cours à 12h15 : Anglais'), findsOneWidget);
-      expect(find.text('Voir l’emploi du temps'), findsOneWidget);
-      await tester.tap(find.text('Voir l’emploi du temps'));
+      expect(find.text('12h15'), findsOneWidget);
+      expect(find.textContaining('Ton prochain cours'), findsOneWidget);
+      await tester.tap(find.text('Emploi du temps'));
       await tester.pumpAndSettle();
       expect(find.text('Emploi du temps d’Awa'), findsOneWidget);
     });
@@ -235,7 +243,13 @@ void main() {
       await lancerApp(tester, depot: FauxDepot(), compte: compte, preferences: preferences);
       await tester.pumpAndSettle();
       expect(find.text('Demain'), findsOneWidget);
-      expect(find.text('Premier cours à 10h00 : Histoire'), findsOneWidget);
+      expect(find.text('10h00'), findsOneWidget);
+      expect(find.textContaining('Ton premier cours'), findsOneWidget);
+
+      // Toucher le cours ouvre directement la matière.
+      await tester.tap(find.text('10h00'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Seconde L, '), findsOneWidget);
     });
 
     testWidgets('sans réseau : la copie du téléphone suffit', (tester) async {
@@ -245,23 +259,24 @@ void main() {
       final preferences = FaussesPreferences(classe: 2, enfant: const EnfantActif(id: 7, prenom: 'Awa', lie: true));
       await lancerApp(tester, depot: FauxDepot(), compte: compte, preferences: preferences, stockageEmplois: stockage);
       await tester.pumpAndSettle();
-      expect(find.text('Prochain cours à 8h00 : Français'), findsOneWidget);
+      expect(find.text('8h00'), findsOneWidget);
+      expect(find.textContaining('Ton prochain cours'), findsOneWidget);
     });
 
     testWidgets('pas de carte sans profil enfant, ni sans emploi du temps', (tester) async {
       horlogeEmploi = () => _lundi(9);
       await lancerApp(tester, depot: FauxDepot(), compte: FauxCompte(lieA: _awa, emplois: {7: _secondeL}));
       await tester.pumpAndSettle();
-      expect(find.text('Voir l’emploi du temps'), findsNothing);
+      expect(find.text('Emploi du temps'), findsNothing);
 
       await lancerApp(
         tester,
         depot: FauxDepot(),
         compte: FauxCompte(lieA: _awa),
-        preferences: FaussesPreferences(enfant: const EnfantActif(id: 7, prenom: 'Awa', lie: true)),
+        preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 7, prenom: 'Awa', lie: true)),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Voir l’emploi du temps'), findsNothing);
+      expect(find.text('Emploi du temps'), findsNothing);
     });
 
     testWidgets('carte à 200 % sans débordement', (tester) async {
@@ -270,7 +285,7 @@ void main() {
       final preferences = FaussesPreferences(classe: 2, enfant: const EnfantActif(id: 7, prenom: 'Awa', lie: true));
       await lancerApp(tester, depot: FauxDepot(), compte: compte, preferences: preferences, echelleTexte: 2);
       await tester.pumpAndSettle();
-      expect(find.text('En ce moment : Français'), findsOneWidget);
+      expect(find.textContaining('En ce moment'), findsOneWidget);
     });
   });
 

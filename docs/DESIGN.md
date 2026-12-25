@@ -5,7 +5,7 @@ https://claude.ai/artifact/3Ci5BP3dorfEx2apfePJhE
 
 | Maquette | Écran | État dans le code |
 | --- | --- | --- |
-| `Main` | Accueil élève | fait (sans barre de navigation du bas ni bouton profil) |
+| `Main` | Accueil élève | remplacé le 25/12/2026 par le nouvel accueil (D47), maquette : https://claude.ai/artifact/QxqwESJH8ZhakLFPDjqtid |
 | `Matiere` | Chapitres d'une matière | fait |
 | `Lecon` | Leçon, onglets « La leçon » / « À retenir » | fait (sans bouton « Écouter la leçon ») |
 | `Exercice` | Exercice et bilan | fait, avec un écart : un exercice par écran avec toutes ses questions, au lieu d'une affirmation par écran |
@@ -139,7 +139,8 @@ jamais comme couleur de texte : plusieurs n'atteignent pas 4,5:1 sur blanc.
 
 | Composant | Rôle |
 | --- | --- |
-| `ControleSegmente<T>` | choix de classe, onglets de leçon ; segment actif blanc sur fond `segment` |
+| `GrilleCahiers` | matières de l'accueil : couverture colorée, texte toujours sur l'étiquette blanche ; colonnes selon la largeur et la taille du texte (D47) |
+| `ControleSegmente<T>` | onglets de leçon, types d'enseignement ; segment actif blanc sur fond `segment` |
 | `DosCahier` | trait de couleur de la matière |
 | `LienRetour` | « ‹ Mes cours », retour ou repli |
 | `LargeurLecture` | limite le contenu à 720 px (web, tablette) |
@@ -169,7 +170,7 @@ principale par écran.
 
 ## Ton des textes
 
-- Tutoiement de l'élève : « Tes matières en 4ème », « Reprendre où tu t’es arrêté ».
+- Tutoiement de l'élève : « Tes cahiers », « Tu en étais là ».
 - Phrases courtes, vocabulaire du collège. Pas de jargon technique dans
   l'interface (« Impossible de charger » plutôt qu'une exception).
 - Les états vides disent ce qui se passe et quand : « Cette leçon est en cours

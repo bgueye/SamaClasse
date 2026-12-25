@@ -1,9 +1,6 @@
 // Choix de la classe à l'accueil (D40 : tout le cursus, toutes les séries).
 //
-// Avec deux ou trois classes, le sélecteur à segments des maquettes reste le
-// plus direct : toutes les classes sont visibles d'un coup. Au-delà, les
-// segments deviennent illisibles sur un téléphone de 390 px. On affiche alors
-// un bouton « Classe : 4ème / Changer de classe » qui ouvre une fenêtre où les classes
+// Une pastille « 4ème » dans l'en-tête (D47) ouvre une fenêtre où les classes
 // sont rangées par cycle (Collège, Lycée), puis par type d'enseignement
 // (onglets « Général | Franco-arabe », D43), puis par série (« Série L »,
 // « Série S »), enfin par année : les classes d'une même année et d'une même
@@ -15,10 +12,6 @@ import '../../core/theme/couleurs.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/composants.dart';
 import '../../data/data.dart';
-
-/// Au-delà de ce nombre de classes, le sélecteur à segments laisse la place
-/// au bouton et à la fenêtre de choix.
-const maxClassesEnSegments = 3;
 
 /// Les classes d'une série, par année. Chaque année est une liste : une
 /// seule classe (« Seconde L ») ou plusieurs (« Première L1 », « Première L2 »).
@@ -50,7 +43,7 @@ class GroupeCycle {
 
   /// Le type à montrer d'abord : celui de [classeId] s'il est dans ce cycle,
   /// sinon le premier (en général « Général »).
-  String filiereDe(int classeId) {
+  String filiereDe(int? classeId) {
     for (final f in filieres) {
       for (final s in f.series) {
         for (final annee in s.annees) {
@@ -127,92 +120,49 @@ List<GroupeCycle> regrouperClasses(List<Classe> classes) {
   ];
 }
 
-/// Le choix de la classe de l'accueil : segments pour peu de classes, bouton
-/// et fenêtre au-delà.
-class ChoixClasse extends StatelessWidget {
-  const ChoixClasse({super.key, required this.classes, required this.classeId, required this.onChanged});
+/// La classe affichée, en pastille dans l'en-tête de l'accueil (« 4ème »).
+/// La toucher ouvre la fenêtre de choix.
+class PastilleChoixClasse extends StatelessWidget {
+  const PastilleChoixClasse({super.key, required this.classes, required this.classe, required this.onChanged});
 
   final List<Classe> classes;
-  final int? classeId;
+  final Classe classe;
   final ValueChanged<int> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    if (classes.length <= maxClassesEnSegments) {
-      return ControleSegmente<int>(
-        libelleGroupe: 'Choisir la classe',
-        options: [for (final c in classes) (c.id, c.libelle)],
-        valeur: classeId,
-        onChanged: onChanged,
-      );
+    Future<void> choisir() async {
+      final choix = await afficherChoixClasse(context, classes: classes, classeId: classe.id);
+      if (choix != null) onChanged(choix);
     }
-    final actuelle = classes.where((c) => c.id == classeId).firstOrNull ?? classes.first;
-    return _BoutonClasse(
-      libelle: actuelle.libelle,
-      onTap: () async {
-        final choix = await afficherChoixClasse(context, classes: classes, classeId: actuelle.id);
-        if (choix != null) onChanged(choix);
-      },
-    );
-  }
-}
 
-/// « Classe : 4ème », avec « Changer de classe » dessous. Même fond que les segments,
-/// pour rester reconnaissable comme l'endroit où l'on choisit sa classe.
-class _BoutonClasse extends StatelessWidget {
-  const _BoutonClasse({required this.libelle, required this.onTap});
-
-  final String libelle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      // Lu par TalkBack en une phrase, sans « Changer » répété à part.
-      label: 'Classe : $libelle. Changer de classe',
+      // Lu en une phrase : à l'œil, la flèche suffit à dire « changer ».
+      label: 'Classe : ${classe.libelle}. Changer de classe',
+      onTap: choisir,
       excludeSemantics: true,
       child: Material(
         color: Couleurs.segment,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(22),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          onTap: choisir,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 52),
+            constraints: const BoxConstraints(minHeight: 44),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              // Deux lignes plutôt qu'une : avec un texte système à 200 %,
-              // « Classe : Terminale S1 » et « Changer » ne tiennent pas côte
-              // à côte sur 390 px.
+              padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text.rich(
-                          TextSpan(
-                            text: 'Classe : ',
-                            style: const TextStyle(fontSize: 15, color: Couleurs.texteSecondaire),
-                            children: [
-                              TextSpan(
-                                text: libelle,
-                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Couleurs.encre),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        const Text(
-                          'Changer de classe',
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Couleurs.encre),
-                        ),
-                      ],
+                  Flexible(
+                    child: Text(
+                      classe.libelle,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Couleurs.encre),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.expand_more_rounded, color: Couleurs.encre),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.expand_more_rounded, size: 22, color: Couleurs.encre),
                 ],
               ),
             ),
@@ -224,8 +174,9 @@ class _BoutonClasse extends StatelessWidget {
 }
 
 /// Fenêtre « Choisis ta classe ». Renvoie l'identifiant choisi, ou `null`
-/// si elle est fermée sans choix.
-Future<int?> afficherChoixClasse(BuildContext context, {required List<Classe> classes, required int classeId}) {
+/// si elle est fermée sans choix. Sans [classeId] (première ouverture),
+/// aucune classe n'est cochée.
+Future<int?> afficherChoixClasse(BuildContext context, {required List<Classe> classes, int? classeId}) {
   return showModalBottomSheet<int>(
     context: context,
     isScrollControlled: true,
@@ -239,7 +190,7 @@ class _FenetreChoixClasse extends StatefulWidget {
   const _FenetreChoixClasse({required this.groupes, required this.classeId});
 
   final List<GroupeCycle> groupes;
-  final int classeId;
+  final int? classeId;
 
   @override
   State<_FenetreChoixClasse> createState() => _FenetreChoixClasseState();

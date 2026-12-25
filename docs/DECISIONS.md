@@ -6,6 +6,25 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D47. Nouvel accueil : une pile de cahiers, une recherche
+*Bocar, 25/12/2026, sur maquette :
+https://claude.ai/artifact/QxqwESJH8ZhakLFPDjqtid*
+- **Matières en cahiers** : couverture à la couleur du protège-cahier, texte
+  sur l'étiquette blanche. Ordre fixe, les plus travaillées d'abord
+  (`ordonnerMatieres`), au lieu de l'ordre alphabétique.
+- **Première ouverture** : « Tu es en quelle classe ? » au lieu d'afficher
+  d'office la première classe de la liste.
+- **Recherche** (`/recherche?classe=1`) dans les leçons publiées de la
+  classe, sur la copie locale : marche sans réseau, rien n'est envoyé.
+- **Leçons lues** (« 6 lues sur 17 ») : liste gardée sur le téléphone, une par
+  profil enfant, effacée quand le profil est oublié. Elle ne remplace pas le
+  suivi des parents (D24) et n'est jamais envoyée ; page de confidentialité
+  complétée.
+- **Reprise** en deux gestes : « Continuer » et « M’exercer ». **Emploi du
+  temps** réduit au prochain cours, qui ouvre son cahier.
+- « À propos » passe en bas de page. Pas de barre de navigation du bas : pas
+  assez de rubriques pour la justifier.
+
 ### D46. Fiche Google Play : public dès 9 ans, boîte d'examen, éditeur « SamaClasse »
 *Bocar, 25/12/2026.*
 - **Public : 9-12, 13-15, 16-17, 18 ans et plus**, car la 6ème et la 5ème

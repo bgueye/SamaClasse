@@ -8,7 +8,7 @@ import '../../core/theme/matieres.dart';
 import '../../core/widgets/composants.dart';
 import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
-import '../accueil/accueil_screen.dart' show detailMatiere;
+import '../accueil/outils_accueil.dart' show detailMatiere;
 import 'regroupement.dart';
 
 enum _Filtre { tout, prets }

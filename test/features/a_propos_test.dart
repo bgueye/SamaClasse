@@ -18,7 +18,9 @@ void main() {
   testWidgets('ouverte depuis l’accueil par le bouton « À propos »', (tester) async {
     await lancerApp(tester, depot: FauxDepot());
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('À propos'));
+    await tester.ensureVisible(find.text('À propos de SamaClasse'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('À propos de SamaClasse'));
     await tester.pumpAndSettle();
 
     expect(find.text('Le programme scolaire du Sénégal, leçon par leçon.'), findsOneWidget);
@@ -43,7 +45,7 @@ void main() {
 
     await tester.tap(find.text('Mes cours'));
     await tester.pumpAndSettle();
-    expect(find.text('Tes matières en 4ème'), findsOneWidget);
+    expect(classeAffichee('4ème'), findsOneWidget);
   });
 
   testWidgets('« Licences » ouvre la page des licences', (tester) async {

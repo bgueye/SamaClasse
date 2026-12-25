@@ -92,7 +92,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   année ; programmes partagés entre séries (option B, migration à proposer) ;
   séries générales d'abord. Fait côté code : contenu hors connexion
   téléchargé classe par classe (`ContenuHorsLigne`, `Instantane.avecClasse`)
-  et choix de classe groupé par cycle au-delà de 3 classes, puis au lycée
+  et choix de classe groupé par cycle, puis au lycée
   par type d'enseignement (onglets « Général | Franco-arabe ») et par série
   (colonnes `classes.filiere` et `classes.serie`, D43)
   (`lib/features/accueil/choix_classe.dart`). cursus complet en base le
@@ -107,15 +107,20 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   techniques ajoutées le même jour (STEG, STIDD1 et 2, F6, S3 : 12 classes,
   34 en tout), avec seulement les matières communes sauf la S3 (programmes
   de la S1 sans SVT) ; brouillon `contenu/programmes/techniques.md`. Avec 4
-  classes, l'accueil affiche « Changer de classe ». Détail :
+  classes, une pastille en haut de l'accueil ouvre le choix. Détail :
   `docs/FEUILLE_DE_ROUTE.md`, phase 6.
+- **Nouvel accueil** (D47) fait côté code le 25/12/2026 : matières en pile de
+  cahiers, recherche sans réseau (`/recherche`), « Tu es en quelle classe ? »
+  à la première ouverture, leçons lues comptées sur le téléphone
+  (`Preferences.leconsLues`). Captures Play Store refaites. Reste : essai sur
+  le téléphone.
 - **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées
   pour élèves, parents et enseignants (D35) ».
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 690/690, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 724/724, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`, `FauxStockageEmplois`).
@@ -127,7 +132,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   leçon », aperçu d'une correction, « Signaler une erreur » (fenêtre, D38), « Interroge-moi » (cartes de
   révision et mode parent, D35), « Envoyer cette leçon », « Fiche à imprimer »
   (PDF, D36), mode projection (D35), « Emploi du temps d'Awa » (consultation
-  et saisie par le parent, carte « Aujourd'hui » à l'accueil, D44). La lecture ne
+  et saisie par le parent, carte « Aujourd'hui » à l'accueil, D44), « Recherche » (D47). La lecture ne
   demande jamais de compte.
 - Les 13 leçons sont publiées (16/11/2026), ainsi que la leçon 28
   (anglais, 4ème, avec un script oral) au 19/11/2026.

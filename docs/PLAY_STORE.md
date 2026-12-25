@@ -35,7 +35,9 @@ indiquées sont vérifiées (limites de Google entre parenthèses).
       **personnel** créé après le 13/11/2023 doit faire un test fermé avec au
       moins 12 testeurs inscrits 14 jours de suite avant la production.
 - [ ] Bocar : régler le nom d'éditeur sur « SamaClasse ».
-- [ ] Refaire les captures : elles montrent l'état du 21/11/2026.
+- [x] Captures refaites le 25/12/2026 avec le nouvel accueil (D47). Pour les
+  refaire : d'abord `python tool/captures/relever_donnees.py` (nombres de
+  leçons à jour), puis la commande plus bas.
 - [ ] Augmenter le numéro de version si un `.aab` numéro 2 a déjà été envoyé.
 
 ## Fiche principale

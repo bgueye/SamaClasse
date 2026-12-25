@@ -96,8 +96,15 @@ lib/
     data.dart                   export groupé
   features/
     a_propos/a_propos_screen.dart     présentation, version, licences, crédit (D18)
-    accueil/accueil_screen.dart       classe, reprise, matières, « Bonjour Awa ! »,
+    accueil/accueil_screen.dart       recherche, reprise, prochain cours, cahiers (D47),
                                       boutons « Espace parents » et « À propos »
+    accueil/premier_choix.dart        première ouverture : « Tu es en quelle classe ? »
+    accueil/choix_classe.dart         pastille de classe et fenêtre « Choisis ta classe »
+    accueil/cahiers.dart              matières en pile de cahiers
+    accueil/carte_reprise.dart        « Tu en étais là » : continuer, s'exercer
+    accueil/outils_accueil.dart       ordonnerMatieres(), detailCahier(), compterLues()
+    recherche/recherche_screen.dart   recherche d'une leçon, sans réseau (D47)
+    recherche/outils_recherche.dart   motsDe(), chercherLecons()
     compte/compte_screen.dart         espace parents : connexion (e-mail puis code),
                                       « Mes enfants » (vouvoiement : public parents)
     compte/fiche_enfant.dart          fiche prénom + classe (boîte de dialogue)
@@ -115,7 +122,7 @@ lib/
     emploi_du_temps/saisie_emploi_screen.dart   saisie par le parent : horaires et jours, puis cours
     emploi_du_temps/grille_saisie.dart          état de la saisie (logique pure) : horaires, cases, copie
     emploi_du_temps/carte_aujourdhui.dart       carte « Aujourd'hui » de l'accueil
-    emploi_du_temps/outils_emploi.dart          adresses, nomCours(), annonceProchainCours(), horlogeEmploi
+    emploi_du_temps/outils_emploi.dart          adresses, nomCours(), annonceCours(), horlogeEmploi
     suivi/suivi_screen.dart           « Suivi de mes enfants » (maquette Parent, phase 3)
     suivi/statistiques.dart           debutSemaine(), bilanSemaine(), derniersExercices()…
     validation/validation_screen.dart « Leçons à vérifier » (maquette Validation, rédacteurs)
@@ -199,6 +206,7 @@ assets/fonts/                   polices embarquées (dont les polices de secours
 | Adresse | Écran | Données chargées |
 | --- | --- | --- |
 | `/` | `AccueilScreen` | `classes()`, puis `matieres(classeId)` ; préférences locales |
+| `/recherche?classe=1` | `RechercheScreen` | `classes()`, `matieres()`, puis `chapitres()` de chaque matière |
 | `/classe/:classeId/matiere/:matiereId` | `MatiereScreen` | `classes()`, `matieres()`, `chapitres()` en parallèle |
 | `/lecon/:leconId` | `LeconScreen` | `lecon(id)` ; mémorise la dernière leçon |
 | `/lecon/:leconId/exercices` | `ExercicesScreen` | la `Lecon` passée en `extra`, sinon `lecon(id)` |

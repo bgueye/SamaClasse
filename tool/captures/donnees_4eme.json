@@ -1,0 +1,2796 @@
+{
+ "classes": [
+  {
+   "id": 10,
+   "code": "6e",
+   "libelle": "6ème",
+   "cycle": "moyen",
+   "ordre": 7,
+   "filiere": "generale",
+   "serie": null
+  },
+  {
+   "id": 8,
+   "code": "5e",
+   "libelle": "5ème",
+   "cycle": "moyen",
+   "ordre": 8,
+   "filiere": "generale",
+   "serie": null
+  },
+  {
+   "id": 1,
+   "code": "4e",
+   "libelle": "4ème",
+   "cycle": "moyen",
+   "ordre": 9,
+   "filiere": "generale",
+   "serie": null
+  },
+  {
+   "id": 4,
+   "code": "3e",
+   "libelle": "3ème",
+   "cycle": "moyen",
+   "ordre": 10,
+   "filiere": "generale",
+   "serie": null
+  },
+  {
+   "id": 2,
+   "code": "2nde-L",
+   "libelle": "Seconde L",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "generale",
+   "serie": "L"
+  },
+  {
+   "id": 35,
+   "code": "2nde-LAR",
+   "libelle": "Seconde L-AR",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "franco_arabe",
+   "serie": "L"
+  },
+  {
+   "id": 6,
+   "code": "2nde-S",
+   "libelle": "Seconde S",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "generale",
+   "serie": "S"
+  },
+  {
+   "id": 36,
+   "code": "2nde-SA",
+   "libelle": "Seconde SA",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "franco_arabe",
+   "serie": "S"
+  },
+  {
+   "id": 55,
+   "code": "2nde-STEG",
+   "libelle": "Seconde STEG",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "technique",
+   "serie": "STEG"
+  },
+  {
+   "id": 58,
+   "code": "2nde-STIDD",
+   "libelle": "Seconde STIDD",
+   "cycle": "secondaire",
+   "ordre": 11,
+   "filiere": "technique",
+   "serie": "STIDD"
+  },
+  {
+   "id": 63,
+   "code": "1ere-F6",
+   "libelle": "Première F6",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "technique",
+   "serie": "F6"
+  },
+  {
+   "id": 37,
+   "code": "1ere-LAR",
+   "libelle": "Première L-AR",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "franco_arabe",
+   "serie": "L"
+  },
+  {
+   "id": 15,
+   "code": "1ere-L1",
+   "libelle": "Première L1",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "generale",
+   "serie": "L"
+  },
+  {
+   "id": 16,
+   "code": "1ere-L2",
+   "libelle": "Première L2",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "generale",
+   "serie": "L"
+  },
+  {
+   "id": 17,
+   "code": "1ere-S1",
+   "libelle": "Première S1",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "generale",
+   "serie": "S"
+  },
+  {
+   "id": 38,
+   "code": "1ere-S1A",
+   "libelle": "Première S1A",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "franco_arabe",
+   "serie": "S"
+  },
+  {
+   "id": 18,
+   "code": "1ere-S2",
+   "libelle": "Première S2",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "generale",
+   "serie": "S"
+  },
+  {
+   "id": 39,
+   "code": "1ere-S2A",
+   "libelle": "Première S2A",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "franco_arabe",
+   "serie": "S"
+  },
+  {
+   "id": 65,
+   "code": "1ere-S3",
+   "libelle": "Première S3",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "technique",
+   "serie": "S3"
+  },
+  {
+   "id": 56,
+   "code": "1ere-STEG",
+   "libelle": "Première STEG",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "technique",
+   "serie": "STEG"
+  },
+  {
+   "id": 59,
+   "code": "1ere-STIDD1",
+   "libelle": "Première STIDD1",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "technique",
+   "serie": "STIDD"
+  },
+  {
+   "id": 60,
+   "code": "1ere-STIDD2",
+   "libelle": "Première STIDD2",
+   "cycle": "secondaire",
+   "ordre": 12,
+   "filiere": "technique",
+   "serie": "STIDD"
+  },
+  {
+   "id": 64,
+   "code": "tle-F6",
+   "libelle": "Terminale F6",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "technique",
+   "serie": "F6"
+  },
+  {
+   "id": 40,
+   "code": "tle-LAR",
+   "libelle": "Terminale L-AR",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "franco_arabe",
+   "serie": "L"
+  },
+  {
+   "id": 23,
+   "code": "tle-L1",
+   "libelle": "Terminale L1",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "generale",
+   "serie": "L"
+  },
+  {
+   "id": 24,
+   "code": "tle-L2",
+   "libelle": "Terminale L2",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "generale",
+   "serie": "L"
+  },
+  {
+   "id": 25,
+   "code": "tle-S1",
+   "libelle": "Terminale S1",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "generale",
+   "serie": "S"
+  },
+  {
+   "id": 41,
+   "code": "tle-S1A",
+   "libelle": "Terminale S1A",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "franco_arabe",
+   "serie": "S"
+  },
+  {
+   "id": 26,
+   "code": "tle-S2",
+   "libelle": "Terminale S2",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "generale",
+   "serie": "S"
+  },
+  {
+   "id": 42,
+   "code": "tle-S2A",
+   "libelle": "Terminale S2A",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "franco_arabe",
+   "serie": "S"
+  },
+  {
+   "id": 66,
+   "code": "tle-S3",
+   "libelle": "Terminale S3",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "technique",
+   "serie": "S3"
+  },
+  {
+   "id": 57,
+   "code": "tle-STEG",
+   "libelle": "Terminale STEG",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "technique",
+   "serie": "STEG"
+  },
+  {
+   "id": 61,
+   "code": "tle-STIDD1",
+   "libelle": "Terminale STIDD1",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "technique",
+   "serie": "STIDD"
+  },
+  {
+   "id": 62,
+   "code": "tle-STIDD2",
+   "libelle": "Terminale STIDD2",
+   "cycle": "secondaire",
+   "ordre": 13,
+   "filiere": "technique",
+   "serie": "STIDD"
+  }
+ ],
+ "matieres": {
+  "1": [
+   {
+    "classe_id": 1,
+    "matiere_id": 7,
+    "slug": "anglais",
+    "nom": "Anglais",
+    "nb_chapitres": 1,
+    "nb_lecons": 1
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 9,
+    "slug": "education-civique",
+    "nom": "Éducation civique",
+    "nb_chapitres": 1,
+    "nb_lecons": 2
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 8,
+    "slug": "espagnol",
+    "nom": "Espagnol",
+    "nb_chapitres": 5,
+    "nb_lecons": 7
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 4,
+    "slug": "francais",
+    "nom": "Français",
+    "nb_chapitres": 26,
+    "nb_lecons": 29
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 6,
+    "slug": "geographie",
+    "nom": "Géographie",
+    "nb_chapitres": 22,
+    "nb_lecons": 22
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 5,
+    "slug": "histoire",
+    "nom": "Histoire",
+    "nb_chapitres": 21,
+    "nb_lecons": 21
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 1,
+    "slug": "mathematiques",
+    "nom": "Mathématiques",
+    "nb_chapitres": 14,
+    "nb_lecons": 17
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 2,
+    "slug": "sciences-physiques",
+    "nom": "Sciences physiques",
+    "nb_chapitres": 12,
+    "nb_lecons": 12
+   },
+   {
+    "classe_id": 1,
+    "matiere_id": 3,
+    "slug": "svt",
+    "nom": "SVT",
+    "nb_chapitres": 13,
+    "nb_lecons": 13
+   }
+  ]
+ },
+ "chapitres": {
+  "1-2": [
+   {
+    "id": 15,
+    "numero": 1,
+    "titre": "Introduction aux sciences physiques",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 1,
+      "titre": "Introduction aux sciences physiques",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 16,
+    "numero": 2,
+    "titre": "Grandeurs physiques et mesures",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 29,
+      "titre": "Grandeurs physiques et mesures",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 11
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 17,
+    "numero": 3,
+    "titre": "Masse, masse volumique et densité",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 176,
+      "titre": "Masse, masse volumique et densité",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 7
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 18,
+    "numero": 4,
+    "titre": "Poids, relation entre poids et masse",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 177,
+      "titre": "Le poids d’un corps et la relation P = m × g",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 19,
+    "numero": 5,
+    "titre": "Introduction à l'électricité",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 178,
+      "titre": "Le circuit électrique, l’intensité et la tension",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 7
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 20,
+    "numero": 6,
+    "titre": "Sources et récepteurs de lumière",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 179,
+      "titre": "Sources et récepteurs de lumière",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 21,
+    "numero": 7,
+    "titre": "Propagation rectiligne de la lumière",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 180,
+      "titre": "La propagation rectiligne de la lumière, les ombres et les éclipses",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 22,
+    "numero": 8,
+    "titre": "Réflexion et réfraction de la lumière",
+    "partie": "Physique",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 181,
+      "titre": "La réflexion et la réfraction de la lumière",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 23,
+    "numero": 9,
+    "titre": "Mélanges et corps purs",
+    "partie": "Chimie",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 182,
+      "titre": "Mélanges et corps purs",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 7
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 24,
+    "numero": 10,
+    "titre": "Structure de la matière",
+    "partie": "Chimie",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 183,
+      "titre": "Atomes, molécules et ions",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 25,
+    "numero": 11,
+    "titre": "Moles et grandeurs molaires",
+    "partie": "Chimie",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 184,
+      "titre": "La mole, la masse molaire et le volume molaire",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 7
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 26,
+    "numero": 12,
+    "titre": "Réaction chimique",
+    "partie": "Chimie",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 185,
+      "titre": "La réaction chimique et l’équation-bilan",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-3": [
+   {
+    "id": 27,
+    "numero": 1,
+    "titre": "Les ressources naturelles et leur gestion durable",
+    "partie": "Environnement",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 186,
+      "titre": "Les ressources naturelles et leur gestion durable",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 28,
+    "numero": 2,
+    "titre": "La digestion des aliments",
+    "partie": "Fonction de nutrition",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 2,
+      "titre": "La digestion et l'absorption",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 15
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 29,
+    "numero": 3,
+    "titre": "Le sang : composition et maladies sanguines",
+    "partie": "Fonction de nutrition",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 187,
+      "titre": "Le sang : composition et maladies sanguines",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 30,
+    "numero": 4,
+    "titre": "La circulation et le rôle du sang",
+    "partie": "Fonction de nutrition",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 188,
+      "titre": "La circulation et le rôle du sang",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 31,
+    "numero": 5,
+    "titre": "Pression artérielle et maladies cardio-vasculaires",
+    "partie": "Fonction de nutrition",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 189,
+      "titre": "Pression artérielle et maladies cardio-vasculaires",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 32,
+    "numero": 6,
+    "titre": "La puberté et le rôle des organes génitaux",
+    "partie": "Fonction de reproduction",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 190,
+      "titre": "La puberté et le rôle des organes génitaux",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 33,
+    "numero": 7,
+    "titre": "De la fécondation à l'accouchement",
+    "partie": "Fonction de reproduction",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 191,
+      "titre": "De la fécondation à l’accouchement",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 34,
+    "numero": 8,
+    "titre": "Comment éviter une grossesse ?",
+    "partie": "Fonction de reproduction",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 192,
+      "titre": "Comment éviter une grossesse ?",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 35,
+    "numero": 9,
+    "titre": "La transmission des caractères héréditaires",
+    "partie": "Génétique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 193,
+      "titre": "La transmission des caractères héréditaires",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 36,
+    "numero": 10,
+    "titre": "La contamination par les microorganismes",
+    "partie": "Les agressions contre l'homme",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 194,
+      "titre": "La contamination par les microorganismes",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 37,
+    "numero": 11,
+    "titre": "Le volcanisme",
+    "partie": "Volcanisme – roches magmatiques",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 195,
+      "titre": "Le volcanisme",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 38,
+    "numero": 12,
+    "titre": "La formation des roches magmatiques",
+    "partie": "Volcanisme – roches magmatiques",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 196,
+      "titre": "La formation des roches magmatiques",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 39,
+    "numero": 13,
+    "titre": "Séismes et structure du globe",
+    "partie": "Séismes et structure du globe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 197,
+      "titre": "Séismes et structure du globe",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-9": [
+   {
+    "id": 111,
+    "numero": 1,
+    "titre": "La nation sénégalaise",
+    "partie": null,
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 7,
+      "titre": "La nation sénégalaise",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     },
+     {
+      "id": 34,
+      "titre": "L'unité et la diversité de la nation sénégalaise",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-5": [
+   {
+    "id": 64,
+    "numero": 1,
+    "titre": "L'Afrique au XVIe siècle",
+    "partie": "Le monde au XVIe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 4,
+      "titre": "L'Afrique au XVIe siècle",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 65,
+    "numero": 2,
+    "titre": "L'Asie et le Nouveau Monde au XVIe siècle : arrivée des Européens",
+    "partie": "Le monde au XVIe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 5,
+      "titre": "L'Asie et le Nouveau Monde au XVIe siècle",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 66,
+    "numero": 3,
+    "titre": "La traite négrière : naissance, mécanisme et évolution",
+    "partie": "La traite négrière et ses conséquences",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 242,
+      "titre": "La traite négrière : naissance, mécanisme et évolution",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 9
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 67,
+    "numero": 4,
+    "titre": "Les conséquences de la traite négrière en Afrique",
+    "partie": "La traite négrière et ses conséquences",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 243,
+      "titre": "Les conséquences de la traite négrière en Afrique",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 68,
+    "numero": 5,
+    "titre": "Les conséquences de la traite en Europe, en Amérique et en Asie",
+    "partie": "La traite négrière et ses conséquences",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 244,
+      "titre": "Les conséquences de la traite en Europe, en Amérique et en Asie",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 69,
+    "numero": 6,
+    "titre": "La traite au Sénégal",
+    "partie": "La traite négrière et ses conséquences",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 245,
+      "titre": "La traite au Sénégal",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 70,
+    "numero": 7,
+    "titre": "Le mouvement abolitionniste",
+    "partie": "La traite négrière et ses conséquences",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 246,
+      "titre": "Le mouvement abolitionniste",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 71,
+    "numero": 8,
+    "titre": "La Sénégambie : dislocation du Jolof et émergence de nouveaux royaumes",
+    "partie": "L'espace sénégambien du VIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 247,
+      "titre": "La dislocation du Jolof et la naissance de nouveaux royaumes",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 72,
+    "numero": 9,
+    "titre": "L'évolution du Fouta du XVIIe au XIXe siècle",
+    "partie": "L'espace sénégambien du VIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 248,
+      "titre": "L’évolution du Fouta-Toro du XVIIe au XIXe siècle",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 73,
+    "numero": 10,
+    "titre": "Les entités politiques nées du déclin du Gaabu",
+    "partie": "L'espace sénégambien du VIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 249,
+      "titre": "Le déclin du Gaabu et les entités politiques qui en sont nées",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 74,
+    "numero": 11,
+    "titre": "Les empires peuls du Sokoto et du Macina",
+    "partie": "L'Afrique du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 250,
+      "titre": "L’Afrique occidentale : les empires peuls du Sokoto et du Macina",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 75,
+    "numero": 12,
+    "titre": "L'empire toucouleur d'El Hadj Omar Tall",
+    "partie": "L'Afrique du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 251,
+      "titre": "L’Afrique occidentale : l’empire toucouleur d’El Hadj Omar Tall",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 76,
+    "numero": 13,
+    "titre": "Tchaka et le mouvement zoulou",
+    "partie": "L'Afrique du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 252,
+      "titre": "L’Afrique méridionale : Tchaka et le mouvement zoulou",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 77,
+    "numero": 14,
+    "titre": "Madagascar : de la formation des royaumes au milieu du XIXe siècle",
+    "partie": "L'Afrique du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 253,
+      "titre": "Madagascar, de la formation des royaumes au milieu du XIXe siècle",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 78,
+    "numero": 15,
+    "titre": "La première révolution industrielle",
+    "partie": "L'Europe du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 254,
+      "titre": "La première révolution industrielle : transformations techniques, économiques et sociales",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 79,
+    "numero": 16,
+    "titre": "Le mouvement des idées au XVIIIe siècle",
+    "partie": "L'Europe du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 255,
+      "titre": "Le mouvement des idées au XVIIIe siècle : les Lumières",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 80,
+    "numero": 17,
+    "titre": "La Révolution française de 1789 et ses conséquences",
+    "partie": "L'Europe du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 256,
+      "titre": "La Révolution française de 1789 et ses conséquences",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 81,
+    "numero": 18,
+    "titre": "L'Amérique du Nord : naissance des États-Unis",
+    "partie": "L'Amérique et l'Asie du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 257,
+      "titre": "L’Amérique du Nord : la naissance des États-Unis",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 82,
+    "numero": 19,
+    "titre": "L'Empire ottoman",
+    "partie": "L'Amérique et l'Asie du XVIIe au XIXe siècle",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 258,
+      "titre": "L’Empire ottoman",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 83,
+    "numero": 20,
+    "titre": "Initiation à la dissertation",
+    "partie": "Méthodologie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 44,
+      "titre": "Initiation à la technique de la dissertation en histoire",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 84,
+    "numero": 21,
+    "titre": "Initiation au commentaire de texte historique",
+    "partie": "Méthodologie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 259,
+      "titre": "Initiation au commentaire de texte historique",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-1": [
+   {
+    "id": 1,
+    "numero": 1,
+    "titre": "Nombres rationnels",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 13,
+      "titre": "Puissances de 10, valeur absolue et comparaison des rationnels",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 2,
+    "numero": 2,
+    "titre": "Calcul algébrique",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 43,
+      "titre": "Développer, réduire et ordonner une expression littérale",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 18
+       }
+      ]
+     },
+     {
+      "id": 450,
+      "titre": "Factorisation d'une expression littérale",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 3,
+    "numero": 3,
+    "titre": "Équations à une inconnue",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 165,
+      "titre": "Résoudre une équation du premier degré à une inconnue",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 4,
+    "numero": 4,
+    "titre": "Inéquations et systèmes de deux inéquations à une inconnue",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 166,
+      "titre": "Résoudre une inéquation et un système de deux inéquations",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 5,
+    "numero": 5,
+    "titre": "Applications linéaires",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 167,
+      "titre": "Applications linéaires et proportionnalité",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 6,
+    "numero": 6,
+    "titre": "Statistique",
+    "partie": "Activités numériques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 168,
+      "titre": "Organiser et représenter des données statistiques",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 7,
+    "numero": 7,
+    "titre": "Distance",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 42,
+      "titre": "Position relative de deux cercles",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     },
+     {
+      "id": 40,
+      "titre": "Régionnement du plan : la médiatrice d'un segment",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     },
+     {
+      "id": 41,
+      "titre": "Plus courte distance",
+      "numero": 3,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 8,
+    "numero": 8,
+    "titre": "Droites des milieux",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 169,
+      "titre": "Les théorèmes de la droite des milieux",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 9,
+    "numero": 9,
+    "titre": "Droites remarquables dans un triangle",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 170,
+      "titre": "Médiatrices, hauteurs, médianes et bissectrices d’un triangle",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 10,
+    "numero": 10,
+    "titre": "Triangle rectangle",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 171,
+      "titre": "Triangle rectangle : cercle circonscrit, Pythagore et cosinus",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 11,
+    "numero": 11,
+    "titre": "Translations et vecteurs",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 172,
+      "titre": "La translation et le vecteur",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 12,
+    "numero": 12,
+    "titre": "Projection orthogonale dans le plan",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 173,
+      "titre": "Projeter orthogonalement un point et un segment sur une droite",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 13,
+    "numero": 13,
+    "titre": "Rotations – polygones réguliers",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 174,
+      "titre": "La rotation et les polygones réguliers",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 14,
+    "numero": 14,
+    "titre": "Géométrie dans l'espace",
+    "partie": "Activités géométriques",
+    "statut": "source",
+    "lecons": [
+     {
+      "id": 175,
+      "titre": "La pyramide et le cône de révolution",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-6": [
+   {
+    "id": 85,
+    "numero": 1,
+    "titre": "Étude de situation",
+    "partie": "L'Afrique de l'Ouest",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 6,
+      "titre": "L'Afrique de l'Ouest : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 86,
+    "numero": 2,
+    "titre": "Les problèmes de développement",
+    "partie": "L'Afrique de l'Ouest",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 222,
+      "titre": "Les problèmes de développement de l’Afrique de l’Ouest",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 87,
+    "numero": 3,
+    "titre": "Les problèmes d'intégration",
+    "partie": "L'Afrique de l'Ouest",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 22,
+      "titre": "Les problèmes d'intégration en Afrique de l'Ouest",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 88,
+    "numero": 4,
+    "titre": "Étude de situation : localisation, carte",
+    "partie": "L'Afrique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 223,
+      "titre": "L’Afrique : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 89,
+    "numero": 5,
+    "titre": "La diversité physique et humaine",
+    "partie": "L'Afrique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 224,
+      "titre": "L’Afrique : la diversité physique et humaine",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 90,
+    "numero": 6,
+    "titre": "La pauvreté et la dépendance : facteurs, manifestations, conséquences",
+    "partie": "L'Afrique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 225,
+      "titre": "L’Afrique : la pauvreté et la dépendance",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 91,
+    "numero": 7,
+    "titre": "La coopération internationale et l'aide au développement",
+    "partie": "L'Afrique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 226,
+      "titre": "La coopération internationale et l’aide au développement",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 92,
+    "numero": 8,
+    "titre": "Étude de situation",
+    "partie": "L'Europe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 227,
+      "titre": "L’Europe : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 93,
+    "numero": 9,
+    "titre": "Le relief et le climat",
+    "partie": "L'Europe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 228,
+      "titre": "L’Europe : le relief et le climat",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 94,
+    "numero": 10,
+    "titre": "La population",
+    "partie": "L'Europe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 229,
+      "titre": "L’Europe : la population",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 95,
+    "numero": 11,
+    "titre": "Les problèmes d'intégration",
+    "partie": "L'Europe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 230,
+      "titre": "L’Europe : les problèmes d’intégration",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 96,
+    "numero": 12,
+    "titre": "Étude de situation",
+    "partie": "L'Amérique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 231,
+      "titre": "L’Amérique : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 97,
+    "numero": 13,
+    "titre": "Les unités naturelles",
+    "partie": "L'Amérique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 232,
+      "titre": "L’Amérique : les unités naturelles",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 98,
+    "numero": 14,
+    "titre": "La diversité des peuples",
+    "partie": "L'Amérique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 233,
+      "titre": "L’Amérique : la diversité des peuples",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 99,
+    "numero": 15,
+    "titre": "Les disparités économiques et sociales",
+    "partie": "L'Amérique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 234,
+      "titre": "L’Amérique : les disparités économiques et sociales",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 100,
+    "numero": 16,
+    "titre": "Les problèmes d'intégration",
+    "partie": "L'Amérique",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 235,
+      "titre": "L’Amérique : les problèmes d’intégration",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 101,
+    "numero": 17,
+    "titre": "Étude de situation",
+    "partie": "L'Asie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 236,
+      "titre": "L’Asie : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 102,
+    "numero": 18,
+    "titre": "Les contrastes naturels",
+    "partie": "L'Asie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 237,
+      "titre": "L’Asie : les contrastes naturels",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 103,
+    "numero": 19,
+    "titre": "Les populations de l'Asie",
+    "partie": "L'Asie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 238,
+      "titre": "Les populations de l’Asie",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 104,
+    "numero": 20,
+    "titre": "Disparités économiques et sociales, problèmes d'intégration",
+    "partie": "L'Asie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 239,
+      "titre": "L’Asie : disparités et problèmes d’intégration",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 105,
+    "numero": 21,
+    "titre": "Étude de situation : localisation, carte (orientation, représentation)",
+    "partie": "L'Océanie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 240,
+      "titre": "L’Océanie : étude de situation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 106,
+    "numero": 22,
+    "titre": "Disparités économiques et sociales, problèmes d'intégration",
+    "partie": "L'Océanie",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 241,
+      "titre": "L’Océanie : disparités et problèmes d’intégration",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-8": [
+   {
+    "id": 107,
+    "numero": 1,
+    "titre": "Les possessifs et les équivalents de « on »",
+    "partie": "Étude de la langue",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 218,
+      "titre": "Los posesivos y los equivalentes de « on »",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 108,
+    "numero": 2,
+    "titre": "L'obligation personnelle et impersonnelle – impératif, ordre et défense",
+    "partie": "Étude de la langue",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 219,
+      "titre": "La obligación, el imperativo y la prohibición",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 109,
+    "numero": 3,
+    "titre": "Futur de l'indicatif des verbes réguliers et irréguliers",
+    "partie": "Étude de la langue",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 220,
+      "titre": "El futuro de indicativo",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 110,
+    "numero": 4,
+    "titre": "Passé simple des verbes réguliers",
+    "partie": "Étude de la langue",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 221,
+      "titre": "El pretérito indefinido de los verbos regulares",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 2040,
+    "numero": 5,
+    "titre": "Primeras lecciones (débuter en espagnol)",
+    "partie": "Premières leçons",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 130,
+      "titre": "Poema «Tengo»: el verbo tener y ¿cuántos?",
+      "numero": 3,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     },
+     {
+      "id": 131,
+      "titre": "Poema «La plaza»: las preguntas, la afirmación y la negación",
+      "numero": 4,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     },
+     {
+      "id": 132,
+      "titre": "Poema «La gallina»: el verbo poner y los números de 0 a 15",
+      "numero": 5,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-4": [
+   {
+    "id": 40,
+    "numero": 1,
+    "titre": "La pronominalisation",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 198,
+      "titre": "La pronominalisation",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 41,
+    "numero": 2,
+    "titre": "Les différentes formes de phrase",
+    "partie": "Grammaire",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 26,
+      "titre": "La phrase verbale et la phrase non verbale",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 42,
+    "numero": 3,
+    "titre": "La mise en relief",
+    "partie": "Grammaire",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 27,
+      "titre": "La mise en relief",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 43,
+    "numero": 4,
+    "titre": "La juxtaposition et la coordination",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 199,
+      "titre": "La juxtaposition et la coordination",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 44,
+    "numero": 5,
+    "titre": "La subordination",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 200,
+      "titre": "La subordination",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 45,
+    "numero": 6,
+    "titre": "Les subordonnées introduites par « que »",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 201,
+      "titre": "Les subordonnées introduites par « que »",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 46,
+    "numero": 7,
+    "titre": "Le discours direct et le discours indirect",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 202,
+      "titre": "Le discours direct et le discours indirect",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 47,
+    "numero": 8,
+    "titre": "La subordonnée de temps",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 203,
+      "titre": "La subordonnée circonstancielle de temps",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 48,
+    "numero": 9,
+    "titre": "Les subordonnées de cause, de conséquence et de but",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 204,
+      "titre": "Les subordonnées de cause, de conséquence et de but",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 49,
+    "numero": 10,
+    "titre": "La subordonnée d'opposition",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 205,
+      "titre": "La subordonnée d’opposition et de concession",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 50,
+    "numero": 11,
+    "titre": "La subordonnée de comparaison",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 206,
+      "titre": "La subordonnée de comparaison",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 51,
+    "numero": 12,
+    "titre": "La subordonnée de condition",
+    "partie": "Grammaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 207,
+      "titre": "La subordonnée de condition",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 52,
+    "numero": 13,
+    "titre": "Le pluriel des noms : cas particuliers",
+    "partie": "Orthographe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 208,
+      "titre": "Le pluriel des noms : cas particuliers",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 53,
+    "numero": 14,
+    "titre": "Le pluriel des noms composés",
+    "partie": "Orthographe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 209,
+      "titre": "Le pluriel des noms composés",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 54,
+    "numero": 15,
+    "titre": "L'accord des adjectifs de couleur",
+    "partie": "Orthographe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 210,
+      "titre": "L’accord des adjectifs de couleur",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 55,
+    "numero": 16,
+    "titre": "Accord du participe passé avec avoir suivi d'un infinitif",
+    "partie": "Orthographe",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 211,
+      "titre": "L’accord du participe passé employé avec avoir suivi d’un infinitif",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 56,
+    "numero": 17,
+    "titre": "Hyperonymes et hyponymes",
+    "partie": "Vocabulaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 212,
+      "titre": "Hyperonymes et hyponymes",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 57,
+    "numero": 18,
+    "titre": "Préfixation et suffixation",
+    "partie": "Vocabulaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 3,
+      "titre": "Les familles de mots",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 3
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 58,
+    "numero": 19,
+    "titre": "La formation des mots avec des affixes scientifiques",
+    "partie": "Vocabulaire",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 213,
+      "titre": "La formation des mots avec des affixes scientifiques",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 59,
+    "numero": 20,
+    "titre": "Valeurs du présent, de l'imparfait et du passé simple",
+    "partie": "Conjugaison",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 35,
+      "titre": "Le présent de l'indicatif",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     },
+     {
+      "id": 36,
+      "titre": "L'imparfait de l'indicatif",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     },
+     {
+      "id": 37,
+      "titre": "Le passé simple",
+      "numero": 3,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 60,
+    "numero": 21,
+    "titre": "Quelques verbes irréguliers et formes rares",
+    "partie": "Conjugaison",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 214,
+      "titre": "Quelques verbes irréguliers et formes rares",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 61,
+    "numero": 22,
+    "titre": "La concordance des temps",
+    "partie": "Conjugaison",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 215,
+      "titre": "La concordance des temps",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 62,
+    "numero": 23,
+    "titre": "La lettre familière et la lettre administrative",
+    "partie": "Expression écrite",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 216,
+      "titre": "La lettre familière et la lettre administrative",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 63,
+    "numero": 24,
+    "titre": "Le rapport et le compte rendu",
+    "partie": "Expression écrite",
+    "statut": "a_valider",
+    "lecons": [
+     {
+      "id": 217,
+      "titre": "Le rapport et le compte rendu",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 5
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 198,
+    "numero": 25,
+    "titre": "Le futur simple et les temps composés de l'indicatif",
+    "partie": "Conjugaison",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 38,
+      "titre": "Le futur simple",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     },
+     {
+      "id": 39,
+      "titre": "Les formes des temps composés de l'indicatif",
+      "numero": 2,
+      "exercices": [
+       {
+        "count": 4
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   },
+   {
+    "id": 2048,
+    "numero": 26,
+    "titre": "Les verbes pronominaux",
+    "partie": "Conjugaison",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 568,
+      "titre": "Les verbes pronominaux",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ],
+  "1-7": [
+   {
+    "id": 196,
+    "numero": 1,
+    "titre": "The present simple",
+    "partie": "Grammar",
+    "statut": "cahier",
+    "lecons": [
+     {
+      "id": 28,
+      "titre": "The present simple (le présent simple)",
+      "numero": 1,
+      "exercices": [
+       {
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "remarque": null
+   }
+  ]
+ }
+}

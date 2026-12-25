@@ -16,6 +16,7 @@ import 'features/lecon/lecon_screen.dart';
 import 'features/liaison/lier_screen.dart';
 import 'features/matiere/matiere_screen.dart';
 import 'features/projection/projection_screen.dart';
+import 'features/recherche/recherche_screen.dart';
 import 'features/revision/cartes_screen.dart';
 import 'features/revision/outils_cartes.dart';
 import 'features/schemas/schemas_screen.dart';
@@ -24,6 +25,7 @@ import 'features/validation/validation_screen.dart';
 
 /// Routes de l'application. Les adresses fonctionnent aussi sur le web :
 ///   /                               accueil (classes et matières)
+///   /recherche?classe=1             recherche d'une leçon dans une classe (D47)
 ///   /classe/1/matiere/5             chapitres d'une matière
 ///   /lecon/12                       une leçon
 ///   /lecon/12/exercices             ses exercices
@@ -49,6 +51,11 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
           builder: (context, state) => const AccueilScreen(),
           routes: [
             GoRoute(path: 'a-propos', builder: (context, state) => const AProposScreen()),
+            GoRoute(
+              path: 'recherche',
+              builder: (context, state) =>
+                  RechercheScreen(classeId: int.tryParse(state.uri.queryParameters['classe'] ?? '')),
+            ),
             GoRoute(path: 'compte', builder: (context, state) => const CompteScreen()),
             GoRoute(path: 'lier', builder: (context, state) => const LierScreen()),
             GoRoute(path: 'suivi', builder: (context, state) => const SuiviScreen()),

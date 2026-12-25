@@ -18,6 +18,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samaclasse/app.dart';
+import 'package:samaclasse/features/accueil/choix_classe.dart';
 import 'package:samaclasse/core/services/preferences.dart';
 import 'package:samaclasse/core/theme/theme.dart';
 import 'package:samaclasse/data/data.dart';
@@ -104,6 +105,43 @@ const _enfants = [
   Enfant(id: 2, prenom: 'Moussa', classeId: 2),
 ];
 
+/// Les vraies données publiques de la 4ème (relever_donnees.py).
+Map<String, dynamic> _donnees4eme() =>
+    jsonDecode(File('tool/captures/donnees_4eme.json').readAsStringSync()) as Map<String, dynamic>;
+
+/// Un lundi de 4ème : histoire (5) à 10h, puis SVT (3) et anglais (7).
+/// Les identifiants de matières sont ceux de la base.
+final _emploiAwa = [
+  for (final (matiere, debut, fin) in [(5, '10:00', '10:55'), (3, '11:00', '11:55'), (7, '12:00', '12:55')])
+    Creneau.fromJson({'jour': 1, 'debut': debut, 'fin': fin, 'matiere_id': matiere}),
+];
+
+/// Awa a lu les premières leçons de quelques matières.
+FaussesPreferences _preferencesAwa() {
+  final preferences = FaussesPreferences(
+    classe: 1,
+    enfant: const EnfantActif(id: 1, prenom: 'Awa', lie: true),
+    derniere: const DerniereLecon(
+      id: 1,
+      titre: 'Factorisation d’une expression littérale',
+      matiere: 'Mathématiques',
+      matiereSlug: 'mathematiques',
+      classe: '4ème',
+    ),
+  );
+  final chapitres = _donnees4eme()['chapitres'] as Map<String, dynamic>;
+  var combien = 11;
+  for (final liste in chapitres.values) {
+    final ids = [
+      for (final c in (liste as List).cast<Map<String, dynamic>>())
+        for (final l in (c['lecons'] as List).cast<Map<String, dynamic>>()) (l['id'] as num).toInt(),
+    ];
+    preferences.lues.addAll(ids.take(combien));
+    combien = combien > 2 ? combien - 2 : 0;
+  }
+  return preferences;
+}
+
 /// Enregistre l'écran entier en PNG.
 Future<void> _capturer(WidgetTester tester, String nom) async {
   await tester.pumpAndSettle();
@@ -173,7 +211,7 @@ void main() {
         tester,
         depot: FauxDepot(),
         compte: FauxCompte(connecte: 'parent@exemple.sn', enfants: _enfants),
-        preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+        preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
         chemin: '/compte',
         echelleTexte: echelle,
       );
@@ -185,7 +223,7 @@ void main() {
       await lancerApp(
         tester,
         depot: FauxDepot(),
-        preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+        preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
         echelleTexte: echelle,
       );
       await _capturer(tester, 'tel${suffixe}_11_accueil_profil');
@@ -195,7 +233,7 @@ void main() {
         tester,
         depot: FauxDepot(),
         compte: _compteAvecSuivi(),
-        preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+        preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
         chemin: '/suivi',
         echelleTexte: echelle,
       );
@@ -262,7 +300,7 @@ void main() {
         echelleTexte: echelle,
       );
       await _capturer(tester, '${nom}_20_choix_classe_bouton');
-      await tester.tap(find.text('Changer de classe'));
+      await tester.tap(find.byType(PastilleChoixClasse));
       await _capturer(tester, '${nom}_21_choix_classe_fenetre');
     });
   }
@@ -441,7 +479,7 @@ void main() {
         tester,
         depot: FauxDepot(),
         compte: FauxCompte(lieA: awa),
-        preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa', lie: true)),
+        preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa', lie: true)),
         chemin: '/compte',
         echelleTexte: echelle,
       );
@@ -545,6 +583,35 @@ void main() {
     }
   });
 
+  // Nouvel accueil (D47) avec les vraies données de la 4ème : accueil d'un
+  // profil avec emploi du temps, première ouverture, recherche.
+  for (final (nom, taille, echelle) in [
+    ('tel', const Size(390, 844), 1.0),
+    ('tel360', const Size(360, 1100), 1.0),
+    ('tel_200', const Size(390, 2600), 2.0),
+    ('web', tailleWeb, 1.0),
+  ]) {
+    testWidgets('accueil : $nom', (tester) async {
+      horlogeEmploi = () => DateTime(2026, 12, 21, 9, 30); // un lundi
+      addTearDown(() => horlogeEmploi = DateTime.now);
+      await lancerApp(tester,
+          depot: FauxDepot(_donnees4eme()),
+          preferences: _preferencesAwa(),
+          compte: FauxCompte(lieA: const Enfant(id: 1, prenom: 'Awa', classeId: 1), emplois: {1: _emploiAwa}),
+          taille: taille,
+          echelleTexte: echelle);
+      await _capturer(tester, '${nom}_50_accueil');
+      await lancerApp(tester,
+          depot: FauxDepot(_donnees4eme()), preferences: FaussesPreferences(), taille: taille, echelleTexte: echelle);
+      await _capturer(tester, '${nom}_51_premiere_ouverture');
+      await lancerApp(tester,
+          depot: FauxDepot(_donnees4eme()), chemin: '/recherche?classe=1', taille: taille, echelleTexte: echelle);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'triangle');
+      await _capturer(tester, '${nom}_52_recherche');
+    });
+  }
+
   // Téléphone en paysage : en-tête de la leçon sur une seule ligne.
   testWidgets('paysage', (tester) async {
     for (final (echelle, nom) in [(1.0, 'paysage_03_lecon'), (2.0, 'paysage_200_03_lecon')]) {
@@ -568,7 +635,7 @@ void main() {
       tester,
       depot: FauxDepot(),
       compte: FauxCompte(connecte: 'parent@exemple.sn', enfants: _enfants),
-      preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+      preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
       chemin: '/compte',
       taille: tailleWeb,
     );
@@ -577,7 +644,7 @@ void main() {
       tester,
       depot: FauxDepot(),
       compte: _compteAvecSuivi(),
-      preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+      preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
       chemin: '/suivi',
       taille: tailleWeb,
     );
@@ -666,32 +733,10 @@ void main() {
     for (final e in (lecon['exercices'] as List).cast<Map<String, dynamic>>()) {
       e['indice'] = indices['${e['id']}'];
     }
-    // Nombre de leçons publiées par matière, relevé en base (rôle anon,
-    // vue matieres_par_classe) le 21/11/2026 : le jeu enregistré date
+    // Classes, matières et chapitres d'aujourd'hui (relever_donnees.py, à
+    // relancer avant de refaire les captures) : le jeu enregistré date
     // d'avant les publications et afficherait « Pas encore de leçon ».
-    const leconsPubliees = {
-      1: {'anglais': 1, 'education-civique': 1, 'espagnol': 0, 'francais': 3, 'geographie': 2,
-          'histoire': 2, 'mathematiques': 1, 'sciences-physiques': 2, 'svt': 1},
-      2: {'anglais': 1, 'economie': 1, 'espagnol': 2, 'francais': 1, 'geographie': 1,
-          'histoire': 1, 'mathematiques': 1, 'sciences-physiques': 1, 'svt': 1},
-    };
-    for (final MapEntry(:key, :value) in leconsPubliees.entries) {
-      for (final m in ((donnees['matieres'] as Map)['$key'] as List).cast<Map<String, dynamic>>()) {
-        m['nb_lecons'] = value[m['slug']] ?? m['nb_lecons'];
-      }
-    }
-    // Sciences physiques, 4ème : la leçon 29 (chapitre 2), publiée depuis.
-    final chapitres = ((donnees['chapitres'] as Map)['1-2'] as List).cast<Map<String, dynamic>>();
-    chapitres.firstWhere((c) => c['numero'] == 2)['lecons'] = [
-      {
-        'id': 29,
-        'titre': 'Grandeurs physiques et mesures',
-        'numero': 1,
-        'exercices': [
-          {'count': 6},
-        ],
-      },
-    ];
+    donnees.addAll(_donnees4eme());
     Future<void> ouvrir(String chemin, {Compte? compte, Preferences? preferences}) => lancerApp(
           tester,
           depot: FauxDepot(donnees),
@@ -712,7 +757,7 @@ void main() {
       });
     }
 
-    await ouvrir('/');
+    await ouvrir('/', preferences: _preferencesAwa());
     await capturer('1_accueil');
 
     await ouvrir('/classe/1/matiere/2');
@@ -745,7 +790,7 @@ void main() {
     await ouvrir(
       '/suivi',
       compte: _compteAvecSuivi(),
-      preferences: FaussesPreferences(enfant: const EnfantActif(id: 1, prenom: 'Awa')),
+      preferences: FaussesPreferences(classe: 1, enfant: const EnfantActif(id: 1, prenom: 'Awa')),
     );
     await capturer('8_suivi');
   });

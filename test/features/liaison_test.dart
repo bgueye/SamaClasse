@@ -178,10 +178,11 @@ void main() {
       final compte = FauxCompte();
       compte.codesLiaison['482913'] = _awa;
       final prefs = FaussesPreferences();
-      // Le vrai chemin : accueil, Espace parents, « J'ai un code de mon parent ».
+      // Le vrai chemin, sur un téléphone neuf : « Tu es en quelle classe ? »,
+      // « Je suis un parent », « J'ai un code de mon parent ».
       await lancerApp(tester, depot: FauxDepot(), compte: compte, preferences: prefs);
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Espace parents'));
+      await tester.tap(find.text('Je suis un parent'));
       await tester.pumpAndSettle();
       await _toucher(tester, find.text('J’ai un code de mon parent'));
       await tester.pumpAndSettle();

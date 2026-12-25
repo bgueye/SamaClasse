@@ -2,7 +2,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samaclasse/data/data.dart';
-import 'package:samaclasse/features/accueil/accueil_screen.dart' show detailMatiere;
+import 'package:samaclasse/features/accueil/outils_accueil.dart' show detailMatiere;
 import 'package:samaclasse/features/exercices/outils_exercices.dart';
 import 'package:samaclasse/features/lecon/outils_lecon.dart';
 import 'package:samaclasse/features/matiere/regroupement.dart';

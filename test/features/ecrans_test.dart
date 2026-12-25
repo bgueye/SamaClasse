@@ -27,7 +27,7 @@ Future<void> _attendre(WidgetTester tester) => tester.pumpAndSettle();
 
 void main() {
   group('Accueil', () {
-    testWidgets('chargement, puis matières de la première classe', (tester) async {
+    testWidgets('chargement, puis cahiers de la classe retenue', (tester) async {
       final depot = FauxDepot()..attente = Completer<void>();
       await lancerApp(tester, depot: depot);
       await tester.pump();
@@ -36,10 +36,10 @@ void main() {
 
       depot.attente!.complete();
       await _attendre(tester);
-      expect(find.text('Tes matières en 4ème'), findsOneWidget);
+      expect(classeAffichee('4ème'), findsOneWidget);
       expect(find.text('Sciences physiques'), findsOneWidget);
-      expect(find.text('1 leçon prête sur 12 chapitres'), findsOneWidget);
-      expect(find.text('Pas encore de leçon, 14 chapitres au programme'), findsOneWidget);
+      expect(find.text('1 leçon'), findsOneWidget);
+      expect(find.text('Pas encore de leçon'), findsWidgets);
     });
 
     testWidgets('erreur réseau, puis « Réessayer » au retour du réseau', (tester) async {
@@ -51,7 +51,7 @@ void main() {
       await tester.tap(find.text('Réessayer'));
       await _attendre(tester);
       expect(depot.appels['classes'], 2);
-      expect(find.text('Tes matières en 4ème'), findsOneWidget);
+      expect(classeAffichee('4ème'), findsOneWidget);
     });
 
     testWidgets('erreur sur les matières seulement : « Réessayer » les recharge', (tester) async {
@@ -78,24 +78,27 @@ void main() {
     });
 
     testWidgets('changer de classe : la liste change et le choix est retenu', (tester) async {
-      final preferences = FaussesPreferences();
+      final preferences = FaussesPreferences(classe: 1);
       await lancerApp(tester, depot: FauxDepot(), preferences: preferences);
       await _attendre(tester);
 
+      await tester.tap(classeAffichee('4ème'));
+      await _attendre(tester);
       await tester.tap(find.text('Seconde L'));
       await _attendre(tester);
-      expect(find.text('Tes matières en Seconde L'), findsOneWidget);
+      expect(classeAffichee('Seconde L'), findsOneWidget);
       expect(preferences.classe, 2);
     });
 
     testWidgets('la classe retenue est rouverte au lancement', (tester) async {
       await lancerApp(tester, depot: FauxDepot(), preferences: FaussesPreferences(classe: 2));
       await _attendre(tester);
-      expect(find.text('Tes matières en Seconde L'), findsOneWidget);
+      expect(classeAffichee('Seconde L'), findsOneWidget);
     });
 
-    testWidgets('« Reprendre où tu t’es arrêté » rouvre la dernière leçon', (tester) async {
+    testWidgets('« Tu en étais là » : continuer la lecture, ou faire les exercices', (tester) async {
       final preferences = FaussesPreferences(
+        classe: 1,
         derniere: DerniereLecon(
           id: 1,
           titre: _titreLecon,
@@ -106,11 +109,17 @@ void main() {
       );
       await lancerApp(tester, depot: FauxDepot(), preferences: preferences);
       await _attendre(tester);
-      expect(find.text('Reprendre où tu t’es arrêté'), findsOneWidget);
+      expect(find.text('Tu en étais là : Sciences physiques, 4ème'), findsOneWidget);
 
-      await tester.tap(find.text('Continuer la lecture'));
+      await tester.tap(find.text('Continuer'));
       await _attendre(tester);
       expect(find.text('Faire les exercices ($_nbExercices)'), findsOneWidget);
+
+      await lancerApp(tester, depot: FauxDepot(), preferences: preferences);
+      await _attendre(tester);
+      await tester.tap(find.text('M’exercer'));
+      await _attendre(tester);
+      expect(find.text('Exercice 1 sur $_nbExercices'), findsOneWidget);
     });
   });
 
@@ -270,6 +279,8 @@ void main() {
     await lancerApp(tester, depot: FauxDepot());
     await _attendre(tester);
 
+    await tester.ensureVisible(find.text('Sciences physiques'));
+    await _attendre(tester);
     await tester.tap(find.text('Sciences physiques'));
     await _attendre(tester);
     await tester.tap(find.text(_titreLecon));
