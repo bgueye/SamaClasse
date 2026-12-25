@@ -27,10 +27,14 @@ indiquées sont vérifiées (limites de Google entre parenthèses).
 
 - [x] Effacement automatique des empreintes des signalements (migration
       appliquée le 25/12/2026).
-- [ ] Bocar : créer la boîte `examen@samaclasse.app` (une vraie boîte, pas une
-      redirection), sans double authentification, puis se connecter une fois
-      dans l'application avec cette adresse et créer un enfant fictif. Le mot
-      de passe va dans la Play Console seulement, **jamais dans le dépôt**.
+- [ ] Bocar : créer une boîte Proton Mail réservée à l'examen, sans double
+      authentification, et y rediriger `examen@samaclasse.app` par le routage
+      des e-mails de Cloudflare (comme `contact@`, D30). Se connecter ensuite
+      une fois dans l'application avec `examen@samaclasse.app` et créer un
+      enfant fictif. L'adresse Proton et son mot de passe vont dans la Play
+      Console seulement, **jamais dans le dépôt, qui est public**.
+- [ ] Avant chaque envoi à Google : ouvrir la boîte Proton et vérifier qu'un
+      code y arrive (un compte gratuit inactif peut être supprimé).
 - [ ] Bocar : vérifier le type et la date du compte développeur. Un compte
       **personnel** créé après le 13/11/2023 doit faire un test fermé avec au
       moins 12 testeurs inscrits 14 jours de suite avant la production.
@@ -162,14 +166,17 @@ l'image de présentation plutôt qu'en capture.
 ### Accès à l'application
 
 Cocher « Tout ou partie des fonctionnalités sont soumises à des restrictions »,
-puis donner l'adresse et le mot de passe de la boîte d'examen. Google demande
-des instructions **en anglais** :
+puis donner l'adresse Proton et le mot de passe de la boîte d'examen. Il y a
+**deux adresses** : `examen@samaclasse.app` se saisit dans l'application,
+l'adresse Proton sert à ouvrir la boîte qui reçoit le code. Remplacer
+`[Proton address]` dans la Play Console, pas ici. Google demande des
+instructions **en anglais** :
 
 ```text
 Reading lessons and doing exercises requires no account.
 The optional parent area signs in with a one-time code sent by email (there is no app password).
 1. In the app, open "Espace parents" and enter: examen@samaclasse.app
-2. Open that mailbox at [webmail address] with the mailbox password given here.
+2. The code is forwarded to our review mailbox. Open https://mail.proton.me and sign in with [Proton address] and the password given here. If needed, check the Spam folder.
 3. Type the code received in the app. You do not need to contact us.
 This account contains a fictitious child profile.
 A third area, "Leçons à vérifier", is an internal tool for our own editors. It is only visible to accounts we assign by hand and is not available to the public.
