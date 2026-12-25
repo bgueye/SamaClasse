@@ -45,7 +45,7 @@ Chaque matin, des milliers de personnes quittent Pikine, Keur Massar ou Rufisque
 
 - Dakar s’est développée à l’époque coloniale, à partir du **Plateau** et du **port**. Elle devient la capitale de l’Afrique occidentale française au début du **XXe siècle**.
 - En **1914**, pendant une épidémie de peste, les autorités coloniales obligent une partie des habitants africains à quitter le Plateau. Le quartier de la **Médina** est créé à ce moment-là.
-- Après l’indépendance, la ville grandit très vite vers l’est. La banlieue de **Pikine** naît dans les années **1950**.
+- À partir des années **1950**, la ville grandit très vite vers l’est. C’est à cette époque que naît la banlieue de **Pikine**.
 
 ## 4. Les fonctions des localités
 
