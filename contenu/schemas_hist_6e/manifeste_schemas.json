@@ -1,0 +1,26 @@
+[
+  {
+    "lecon_id": 550,
+    "fichier": "lecon550_schema1_frise_periodes.png",
+    "repere": "*[Schéma : frise chronologique des grandes périodes, de la Préhistoire à l’époque contemporaine, avec les dates −3000, 476, 1492, 1789 ; une flèche marque la naissance de Jésus-Christ (an 1).]*",
+    "description": "Frise chronologique : Préhistoire jusqu’à −3000 (écriture), Antiquité jusqu’à 476, Moyen Âge jusqu’à 1492, Temps modernes jusqu’à 1789, puis époque contemporaine ; une flèche marque la naissance de Jésus-Christ, an 1, pendant l’Antiquité"
+  },
+  {
+    "lecon_id": 551,
+    "fichier": "lecon551_schema1_evolution_humaine.png",
+    "repere": "*[Schéma : frise de l’évolution humaine : Australopithèque (4 à 2 millions d’années), Homo habilis (2,5 millions), Homo erectus (1,8 million), Homo sapiens (300 000 ans), avec un dessin simple de silhouette et d’outil pour chacun.]*",
+    "description": "Frise de l’évolution humaine : Australopithèque, de 4 à 2 millions d’années, sans outil connu ; Homo habilis, 2,5 millions, galet aménagé ; Homo erectus, 1,8 million, biface ; Homo sapiens, 300 000 ans, lance ; certaines espèces ont vécu à la même époque"
+  },
+  {
+    "lecon_id": 555,
+    "fichier": "lecon555_schema1_societe_egyptienne.png",
+    "repere": "*[Schéma : pyramide de la société égyptienne : le pharaon au sommet ; puis le vizir ; les prêtres, les scribes et les nobles ; les artisans ; les paysans à la base, la partie la plus large ; les esclaves tout en bas.]*",
+    "description": "Pyramide de la société égyptienne, de haut en bas : le pharaon, le vizir, les prêtres, les scribes et les nobles, les artisans, les paysans, partie la plus large ; sous la pyramide, les esclaves, peu nombreux"
+  },
+  {
+    "lecon_id": 564,
+    "fichier": "lecon564_schema1_republique_romaine.png",
+    "repere": "*[Schéma : institutions de la République romaine : en bas, les citoyens réunis en comices ; une flèche « élisent » vers les magistrats (consuls, préteurs, questeurs, censeurs) ; une flèche « votent les lois » ; à côté, le Sénat avec une flèche « conseille » vers les magistrats ; les anciens magistrats entrent au Sénat.]*",
+    "description": "Institutions de la République romaine : les citoyens réunis en comices élisent les magistrats (consuls, préteurs, questeurs, censeurs) et votent les lois ; le Sénat conseille les magistrats, qui y entrent après leur charge"
+  }
+]
