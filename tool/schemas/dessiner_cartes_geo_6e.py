@@ -3,9 +3,9 @@
 Usage (depuis la racine du dépôt) :
     python tool/schemas/dessiner_cartes_geo_6e.py
 
-Produit dans contenu/schemas_geo_6e/ :
-  - un PNG par carte, 1110 px de large, fond blanc ;
-  - manifeste_schemas.json, lu ensuite par tool/schemas/deposer_schemas.py.
+Produit dans contenu/schemas_geo_6e/ un PNG par carte, 1110 px de large, fond blanc.
+Le manifeste lu par deposer_schemas.py est écrit par dessiner_schemas_geo_6e.py,
+qui réunit ces cartes et les 5 autres schémas de la matière.
 
 D'où viennent les tracés :
   - pays, régions administratives, fleuves Sénégal et Gambie : Natural Earth
@@ -267,9 +267,13 @@ class Carte(base.Dessin):
         self.texte(x + l * .45, y + h * .22, 'Sénégal', NAVY, 17, gras=True, ancre='mm')
         self.rect(x, y, x + l, y + h, trait=NAVY, e=2)
 
+    def reduire(self, img):
+        """Passe à 256 couleurs ; remplacé par le plan de Dakar, qui a d'autres teintes."""
+        return img.quantize(palette=palette_commune(), dither=Image.Dither.NONE)
+
     def enregistrer(self, nom):
         img = self.img.resize((base.LARGEUR, self.hauteur), Image.LANCZOS)
-        img = img.quantize(palette=palette_commune(), dither=Image.Dither.NONE)
+        img = self.reduire(img)
         chemin = DOSSIER / nom
         img.save(chemin, optimize=True)
         return chemin
@@ -534,16 +538,9 @@ SCHEMAS = [
 
 def main():
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    manifeste = []
-    for lecon_id, fichier, fonction, repere, description in SCHEMAS:
-        assert len(description) <= 300, (fichier, len(description))
+    for _, fichier, fonction, _, _ in SCHEMAS:
         chemin = fonction().enregistrer(fichier)
         print(f'{fichier} : {chemin.stat().st_size // 1024} Ko')
-        manifeste.append({'lecon_id': lecon_id, 'fichier': fichier, 'repere': repere, 'description': description})
-    with open(DOSSIER / 'manifeste_schemas.json', 'w', encoding='utf-8') as f:
-        json.dump(manifeste, f, ensure_ascii=False, indent=2)
-        f.write('\n')
-    print(f'{len(manifeste)} cartes et le manifeste dans {DOSSIER}')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,46 @@
+{
+  "lecon569_schema1_carte_bassin_arachidier.png": {
+    "uuid": "a51f3e0a-cd0a-48ce-a750-6af6ea11c0c3",
+    "depose": true
+  },
+  "lecon577_schema1_carte_dakar_littoral.png": {
+    "uuid": "56880c73-f282-4487-b8d9-ab06575192ca",
+    "depose": true
+  },
+  "lecon580_schema1_agglomeration_dakar.png": {
+    "uuid": "e3d58105-8378-422a-ab71-ed801cf71435",
+    "depose": true
+  },
+  "lecon583_schema1_carte_ferlo.png": {
+    "uuid": "343aa8e1-1760-4164-956e-f656cc2bf87d",
+    "depose": true
+  },
+  "lecon587_schema1_transhumance.png": {
+    "uuid": "f89a91de-6491-40a7-95af-d110e04fcbf6",
+    "depose": true
+  },
+  "lecon589_schema1_carte_vallee_senegal.png": {
+    "uuid": "799b93ba-e3c6-4076-b52b-f0c381a1226d",
+    "depose": true
+  },
+  "lecon590_schema1_coupe_walo_dieri.png": {
+    "uuid": "790f63df-0dd6-446f-9eeb-7e0e4fb1a537",
+    "depose": true
+  },
+  "lecon594_schema1_barrage_diama.png": {
+    "uuid": "745e517e-9c96-4016-8d07-2073e4aaa0ef",
+    "depose": true
+  },
+  "lecon596_schema1_carte_casamance.png": {
+    "uuid": "01a16140-b468-4566-93b8-98c4ca662e16",
+    "depose": true
+  },
+  "lecon597_schema1_coupe_basse_casamance.png": {
+    "uuid": "f4fe1c98-e51a-48b9-8afc-a12d04204118",
+    "depose": true
+  },
+  "lecon602_schema1_carte_haut_senegal.png": {
+    "uuid": "8df99376-b1d7-47ec-b332-14780946256e",
+    "depose": true
+  }
+}

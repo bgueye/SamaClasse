@@ -12,10 +12,22 @@
     "description": "Carte de l’ouest du Sénégal : la presqu’île du Cap-Vert avec Dakar et Rufisque, puis le littoral central, une bande côtière qui va de Mboro et Kayar, au nord, à Saly, Mbour et Joal, au sud ; à l’est, Thiès et le bassin arachidier"
   },
   {
+    "lecon_id": 580,
+    "fichier": "lecon580_schema1_agglomeration_dakar.png",
+    "repere": "*[Schéma : plan simplifié de l’agglomération de Dakar, du centre-ville du Plateau aux quartiers voisins, à la banlieue et à la périphérie jusqu’à Diamniadio, avec une flèche pour les déplacements quotidiens]*",
+    "description": "Plan simplifié de Dakar, d’ouest en est : le Plateau, centre-ville ; les quartiers autour, comme Médina et Ouakam ; la banlieue, comme Pikine ; la périphérie, de Rufisque à Diamniadio. Le matin, on va vers le centre ; le soir, on rentre"
+  },
+  {
     "lecon_id": 583,
     "fichier": "lecon583_schema1_carte_ferlo.png",
     "repere": "*[Schéma : carte de situation du Ferlo au Sénégal, avec ses limites, la vallée du Ferlo, le lac de Guiers et les villes de Linguère, Dahra et Ranérou]*",
     "description": "Carte du Sénégal : le Ferlo, au centre-nord et au nord-est, entre la vallée du Sénégal au nord et à l’est, le bassin arachidier à l’ouest et le Haut-Sénégal au sud-est ; vallée du Ferlo, lac de Guiers, villes de Linguère, Dahra et Ranérou"
+  },
+  {
+    "lecon_id": 587,
+    "fichier": "lecon587_schema1_transhumance.png",
+    "repere": "*[Schéma : la transhumance au Ferlo, avec le village et les mares pendant les pluies, le forage au début de la saison sèche, le départ vers le bassin arachidier, la vallée du fleuve ou Tambacounda, puis le retour aux premières pluies]*",
+    "description": "La transhumance en quatre étapes : pendant les pluies, près du village et des mares ; au début de la saison sèche, au forage ; à la fin, départ vers le bassin arachidier, la vallée du fleuve ou Tambacounda ; aux premières pluies, retour au Ferlo"
   },
   {
     "lecon_id": 589,
@@ -24,10 +36,28 @@
     "description": "Carte du Sénégal : la vallée du Sénégal suit le fleuve en arc de cercle, de Saint-Louis, près de l’océan, à Bakel, en passant par Richard-Toll, Dagana, Podor et Matam ; la Mauritanie est au nord, le Mali à l’est, le Ferlo au sud"
   },
   {
+    "lecon_id": 590,
+    "fichier": "lecon590_schema1_coupe_walo_dieri.png",
+    "repere": "*[Schéma : coupe de la vallée du Sénégal, avec le lit du fleuve, le walo inondé par la crue, le village sur une terre plus haute et le diéri]*",
+    "description": "Coupe de la vallée du Sénégal pendant la crue : le lit du fleuve ; le walo, terres basses et argileuses inondées ; le village, sur une terre plus haute ; le diéri, terres hautes et sableuses, jamais atteintes par la crue ordinaire"
+  },
+  {
+    "lecon_id": 594,
+    "fichier": "lecon594_schema1_barrage_diama.png",
+    "repere": "*[Schéma : le barrage de Diama, avec l’océan et l’eau salée du côté aval, le barrage au milieu, l’eau douce du côté amont et un canal qui part vers les champs]*",
+    "description": "Le barrage de Diama vu d’en haut : en aval, du côté de l’océan, l’eau salée est arrêtée par le barrage ; en amont, le fleuve garde son eau douce ; un canal la conduit vers les champs irrigués"
+  },
+  {
     "lecon_id": 596,
     "fichier": "lecon596_schema1_carte_casamance.png",
     "repere": "*[Schéma : carte de situation de la Casamance, avec la Gambie, la Guinée-Bissau, la Guinée, l’océan Atlantique, le fleuve Casamance et les villes de Ziguinchor, Bignona, Oussouye, Sédhiou, Kolda et Vélingara]*",
     "description": "Carte de la Casamance, au sud du Sénégal, entre la Gambie au nord, la Guinée-Bissau et la Guinée au sud et l’océan à l’ouest ; fleuve Casamance ; d’ouest en est : Oussouye, Ziguinchor, Bignona, Sédhiou, Kolda et Vélingara"
+  },
+  {
+    "lecon_id": 597,
+    "fichier": "lecon597_schema1_coupe_basse_casamance.png",
+    "repere": "*[Schéma : coupe d’un paysage de Basse Casamance, avec le bolong, la mangrove et ses palétuviers, les rizières dans le bas-fond, le village et la forêt sur le plateau]*",
+    "description": "Coupe d’un paysage de Basse Casamance : le bolong, bras d’eau salée ; la mangrove et ses palétuviers aux racines visibles ; les rizières dans le bas-fond, entre les diguettes ; plus haut, le village, puis la forêt sur le plateau"
   },
   {
     "lecon_id": 602,
