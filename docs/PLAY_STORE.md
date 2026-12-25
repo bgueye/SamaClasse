@@ -2,7 +2,7 @@
 
 Textes et réponses à recopier dans la Play Console pour `sn.samaclasse.app`.
 Préparé le 21/11/2026, **mis à jour le 25/12/2026** d'après le code et la base
-(version `0.2.0+2`), avec les décisions de Bocar (D46). Les longueurs
+(version `0.3.0+3`), avec les décisions de Bocar (D46). Les longueurs
 indiquées sont vérifiées (limites de Google entre parenthèses).
 
 ## Décisions prises (Bocar, 25/12/2026, D46)
@@ -42,7 +42,7 @@ indiquées sont vérifiées (limites de Google entre parenthèses).
 - [x] Captures refaites le 25/12/2026 avec le nouvel accueil (D47). Pour les
   refaire : d'abord `python tool/captures/relever_donnees.py` (nombres de
   leçons à jour), puis la commande plus bas.
-- [ ] Augmenter le numéro de version si un `.aab` numéro 2 a déjà été envoyé.
+- [x] Numéro de version passé à `0.3.0+3` le 25/12/2026.
 
 ## Fiche principale
 
@@ -258,9 +258,8 @@ historique de navigation, identifiant publicitaire.
 
 ## Version et notes de version
 
-- Version envoyée : nom `0.2.0`, numéro `2` (`pubspec.yaml`). Le numéro doit
-  augmenter à chaque envoi ; passer à `0.2.0+3` si un `.aab` numéro 2 a
-  déjà été envoyé.
+- Version à envoyer : nom `0.3.0`, numéro `3` (`pubspec.yaml`). Le numéro doit
+  augmenter à chaque envoi, avec le nom dans `lib/core/version.dart`.
 - Paquet : `build/app/outputs/bundle/release/app-release.aab`, signé avec la
   clé d'envoi (voir `ARCHITECTURE.md`, « Signature Android »).
 - Notes de version (500 caractères au plus) :

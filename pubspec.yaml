@@ -1,7 +1,7 @@
 name: samaclasse
 description: "SamaClasse : le programme scolaire du Sénégal, leçons et exercices."
 publish_to: none
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.8.0

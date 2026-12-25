@@ -4,4 +4,4 @@
 /// une seule ligne). À changer en même temps que `version:` dans
 /// `pubspec.yaml` (partie avant le « + ») : `test/features/a_propos_test.dart`
 /// échoue si les deux divergent.
-const versionApplication = '0.2.0';
+const versionApplication = '0.3.0';
