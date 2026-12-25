@@ -1,0 +1,38 @@
+[
+  {
+    "lecon_id": 569,
+    "fichier": "lecon569_schema1_carte_bassin_arachidier.png",
+    "repere": "*[Schéma : carte de situation du bassin arachidier au Sénégal, avec ses limites et les villes de Louga, Thiès, Diourbel, Touba, Kaolack, Fatick et Kaffrine]*",
+    "description": "Carte du Sénégal : le bassin arachidier, au centre-ouest, entre la vallée du Sénégal au nord, le Ferlo et le Haut-Sénégal à l’est, la Gambie au sud, l’océan, Dakar et le littoral central à l’ouest ; villes de Louga, Thiès, Diourbel, Touba, Kaolack, Fatick, Kaffrine"
+  },
+  {
+    "lecon_id": 577,
+    "fichier": "lecon577_schema1_carte_dakar_littoral.png",
+    "repere": "*[Schéma : carte de situation de Dakar et du littoral central, avec l’océan Atlantique, la presqu’île du Cap-Vert et les villes de Dakar, Rufisque, Kayar, Mboro, Thiès, Saly et Mbour]*",
+    "description": "Carte de l’ouest du Sénégal : la presqu’île du Cap-Vert avec Dakar et Rufisque, puis le littoral central, une bande côtière qui va de Mboro et Kayar, au nord, à Saly, Mbour et Joal, au sud ; à l’est, Thiès et le bassin arachidier"
+  },
+  {
+    "lecon_id": 583,
+    "fichier": "lecon583_schema1_carte_ferlo.png",
+    "repere": "*[Schéma : carte de situation du Ferlo au Sénégal, avec ses limites, la vallée du Ferlo, le lac de Guiers et les villes de Linguère, Dahra et Ranérou]*",
+    "description": "Carte du Sénégal : le Ferlo, au centre-nord et au nord-est, entre la vallée du Sénégal au nord et à l’est, le bassin arachidier à l’ouest et le Haut-Sénégal au sud-est ; vallée du Ferlo, lac de Guiers, villes de Linguère, Dahra et Ranérou"
+  },
+  {
+    "lecon_id": 589,
+    "fichier": "lecon589_schema1_carte_vallee_senegal.png",
+    "repere": "*[Schéma : carte de situation de la vallée du Sénégal, avec le fleuve, la Mauritanie, le Mali, le Ferlo, l’océan Atlantique et les villes de Saint-Louis, Richard-Toll, Dagana, Podor, Matam et Bakel]*",
+    "description": "Carte du Sénégal : la vallée du Sénégal suit le fleuve en arc de cercle, de Saint-Louis, près de l’océan, à Bakel, en passant par Richard-Toll, Dagana, Podor et Matam ; la Mauritanie est au nord, le Mali à l’est, le Ferlo au sud"
+  },
+  {
+    "lecon_id": 596,
+    "fichier": "lecon596_schema1_carte_casamance.png",
+    "repere": "*[Schéma : carte de situation de la Casamance, avec la Gambie, la Guinée-Bissau, la Guinée, l’océan Atlantique, le fleuve Casamance et les villes de Ziguinchor, Bignona, Oussouye, Sédhiou, Kolda et Vélingara]*",
+    "description": "Carte de la Casamance, au sud du Sénégal, entre la Gambie au nord, la Guinée-Bissau et la Guinée au sud et l’océan à l’ouest ; fleuve Casamance ; d’ouest en est : Oussouye, Ziguinchor, Bignona, Sédhiou, Kolda et Vélingara"
+  },
+  {
+    "lecon_id": 602,
+    "fichier": "lecon602_schema1_carte_haut_senegal.png",
+    "repere": "*[Schéma : carte de situation du Haut-Sénégal, avec le Mali, la Mauritanie, la Guinée, la Gambie, les fleuves Sénégal et Gambie, la Falémé et les villes de Tambacounda, Bakel, Kidira, Goudiry, Koumpentoum, Kédougou, Saraya et Salémata]*",
+    "description": "Carte du Haut-Sénégal, au sud-est du Sénégal, entre la Mauritanie et le Mali à l’est, la Guinée au sud et la Gambie à l’ouest ; fleuves Sénégal et Gambie, Falémé ; Tambacounda, Bakel, Kidira, Goudiry, Koumpentoum, Kédougou, Saraya et Salémata"
+  }
+]
