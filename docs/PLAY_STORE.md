@@ -1,38 +1,42 @@
 # Fiche Google Play (phase 5)
 
 Textes et réponses à recopier dans la Play Console pour `sn.samaclasse.app`.
-Préparé le 21/11/2026 d'après le code et la base à cette date (version
-`0.2.0+2`). **Points à trancher par Bocar : section « Décisions ».** Les
-longueurs indiquées sont vérifiées (limites de Google entre parenthèses).
+Préparé le 21/11/2026, **mis à jour le 25/12/2026** d'après le code et la base
+(version `0.2.0+2`), avec les décisions de Bocar (D46). Les longueurs
+indiquées sont vérifiées (limites de Google entre parenthèses).
 
-## Décisions avant d'envoyer
+## Décisions prises (Bocar, 25/12/2026, D46)
 
-1. **Tranches d'âge du public cible.** Les élèves de 4ème ont souvent 13 ou
-   14 ans, parfois 12. Cocher « moins de 13 ans » soumet l'application au
-   programme Familles de Google (exigences plus strictes, examen plus long).
-   L'application y est plutôt prête : pas de publicité, pas d'outil de
-   mesure, pas de connexion obligatoire, aucune donnée de l'enfant sans le
-   parent. Proposition : **13-15, 16-17 et 18 ans et plus** (élèves et
-   parents) pour le premier envoi ; ajouter les moins de 13 ans plus tard si
-   des classes de 6ème ou 5ème arrivent.
-2. **Accès pour l'examen de Google.** Lire et s'exercer ne demandent aucun
-   compte, mais l'espace parents et « Leçons à vérifier » demandent une
-   connexion par code reçu par e-mail : l'examinateur ne peut pas recevoir
-   le code. Proposition : déclarer que ces parties sont restreintes et
-   fournir une adresse de test dont Bocar lit les messages (par exemple une
-   redirection `examen@samaclasse.app`), ou expliquer qu'elles sont
-   facultatives. Aucun mot de passe n'existe.
-3. **Empreinte d'adresse IP des signalements** (D38). Gardée une heure, hors
-   de toute fiche de l'élève, seulement contre l'envoi en masse. Proposition :
-   la déclarer quand même (section « Sécurité des données », « Autres ID »,
-   finalité « Prévention de la fraude, sécurité »), par prudence.
-4. **Nom d'éditeur** affiché sous le titre : celui du compte développeur
-   (« Bocar Gueye » ou « SamaClasse »). Il se règle dans le compte, pas dans
-   la fiche.
-5. **Test fermé obligatoire ?** Pour un compte développeur **personnel**
-   créé après novembre 2023, Google exige un test fermé avec au moins
-   12 testeurs pendant 14 jours avant la production. Pour un compte
-   d'organisation, ce n'est pas exigé. À vérifier dans la Play Console.
+1. **Tranches d'âge : 9-12, 13-15, 16-17 et 18 ans et plus.** La 6ème et la
+   5ème sont en ligne et leurs élèves ont souvent 11 ou 12 ans : le public
+   déclaré doit être exact. L'application entre dans le **programme Familles**
+   (exigences et état : « Public cible et contenu »).
+2. **Accès pour l'examen de Google : une boîte réservée**,
+   `examen@samaclasse.app`, dont l'identifiant et le mot de passe sont donnés
+   dans la Play Console. Google doit obtenir le code de connexion **sans nous
+   contacter**. Pas de rôle de rédacteur pour ce compte : il permet de publier.
+3. **Empreinte d'adresse IP des signalements : déclarée**, car elle est
+   enregistrée dans la base (D38). Elle est effacée automatiquement en une
+   heure au plus depuis le 25/12/2026 (migration
+   `effacement_empreintes_signalements`).
+4. **Nom d'éditeur : « SamaClasse »**. Il se règle dans le compte développeur
+   et peut différer du nom légal. Le nom légal et le pays peuvent quand même
+   être affichés : regarder l'aperçu dans la Play Console.
+
+## À faire avant l'envoi
+
+- [x] Effacement automatique des empreintes des signalements (migration
+      appliquée le 25/12/2026).
+- [ ] Bocar : créer la boîte `examen@samaclasse.app` (une vraie boîte, pas une
+      redirection), sans double authentification, puis se connecter une fois
+      dans l'application avec cette adresse et créer un enfant fictif. Le mot
+      de passe va dans la Play Console seulement, **jamais dans le dépôt**.
+- [ ] Bocar : vérifier le type et la date du compte développeur. Un compte
+      **personnel** créé après le 13/11/2023 doit faire un test fermé avec au
+      moins 12 testeurs inscrits 14 jours de suite avant la production.
+- [ ] Bocar : régler le nom d'éditeur sur « SamaClasse ».
+- [ ] Refaire les captures : elles montrent l'état du 21/11/2026.
+- [ ] Augmenter le numéro de version si un `.aab` numéro 2 a déjà été envoyé.
 
 ## Fiche principale
 
@@ -57,8 +61,8 @@ POUR LES ÉLÈVES
 • Des exercices corrigés tout de suite : QCM, vrai ou faux, relier, tableaux, calculs et questions de cours.
 • Un indice quand tu bloques, avant de voir le corrigé.
 • « Interroge-moi » : des cartes de révision pour vérifier ce que tu as retenu.
-• « Écouter l'essentiel » : le résumé de chaque leçon lu à voix haute, en anglais et en espagnol pour les leçons de langue.
-• Hors connexion : une fois téléchargé, tout le contenu se lit sans internet.
+• « Écouter la leçon » : une partie des leçons se lit à voix haute, avec la voix du téléphone.
+• Hors connexion : une fois ta classe téléchargée, ses leçons et ses exercices se lisent sans internet.
 • Aucun compte nécessaire pour lire et s'exercer.
 
 POUR LES PARENTS
@@ -74,22 +78,27 @@ POUR LES ENSEIGNANTS
 • « Envoyer cette leçon » par WhatsApp, SMS ou toute autre application.
 
 DES LEÇONS VÉRIFIÉES
-Chaque leçon suit le cahier des élèves et est relue avant d'être publiée. Une erreur ? Le bouton « Signaler une erreur » prévient l'équipe, qui corrige la leçon pour tout le monde.
+Chaque leçon suit le programme sénégalais et est relue avant d'être publiée. Une erreur ? Le bouton « Signaler une erreur » prévient l'équipe, qui corrige la leçon pour tout le monde.
 
 CLASSES ET MATIÈRES
-Disponibles : 4ème et Seconde L. D'autres classes arrivent.
-Matières : français, anglais, espagnol, mathématiques, sciences physiques, SVT, histoire, géographie, éducation civique et économie.
+Disponibles : 6ème, 5ème, 4ème, 3ème et Seconde (L et S, et leurs séries franco-arabes). D'autres classes arrivent.
+Matières, selon la classe : français, anglais, espagnol, mathématiques, sciences physiques, SVT, histoire, géographie, éducation civique et économie.
 
 Sans publicité. Données hébergées dans l'Union européenne.
 Politique de confidentialité : https://samaclasse.app/confidentialite/
 Contact : contact@samaclasse.app
 ```
 
-(2 174 caractères.)
+(2 247 caractères.)
 
-Points vérifiés dans le code : « Écouter l'essentiel » a un script pour les
-23 leçons ; « Écouter la leçon » n'en a qu'un (leçon 28), il n'est donc pas
-annoncé. Le hors connexion porte sur tout le contenu publié (D16).
+Points vérifiés dans la base le 25/12/2026 : 559 leçons publiées, toutes avec
+des exercices ; 2 814 exercices sur 2 872 ont un indice. « Écouter la leçon »
+existe pour 216 leçons (toutes celles de 4ème et de Seconde L, une partie de la
+Seconde S), « Écouter l'essentiel » pour 24 seulement : il n'est donc plus
+annoncé. Aucun script en 6ème, 5ème et 3ème. Le hors connexion se télécharge
+classe par classe (D41). Les Secondes STEG et STIDD n'ont que l'anglais et le
+français : elles ne sont pas annoncées. « Suit le cahier des élèves » a été
+retiré : beaucoup de leçons viennent des sources (D45).
 
 ### Catégorie et coordonnées
 
@@ -132,6 +141,8 @@ Données : le jeu enregistré des tests, complété avec l'état réel de la bas
 21/11/2026 (nombre de leçons par matière, leçon 29, script « À retenir » et
 indices de la leçon 1). Limite connue : l'anglais de 4ème, ajouté après le
 relevé, manque à la liste de l'accueil (hors de l'écran capturé).
+**À refaire avant l'envoi** : le nombre de leçons et de classes a beaucoup
+augmenté depuis.
 
 La fiche à imprimer (PDF) n'est pas un écran : elle peut être montrée dans
 l'image de présentation plutôt qu'en capture.
@@ -148,21 +159,30 @@ l'image de présentation plutôt qu'en capture.
 
 ### Accès à l'application
 
-Voir la décision 2. Texte proposé si une adresse de test existe :
+Cocher « Tout ou partie des fonctionnalités sont soumises à des restrictions »,
+puis donner l'adresse et le mot de passe de la boîte d'examen. Google demande
+des instructions **en anglais** :
 
 ```text
-Lire les leçons et faire les exercices ne demande aucun compte.
-L'espace parents (facultatif) se connecte par un code envoyé par e-mail.
-Adresse de test : examen@samaclasse.app ; demandez le code depuis
-l'application, nous vous le transmettons à la demande à contact@samaclasse.app.
+Reading lessons and doing exercises requires no account.
+The optional parent area signs in with a one-time code sent by email (there is no app password).
+1. In the app, open "Espace parents" and enter: examen@samaclasse.app
+2. Open that mailbox at [webmail address] with the mailbox password given here.
+3. Type the code received in the app. You do not need to contact us.
+This account contains a fictitious child profile.
+A third area, "Leçons à vérifier", is an internal tool for our own editors. It is only visible to accounts we assign by hand and is not available to the public.
 ```
+
+Risque connu : Google peut demander un accès pour chaque rôle, donc aussi pour
+les rédacteurs. Ne pas donner ce rôle à la boîte d'examen sans en reparler.
 
 ### Classification du contenu (questionnaire IARC)
 
 - Catégorie : **Référence, actualités ou éducation**.
 - Violence, peur, sexualité, langage grossier, drogues, jeux d'argent :
   **non** partout. Les leçons d'histoire évoquent la traite négrière et la
-  colonisation de façon éducative, sans images violentes.
+  colonisation, et d'autres des guerres, de façon éducative, sans images
+  violentes.
 - Les utilisateurs peuvent-ils interagir ou échanger des contenus ? **Non** :
   aucun échange entre utilisateurs. Le texte d'un signalement n'est lu que
   par les rédacteurs ; rien n'est publié.
@@ -171,8 +191,19 @@ l'application, nous vous le transmettons à la demande à contact@samaclasse.app
 
 ### Public cible et contenu
 
-Voir la décision 1. L'application ne s'adresse pas aux enfants par des
-personnages ou des jeux ; c'est un outil scolaire pour élèves et parents.
+Cocher **9-12, 13-15, 16-17 et 18 ans et plus** (décision 1). Avec une tranche
+de moins de 13 ans, le règlement Familles de Google s'applique :
+
+| Exigence | État dans SamaClasse |
+| --- | --- |
+| Contenu adapté aux enfants | Leçons du programme, relues avant publication |
+| Publicité | Aucune ; l'écran de vérification d'âge lié aux publicités n'est donc pas demandé |
+| Identifiants interdits (identifiant publicitaire, IMEI, IMSI, adresse MAC, SSID, BSSID, numéros de série) | Aucun demandé par le code ; seule la permission Internet figure dans le manifeste du dépôt. **À contrôler dans le manifeste final du `.aab`** (pas de `AD_ID`) |
+| Téléphone d'enfant lié | Identifiant anonyme créé par notre serveur, posé avec un code du parent ; ce n'est pas un identifiant du téléphone |
+| Informations personnelles d'un enfant | Prénom et classe, saisis par le parent dans son compte |
+| Texte libre | Précision d'un signalement, avec l'avertissement « N'écris pas ton nom ni ton numéro » ; lue par les rédacteurs seulement |
+| Échanges entre utilisateurs | Aucun |
+| Lois sur les données des enfants (COPPA, RGPD, loi sénégalaise) | **À vérifier par Bocar**, responsable des données |
 
 ### Application d'actualités, application gouvernementale, santé, finances
 
@@ -226,7 +257,7 @@ historique de navigation, identifiant publicitaire.
 - Notes de version (500 caractères au plus) :
 
 ```text
-Première version de SamaClasse : les leçons et exercices corrigés de 4ème et de Seconde L, un indice avant le corrigé, « Écouter l'essentiel », les cartes « Interroge-moi », la fiche à imprimer, l'espace parents avec le suivi de la semaine, et « Signaler une erreur ».
+Première version de SamaClasse : leçons et exercices corrigés de la 6ème à la Seconde, un indice avant le corrigé, les cartes « Interroge-moi », la fiche à imprimer, l'espace parents avec le suivi de la semaine et l'emploi du temps, et « Signaler une erreur ».
 ```
 
 ## Après l'envoi
@@ -235,4 +266,5 @@ Première version de SamaClasse : les leçons et exercices corrigés de 4ème et
   au premier envoi), puis relever l'empreinte SHA-256 de la clé de Google
   (« Intégrité de l'application ») pour les App Links (`assetlinks.json`).
 - Test fermé : liste de testeurs par e-mail (12 au moins si exigé), lien
-  d'adhésion à leur envoyer ; 14 jours sans interruption.
+  d'adhésion à leur envoyer ; 14 jours sans interruption. Prévoir quelques
+  testeurs de plus : le nombre ne doit pas descendre sous 12.

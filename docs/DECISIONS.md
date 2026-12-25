@@ -6,6 +6,20 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D46. Fiche Google Play : public dès 9 ans, boîte d'examen, éditeur « SamaClasse »
+*Bocar, 25/12/2026.*
+- **Public : 9-12, 13-15, 16-17, 18 ans et plus**, car la 6ème et la 5ème
+  sont en ligne. L'application suit donc le règlement Familles de Google.
+- **Examen par Google** : une vraie boîte `examen@samaclasse.app`, dont le mot
+  de passe est donné dans la Play Console (jamais dans le dépôt), avec un
+  enfant fictif et sans rôle de rédacteur.
+- **Empreinte d'adresse IP des signalements déclarée** (D38). Elle n'était
+  effacée qu'au signalement suivant ; une tâche planifiée (`pg_cron`,
+  migration `effacement_empreintes_signalements`) l'efface maintenant en une
+  heure au plus, comme le dit la page de confidentialité.
+- **Nom d'éditeur : « SamaClasse »**.
+Détail et liste de ce qui reste : `PLAY_STORE.md`.
+
 ### D45. Leçons rédigées à partir des sources : un complément au cahier
 *Bocar, 07/12/2026, après l'essai de trois leçons de 3ème (45, 46, 47).*
 **Le cahier fait toujours foi (D3)** : quand un cahier existe pour un

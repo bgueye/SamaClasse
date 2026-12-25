@@ -464,8 +464,8 @@ générales d'abord.
    techniques (F6, STEG, STIDD).
 5. Couleur de protège-cahier pour chaque nouvelle matière
    (`lib/core/theme/matieres.dart`).
-6. Public de moins de 13 ans (6ème, 5ème) : lié à la décision « tranches
-   d'âge » de la fiche Google Play (`PLAY_STORE.md`).
+6. ~~Public de moins de 13 ans (6ème, 5ème)~~ : tranché le 25/12/2026, la
+   fiche Google Play déclare les 9-12 ans (D46, `PLAY_STORE.md`).
 
 ---
 

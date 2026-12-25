@@ -138,7 +138,8 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 20 migrations, de `schema_programme_lecons` à `emplois_du_temps`
+- Base : 21 migrations, de `schema_programme_lecons` à
+  `effacement_empreintes_signalements` (tâche `pg_cron`, D46)
   (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
   la classe d'un chapitre se lit par son programme ; `chapitres.classe_id`
   retiré le 06/12/2026 ; D43 : `classes.filiere` et `classes.serie` ; D44 :

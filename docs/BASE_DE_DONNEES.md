@@ -314,7 +314,13 @@ Migration `signalements` (21/11/2026). Tout le monde signale, y compris un
 - `envois_signalements` : compteur par envoyeur, clé = empreinte SHA-256 de
   `compte:<uuid>` (session connectée ou anonyme) ou `ip:<adresse>` (sans
   session : `cf-connecting-ip`, sinon la première adresse de
-  `x-forwarded-for`, sinon `ip:inconnue` partagée). Effacé après une heure.
+  `x-forwarded-for`, sinon `ip:inconnue` partagée). Effacé en une heure au
+  plus par la tâche planifiée `effacer-empreintes-signalements` (`pg_cron`,
+  toutes les 5 minutes, lignes de plus de 55 minutes), en plus du ménage fait
+  à chaque envoi. `nettoyer-journal-cron` garde 7 jours du journal de
+  `pg_cron`. Le schéma `cron` est fermé à `anon` et `authenticated` : les
+  remarques « Anonymous Access Policies » du conseiller sur `cron.job` et
+  `cron.job_run_details` sont donc sans effet.
   Aucune règle (remarque « RLS sans règle » du conseiller, voulue).
 - `signaler_erreur(lecon, exercice, motif, precision)` (`security definer`,
   `anon` et `authenticated`) : leçon publiée seulement ; 5 envois par heure
