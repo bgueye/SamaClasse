@@ -124,7 +124,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 738/738, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 741/741, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`, `FauxStockageEmplois`).

@@ -23,7 +23,7 @@ class AppScope extends InheritedWidget {
     required this.signalement,
     required this.emploisDuTemps,
     this.choixImage = const ChoixImageSysteme(),
-    this.creerMoteurVocal = MoteurFlutterTts.new,
+    this.creerMoteurVocal = creerMoteurVocalSysteme,
     this.partage = const PartageSysteme(),
     this.impression = const ImpressionSysteme(),
     this.installation = const SansInstallation(),

@@ -24,6 +24,9 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
   classe consultée puis les dernières téléchargées. Android et iOS inchangés.
 - **Aide « Installer SamaClasse »** (`/installer`), sur le web seulement :
   bouton si le navigateur le permet, sinon les gestes. Rien ne s'ouvre seul.
+- **Voix sur le web** : moteur maison (`moteur_vocal_web.dart`), car la version
+  web de `flutter_tts` ne reconnaît pas les voix de Chrome sur Android
+  (« fr_FR » au lieu de « fr-FR »). Android et iOS gardent `flutter_tts`.
 
 ### D47. Nouvel accueil : une pile de cahiers, une recherche
 *Bocar, 25/12/2026, sur maquette :
