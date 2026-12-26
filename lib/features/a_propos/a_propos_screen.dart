@@ -4,6 +4,7 @@ import '../../core/theme/couleurs.dart';
 import '../../core/theme/theme.dart';
 import '../../core/version.dart';
 import '../../core/widgets/composants.dart';
+import '../installation/installation_screen.dart';
 
 /// Page « À propos » (décision D18) : présentation, origine des leçons,
 /// données, version, licences et crédit. Texte relu et validé par Bocar le
@@ -83,6 +84,7 @@ class AProposScreen extends StatelessWidget {
                     const SizedBox(height: 4),
                     const Text('Version $versionApplication', style: Styles.secondaire),
                     const SizedBox(height: 8),
+                    const LienInstaller(alignement: Alignment.centerLeft),
                     TextButton(
                       // La page de Flutter liste les licences enregistrées dans
                       // main.dart (polices OFL) et celles des paquets utilisés.

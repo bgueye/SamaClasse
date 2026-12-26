@@ -155,6 +155,22 @@ class Instantane {
     );
   }
 
+  /// Copie réduite aux classes [ids] : les autres sont retirées, comme si
+  /// elles n'avaient jamais été téléchargées. La liste de toutes les classes
+  /// reste, et une leçon partagée (D42) reste tant qu'une de ses classes est
+  /// gardée. Sert quand la place manque sur l'appareil (D48).
+  Instantane seulementClasses(Set<int> ids) {
+    final chapitres = [for (final c in chapitresBruts) if (ids.contains(_entier(c['classe_id']))) c];
+    final idsChapitres = {for (final c in chapitres) _entier(c['id'])};
+    return Instantane(
+      classesBrutes: classesBrutes,
+      matieresBrutes: [for (final m in matieresBrutes) if (ids.contains(_entier(m['classe_id']))) m],
+      chapitresBruts: chapitres,
+      leconsBrutes: [for (final l in leconsBrutes) if (idsChapitres.contains(_entier(l['chapitre_id']))) l],
+      classesTelechargees: [for (final id in classesTelechargees) if (ids.contains(id)) id],
+    );
+  }
+
   // --- Lecture, comme les anciennes requêtes ---
 
   List<Classe> classes() => classesBrutes.map(Classe.fromJson).toList();

@@ -110,7 +110,77 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!--
+    « Installer SamaClasse » (D48) : le navigateur prévient une seule fois, dès
+    le chargement, qu'il peut installer. On retient l'événement pour le bouton
+    de l'application (lib/core/services/installation_web.dart).
+  -->
+  <script>
+    (function () {
+      var evenement = null;
+      var etat = window.samaClasseInstallation = {
+        directe: false,
+        installee: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+        installer: function () {
+          if (!evenement) return Promise.resolve(false);
+          var e = evenement;
+          evenement = null; // ne sert qu'une fois
+          etat.directe = false;
+          return e.prompt().then(function () { return e.userChoice; }).then(function (choix) {
+            dire();
+            return choix.outcome === 'accepted';
+          });
+        }
+      };
+      function dire() { window.dispatchEvent(new Event('samaclasse-installation')); }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault(); // pas de bandeau automatique
+        evenement = e;
+        etat.directe = true;
+        dire();
+      });
+      window.addEventListener('appinstalled', function () {
+        etat.installee = true;
+        etat.directe = false;
+        dire();
+      });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async=""></script>
+
+  <!--
+    Ouverture sans internet (D48) : enregistre notre service worker, sw.js,
+    écrit par tool/pwa/preparer_pwa.py après la construction. En
+    développement, le fichier n'existe pas : l'enregistrement échoue sans
+    conséquence.
+  -->
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var sw = navigator.serviceWorker;
+
+      // Une nouvelle version, téléchargée à une visite précédente, attend :
+      // on l'active maintenant, avant que l'élève ne commence, puis on
+      // recharge une seule fois. Jamais plus tard : pas de rechargement au
+      // milieu d'un exercice.
+      sw.getRegistration('/').then(function (e) {
+        if (!e || !e.waiting || !sw.controller) return;
+        sw.addEventListener('controllerchange', function () { location.reload(); }, { once: true });
+        e.waiting.postMessage('activer');
+      }).catch(function () {});
+
+      // Premier téléchargement une fois l'application affichée, pour ne pas la
+      // ralentir ; jamais si l'économiseur de données est actif.
+      var fait = false;
+      function enregistrer() {
+        if (fait) return;
+        fait = true;
+        if (navigator.connection && navigator.connection.saveData && !sw.controller) return;
+        sw.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {});
+      }
+      window.addEventListener('flutter-first-frame', function () { setTimeout(enregistrer, 3000); }, { once: true });
+    })();
+  </script>
 
 
 </body></html>

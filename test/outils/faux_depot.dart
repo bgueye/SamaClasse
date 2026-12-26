@@ -20,6 +20,7 @@ import 'package:samaclasse/app.dart';
 import 'package:samaclasse/core/app_scope.dart';
 import 'package:samaclasse/core/services/choix_image.dart';
 import 'package:samaclasse/core/services/impression.dart';
+import 'package:samaclasse/core/services/installation.dart';
 import 'package:samaclasse/core/services/moteur_vocal.dart';
 import 'package:samaclasse/core/services/partage.dart';
 import 'package:samaclasse/core/services/preferences.dart';
@@ -1111,6 +1112,23 @@ class FauxPartage extends Partage {
   Future<void> copier(String texte) async => copies.add(texte);
 }
 
+/// Installation sans navigateur (D48) : [directe] simule Chrome prêt à installer.
+class FausseInstallation extends Installation {
+  FausseInstallation(AppareilWeb appareil, {bool directe = false})
+      : etat = ValueNotifier(EtatInstallation(proposee: true, directe: directe, appareil: appareil));
+
+  @override
+  final ValueNotifier<EtatInstallation> etat;
+  int demandes = 0;
+
+  @override
+  Future<bool> installer() async {
+    demandes++;
+    etat.value = const EtatInstallation(); // installée : l'aide disparaît
+    return true;
+  }
+}
+
 /// Impression sans imprimante : fabrique le document (pour vérifier qu'il se
 /// construit) et garde son nom et sa taille.
 class FausseImpression extends Impression {
@@ -1149,6 +1167,7 @@ Future<void> lancerApp(
   MoteurVocal? moteurVocal,
   Partage? partage,
   Impression? impression,
+  Installation? installation,
   StockageEmplois? stockageEmplois,
   String chemin = '/',
   Size taille = tailleTelephone,
@@ -1187,6 +1206,7 @@ Future<void> lancerApp(
     creerMoteurVocal: () => moteurVocal ?? FauxMoteurVocal(),
     partage: partage ?? FauxPartage(),
     impression: impression ?? FausseImpression(),
+    installation: installation ?? const SansInstallation(),
     emploisDuTemps: EmploisDuTemps(compte: leCompte, stockage: stockageEmplois ?? FauxStockageEmplois()),
     child: SamaClasseApp(emplacementInitial: chemin),
   ));

@@ -196,6 +196,7 @@ web/confidentialite/, web/suppression-compte/
                                 pages fixes du site samaclasse.app (D29, D30), copiées dans
                                 build/web avec l'application ; style et police dans web/site/
 .github/workflows/site.yml      tests, puis publication sur Cloudflare Pages à chaque envoi sur main
+tool/pwa/                       service worker du site et script qui l'écrit après la construction (D48)
 supabase/migrations/            SQL du schéma, identique à la base
 config/supabase.json            URL + clé publishable (publique par nature)
 assets/fonts/                   polices embarquées (dont les polices de secours, D17) + licences OFL

@@ -13,6 +13,7 @@ import 'features/correction/correction_screen.dart';
 import 'features/correction/versions_screen.dart';
 import 'features/exercices/exercices_screen.dart';
 import 'features/lecon/lecon_screen.dart';
+import 'features/installation/installation_screen.dart';
 import 'features/liaison/lier_screen.dart';
 import 'features/matiere/matiere_screen.dart';
 import 'features/projection/projection_screen.dart';
@@ -36,6 +37,7 @@ import 'features/validation/validation_screen.dart';
 ///   /lecon/12/correction            texte de sa correction en cours (rédacteurs, D33)
 ///   /lecon/12/versions              ses versions publiées (rédacteurs, D33)
 ///   /a-propos                       présentation, version, licences
+///   /installer                      aide « Installer SamaClasse » (web, D48)
 ///   /compte                         espace parents : connexion, profils enfants
 ///   /lier                           téléphone d'un enfant : code du parent (D32)
 ///   /suivi                          suivi de mes enfants (parents connectés)
@@ -51,6 +53,7 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
           builder: (context, state) => const AccueilScreen(),
           routes: [
             GoRoute(path: 'a-propos', builder: (context, state) => const AProposScreen()),
+            GoRoute(path: 'installer', builder: (context, state) => const InstallationScreen()),
             GoRoute(
               path: 'recherche',
               builder: (context, state) =>

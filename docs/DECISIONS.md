@@ -6,6 +6,25 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D48. Site installable et utilisable sans internet (PWA)
+*Bocar, 26/12/2026, sur plan.*
+- **En plus du Play Store**, pas à sa place : pour l'iPhone et l'ordinateur.
+- **Service worker maison** (`tool/pwa/sw.js`), car celui de Flutter ne fait
+  plus que se désinstaller. `tool/pwa/preparer_pwa.py`, lancé après chaque
+  construction, y écrit la liste des fichiers et leur empreinte. Le site se
+  construit avec `--no-web-resources-cdn` : le moteur vient de samaclasse.app.
+- **Une version est gardée entière ou pas du tout** ; la nouvelle s'active au
+  début d'une ouverture, jamais pendant l'utilisation. Rien de Supabase dans
+  ce cache, sauf les 150 derniers schémas vus.
+- **Téléchargé pour tous les visiteurs**, après l'affichage, sauf si
+  l'économiseur de données est actif.
+- **Secours** : dans GitHub Actions, lancer « Site samaclasse.app » à la main
+  avec la case « secours ». L'envoi suivant sur `main` remet la version normale.
+- **Place limitée sur le web** (environ 5 Mo) : `CopieLocale` y garde la
+  classe consultée puis les dernières téléchargées. Android et iOS inchangés.
+- **Aide « Installer SamaClasse »** (`/installer`), sur le web seulement :
+  bouton si le navigateur le permet, sinon les gestes. Rien ne s'ouvre seul.
+
 ### D47. Nouvel accueil : une pile de cahiers, une recherche
 *Bocar, 25/12/2026, sur maquette :
 https://claude.ai/artifact/QxqwESJH8ZhakLFPDjqtid*

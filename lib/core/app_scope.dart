@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../data/data.dart';
 import 'services/choix_image.dart';
 import 'services/impression.dart';
+import 'services/installation.dart';
 import 'services/moteur_vocal.dart';
 import 'services/partage.dart';
 import 'services/preferences.dart';
@@ -25,6 +26,7 @@ class AppScope extends InheritedWidget {
     this.creerMoteurVocal = MoteurFlutterTts.new,
     this.partage = const PartageSysteme(),
     this.impression = const ImpressionSysteme(),
+    this.installation = const SansInstallation(),
     required super.child,
   });
 
@@ -67,6 +69,10 @@ class AppScope extends InheritedWidget {
   /// dans les tests.
   final Impression impression;
 
+  /// « Installer SamaClasse » (D48) : ne propose rien par défaut ; main.dart
+  /// passe la version du navigateur.
+  final Installation installation;
+
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
     assert(scope != null, 'AppScope introuvable au-dessus de ce widget.');
@@ -85,5 +91,6 @@ class AppScope extends InheritedWidget {
       choixImage != oldWidget.choixImage ||
       creerMoteurVocal != oldWidget.creerMoteurVocal ||
       partage != oldWidget.partage ||
-      impression != oldWidget.impression;
+      impression != oldWidget.impression ||
+      installation != oldWidget.installation;
 }

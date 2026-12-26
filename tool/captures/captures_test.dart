@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samaclasse/app.dart';
 import 'package:samaclasse/features/accueil/choix_classe.dart';
+import 'package:samaclasse/core/services/installation.dart';
 import 'package:samaclasse/core/services/preferences.dart';
 import 'package:samaclasse/core/theme/theme.dart';
 import 'package:samaclasse/data/data.dart';
@@ -203,6 +204,11 @@ void main() {
 
       await ouvrir('/a-propos');
       await _capturer(tester, 'tel${suffixe}_07_a_propos');
+      for (final appareil in AppareilWeb.values) {
+        await lancerApp(tester,
+            depot: FauxDepot(), chemin: '/installer', echelleTexte: echelle, installation: FausseInstallation(appareil));
+        await _capturer(tester, 'tel${suffixe}_07_installer_${appareil.name}');
+      }
 
       // Espace parents (phase 2) : connexion, puis profils enfants.
       await ouvrir('/compte');

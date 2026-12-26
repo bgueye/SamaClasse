@@ -16,7 +16,14 @@ name: Site samaclasse.app
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      # Secours (D48) : si l'ouverture sans internet bloque des élèves sur une
+      # mauvaise version, lancer à la main avec « secours » coché.
+      secours:
+        description: "Retirer le service worker des appareils (secours)"
+        type: boolean
+        default: false
 
 # Une seule publication à la fois ; une nouvelle annule celle en attente.
 concurrency:
@@ -45,7 +52,12 @@ jobs:
 
       # Les pages fixes (web/confidentialite, web/suppression-compte, web/site)
       # sont copiées telles quelles dans build/web avec l'application.
-      - run: flutter build web --release --dart-define-from-file=config/supabase.json
+      # --no-web-resources-cdn : le moteur d'affichage vient de samaclasse.app
+      # et non de Google, pour pouvoir être gardé sans internet (D48).
+      - run: flutter build web --release --no-web-resources-cdn --dart-define-from-file=config/supabase.json
+
+      # Écrit build/web/sw.js : liste des fichiers à garder et empreintes.
+      - run: python3 tool/pwa/preparer_pwa.py ${{ inputs.secours && '--secours' || '' }}
 
       # Cloudflare Pages renvoie lui-même les adresses inconnues (/lecon/12)
       # vers index.html : pas de fichier de redirection à écrire.

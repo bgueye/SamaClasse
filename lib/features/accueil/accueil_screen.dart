@@ -11,6 +11,7 @@ import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
 import '../emploi_du_temps/carte_aujourdhui.dart';
 import '../emploi_du_temps/outils_emploi.dart';
+import '../installation/installation_screen.dart';
 import 'cahiers.dart';
 import 'carte_reprise.dart';
 import 'choix_classe.dart';
@@ -300,6 +301,7 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
             cahiers,
           ],
           const SizedBox(height: 20),
+          const LienInstaller(),
           Center(
             child: TextButton.icon(
               onPressed: () => context.push('/a-propos'),

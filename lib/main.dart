@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/app_scope.dart';
 import 'core/config.dart';
+import 'core/services/installation.dart';
 import 'core/services/preferences.dart';
 import 'core/theme/couleurs.dart';
 import 'core/theme/theme.dart';
@@ -40,7 +41,7 @@ Future<void> main() async {
   final preferences = Preferences();
   final contenu = ContenuHorsLigne(
     source: TelechargementSupabase(Supabase.instance.client),
-    stockage: CopieLocale(),
+    stockage: CopieLocale(classePreferee: preferences.classeChoisie),
     // Classe consultée : son libellé s'affiche pour une leçon partagée (D42).
     classePreferee: preferences.classeChoisie,
   )..demarrer().ignore();
@@ -80,6 +81,8 @@ Future<void> main() async {
     // Emploi du temps des enfants (D44) : lu par le compte (règles RLS),
     // dernière version gardée sur l'appareil.
     emploisDuTemps: EmploisDuTemps(compte: compte, stockage: StockageEmploisLocal()),
+    // « Installer SamaClasse » (D48) : sur le web seulement.
+    installation: installationSysteme,
     child: const SamaClasseApp(),
   ));
 }

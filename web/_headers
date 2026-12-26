@@ -1,0 +1,8 @@
+# En-têtes Cloudflare Pages (D48). Ces fichiers changent à chaque version sans
+# changer de nom : le navigateur doit toujours demander s'ils sont à jour.
+/sw.js
+  Cache-Control: no-cache
+/flutter_bootstrap.js
+  Cache-Control: no-cache
+/main.dart.js
+  Cache-Control: no-cache
