@@ -22,6 +22,7 @@ class AppScope extends InheritedWidget {
     required this.redaction,
     required this.signalement,
     required this.emploisDuTemps,
+    required this.accesEnseignant,
     this.choixImage = const ChoixImageSysteme(),
     this.creerMoteurVocal = creerMoteurVocalSysteme,
     this.partage = const PartageSysteme(),
@@ -52,6 +53,9 @@ class AppScope extends InheritedWidget {
   /// Emplois du temps des enfants (D44), avec copie locale pour la
   /// consultation hors connexion.
   final EmploisDuTemps emploisDuTemps;
+
+  /// Code d'accès à l'espace enseignant (D50). Un faux dans les tests.
+  final AccesEnseignant accesEnseignant;
 
   /// Appareil photo et galerie, pour ajouter un schéma à une leçon
   /// (rédacteurs, phase 5). Remplacé par un faux dans les tests.
@@ -88,6 +92,7 @@ class AppScope extends InheritedWidget {
       redaction != oldWidget.redaction ||
       signalement != oldWidget.signalement ||
       emploisDuTemps != oldWidget.emploisDuTemps ||
+      accesEnseignant != oldWidget.accesEnseignant ||
       choixImage != oldWidget.choixImage ||
       creerMoteurVocal != oldWidget.creerMoteurVocal ||
       partage != oldWidget.partage ||

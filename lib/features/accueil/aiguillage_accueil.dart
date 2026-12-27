@@ -34,10 +34,16 @@ class _AiguillageAccueilState extends State<AiguillageAccueil> {
         // Lecture locale, quasi immédiate : évite de montrer un instant
         // l'accueil élève à un enseignant.
         if (lecture.connectionState != ConnectionState.done) return const Scaffold(body: Chargement());
-        return ValueListenableBuilder(
-          valueListenable: AppScope.of(context).preferences.enseignant,
-          builder: (context, profil, _) =>
-              profil != null && profil.actif ? AccueilEnseignant(profil: profil) : const AccueilScreen(),
+        final scope = AppScope.of(context);
+        return ListenableBuilder(
+          listenable: Listenable.merge([scope.preferences.enseignant, scope.compte]),
+          builder: (context, _) {
+            final profil = scope.preferences.enseignant.value;
+            // Téléphone d'enfant lié : toujours l'accueil élève (D50).
+            return profil != null && profil.actif && !scope.compte.estAnonyme
+                ? AccueilEnseignant(profil: profil)
+                : const AccueilScreen();
+          },
         );
       },
     );

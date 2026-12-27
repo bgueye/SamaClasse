@@ -6,6 +6,20 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D50. Espace enseignant fermé aux élèves par un code
+*Bocar, 27/12/2026 : « il ne faudra pas qu'un élève puisse y cliquer ».*
+- **Aucun bouton chez l'élève** : l'entrée est dans « À propos », « Espace
+  enseignant ». Rien du tout sur un téléphone d'enfant lié (D32).
+- **Code donné par SamaClasse**, demandé une fois par appareil, avec internet.
+  Vérifié par la base (`verifier_code_enseignant`, 10 essais ratés par heure
+  et par adresse IP) : il n'est ni dans l'application, ni dans le dépôt.
+- **Changer le code** : `select public.changer_code_enseignant();` dans
+  l'éditeur SQL de Supabase. Les enseignants déjà inscrits gardent leur accès.
+- **Profil créé avant le code** : ignoré, puis retrouvé avec son avancement
+  une fois le code saisi. Supprimer le profil retire aussi l'accès.
+- **Limite acceptée** : un enseignant peut donner le code à un élève. Des
+  comptes validés un par un viendraient avec l'étape 2 (devoirs).
+
 ### D49. Profil enseignant, sans compte
 *Bocar, 27/12/2026, sur maquette :
 https://claude.ai/artifact/Wt72mv87urMMnqKhDkQJX7*

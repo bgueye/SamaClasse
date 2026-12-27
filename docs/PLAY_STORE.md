@@ -250,7 +250,7 @@ Aucune n'est vendue ni utilisée pour de la publicité.
 | Activité dans l'appli › Autre contenu généré par l'utilisateur | emploi du temps d'un enfant saisi par le parent : jour, heures, matière, note courte (D44) ; ni photo, ni école, ni professeur | Fonctionnalités de l'appli | Oui |
 | Photos et vidéos › Photos | schémas photographiés par les rédacteurs (comptes attribués à la main) | Fonctionnalités de l'appli | Oui |
 | Identifiants de l'appareil ou autres › Autres ID | identifiant technique anonyme d'un téléphone d'enfant lié ; type d'appareil (« Android ») | Fonctionnalités de l'appli | Oui |
-| Identifiants de l'appareil ou autres › Autres ID | empreinte de l'adresse IP d'un signalement, effacée après une heure (décision 3) | Prévention de la fraude, sécurité et conformité | Oui |
+| Identifiants de l'appareil ou autres › Autres ID | empreinte de l'adresse IP d'un signalement ou d'un code enseignant refusé (D50), effacée après une heure (décision 3) | Prévention de la fraude, sécurité et conformité | Oui |
 
 **Non collectées** : position, contacts, messages, agenda, fichiers,
 audio (la lecture vocale se fait sur le téléphone), santé, finances,

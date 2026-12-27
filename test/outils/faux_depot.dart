@@ -220,7 +220,17 @@ class FauxStockage implements StockageCopie {
 /// Préférences en mémoire (le vrai stockage demande une plateforme).
 class FaussesPreferences implements Preferences {
   FaussesPreferences({this.classe, this.derniere, this.enfant, ProfilEnseignant? profil})
-      : enseignant = ValueNotifier(profil);
+      : enseignant = ValueNotifier(profil),
+        acces = profil != null;
+
+  /// Le code enseignant a été accepté (D50).
+  bool acces;
+
+  @override
+  Future<bool> aAccesEnseignant() async => acces;
+
+  @override
+  Future<void> accorderAccesEnseignant() async => acces = true;
 
   @override
   final ValueNotifier<ProfilEnseignant?> enseignant;
@@ -240,6 +250,7 @@ class FaussesPreferences implements Preferences {
   @override
   Future<bool> enregistrerEnseignant(ProfilEnseignant? profil) async {
     enseignant.value = profil;
+    if (profil == null) acces = false;
     return stockageEnseignant;
   }
 
@@ -1098,6 +1109,20 @@ class FauxMoteurVocal implements MoteurVocal {
 /// simuler une coupure ([enPanne]), la limite d'envois de la base
 /// ([limite], refus P0001 au-delà) ou faire attendre l'envoi ([attente],
 /// pour voir l'état « envoi en cours »).
+/// Le bon code est `ABCD2345`.
+class FauxAccesEnseignant implements AccesEnseignant {
+  final essais = <String>[];
+  Object? erreur;
+
+  @override
+  Future<bool> verifier(String code) async {
+    essais.add(code);
+    final e = erreur;
+    if (e != null) throw e;
+    return code == 'ABCD2345';
+  }
+}
+
 class FauxSignalement implements EnvoiSignalement {
   final recus = <({int leconId, int? exerciceId, MotifSignalement motif, String? precision})>[];
   bool enPanne = false;
@@ -1194,6 +1219,7 @@ Future<void> lancerApp(
   Impression? impression,
   Installation? installation,
   StockageEmplois? stockageEmplois,
+  AccesEnseignant? accesEnseignant,
   String chemin = '/',
   Size taille = tailleTelephone,
   double echelleTexte = 1,
@@ -1226,6 +1252,7 @@ Future<void> lancerApp(
     suivi: suivi,
     redaction: redaction ?? FausseRedaction(),
     signalement: signalement ?? FauxSignalement(),
+    accesEnseignant: accesEnseignant ?? FauxAccesEnseignant(),
     choixImage: choixImage ?? FauxChoixImage(),
     // Toujours un faux : flutter_tts n'a pas de canal natif dans les tests.
     creerMoteurVocal: () => moteurVocal ?? FauxMoteurVocal(),

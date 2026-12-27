@@ -1,6 +1,8 @@
 // Logique du profil enseignant (D49) : prochaine leçon, comptes, libellés,
 // aller-retour JSON, et enregistrement dans les vraies préférences.
 
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samaclasse/core/services/preferences.dart';
 import 'package:samaclasse/data/data.dart';
@@ -93,7 +95,9 @@ void main() {
   test('préférences : le profil est retrouvé au lancement suivant, puis effacé', () async {
     final memoire = _Memoire();
     expect(await Preferences(memoire).chargerEnseignant(), isNull);
-    expect(await Preferences(memoire).enregistrerEnseignant(_profil), isTrue);
+    final premier = Preferences(memoire);
+    await premier.accorderAccesEnseignant();
+    expect(await premier.enregistrerEnseignant(_profil), isTrue);
 
     final relu = Preferences(memoire);
     final profil = await relu.chargerEnseignant();
@@ -102,10 +106,30 @@ void main() {
 
     await relu.enregistrerEnseignant(null);
     expect(await Preferences(memoire).chargerEnseignant(), isNull);
+    expect(await Preferences(memoire).aAccesEnseignant(), isFalse);
+  });
+
+  test('préférences : sans code accepté, un ancien profil est ignoré, puis retrouvé avec le code', () async {
+    final memoire = _Memoire()..valeurs['profil_enseignant'] = jsonEncode(_profil.toJson());
+    final preferences = Preferences(memoire);
+    expect(await preferences.chargerEnseignant(), isNull);
+    expect(preferences.modeEnseignant, isFalse);
+    expect(await preferences.aAccesEnseignant(), isFalse);
+    await preferences.accorderAccesEnseignant();
+    expect(preferences.enseignant.value!.classes.first.faites, hasLength(1));
+    expect((await Preferences(memoire).chargerEnseignant())!.classes, hasLength(2));
+  });
+
+  test('code : tirets, espaces et minuscules acceptés', () {
+    expect(nettoyerCodeEnseignant(' abcd-2345 '), 'ABCD2345');
+    expect(codeEnseignantComplet('ABCD234'), isFalse);
+    expect(codeEnseignantComplet('ABCD2345'), isTrue);
   });
 
   test('préférences : profil illisible ignoré, écriture refusée signalée', () async {
-    final memoire = _Memoire()..valeurs['profil_enseignant'] = '{"classes": 3}';
+    final memoire = _Memoire()
+      ..valeurs['acces_enseignant'] = 1
+      ..valeurs['profil_enseignant'] = '{"classes": 3}';
     final preferences = Preferences(memoire);
     expect(await preferences.chargerEnseignant(), isNull);
     memoire.refusees.add('profil_enseignant');

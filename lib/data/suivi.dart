@@ -330,7 +330,8 @@ class SuiviResultats {
     if (!_sessionPourEnvoyer) return null;
     // Un enseignant prépare son cours : ce n'est pas le travail de l'enfant
     // dont le profil est sur ce téléphone (D49).
-    if ((await preferences.chargerEnseignant())?.actif ?? false) return null;
+    // Un téléphone d'enfant lié note toujours : il n'a pas d'espace enseignant.
+    if (!compte.estAnonyme && ((await preferences.chargerEnseignant())?.actif ?? false)) return null;
     return (await preferences.enfantActif())?.id;
   }
 

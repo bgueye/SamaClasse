@@ -88,6 +88,7 @@ lib/
                                 retirer_schema (phase 5, D31)
     suivi.dart                  SuiviResultats : lectures et résultats de l'enfant de ce
                                 téléphone, file d'attente locale, envoi au retour du réseau (D24)
+    acces_enseignant.dart       AccesEnseignant : code vérifié par la base (D50)
     enseignant.dart             ProfilEnseignant, ClasseEnseignee, prochainChapitre()…
                                 (gardé sur l'appareil seulement, D49)
     liaison.dart                téléphones d'enfants liés par un code (D32) : CodeLiaison,
@@ -103,6 +104,7 @@ lib/
     enseignant/programme_enseignant.dart  programme à cocher : liste ou tableau
     enseignant/programme_screen.dart      `/enseignant/programme?matiere=&classe=`
     enseignant/reglages_screen.dart       « Qu'enseignez-vous ? »
+    enseignant/demande_code.dart          code d'accès, avant les réglages (D50)
     enseignant/outils_enseignant.dart     ChargeurChapitres, cocherChapitre(), ActionsChapitre
     accueil/accueil_screen.dart       recherche, reprise, prochain cours, cahiers (D47),
                                       boutons « Espace parents » et « À propos »

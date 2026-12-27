@@ -4,10 +4,13 @@
 // Jeu enregistré : 4ème (1) et Seconde L (2) ; sciences physiques (2) en 4ème
 // a 12 chapitres, dont le premier a une leçon (id 1) ; histoire (5) en a 21.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samaclasse/core/services/preferences.dart';
 import 'package:samaclasse/data/data.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../outils/faux_depot.dart';
 
@@ -26,6 +29,12 @@ ProfilEnseignant _profil({bool actif = true, Map<int, DateTime> faites = const {
 
 const _grand = Size(390, 2600);
 
+/// Téléphone d'enfant lié à un parent : session anonyme (D32).
+class _FauxCompteLie extends FauxCompte {
+  @override
+  bool get estAnonyme => true;
+}
+
 Future<void> _toucher(WidgetTester tester, Finder f) async {
   await tester.ensureVisible(f);
   await tester.pumpAndSettle();
@@ -34,11 +43,69 @@ Future<void> _toucher(WidgetTester tester, Finder f) async {
 }
 
 void main() {
-  testWidgets('première ouverture : classe, nom, matière, puis « Mes classes »', (tester) async {
+  testWidgets('un élève ne voit aucun bouton enseignant', (tester) async {
+    for (final preferences in [FaussesPreferences(), FaussesPreferences(classe: 1)]) {
+      await lancerApp(tester, depot: FauxDepot(), preferences: preferences, taille: _grand);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('nseignant'), findsNothing);
+      expect(find.text('Mes classes'), findsNothing);
+      expect(find.text('À propos de SamaClasse'), findsOneWidget);
+    }
+  });
+
+  testWidgets('code : incomplet, faux, trop d’essais, sans réseau ; rien ne s’ouvre', (tester) async {
+    final acces = FauxAccesEnseignant();
+    final preferences = FaussesPreferences(classe: 1);
+    await lancerApp(tester,
+        depot: FauxDepot(), preferences: preferences, accesEnseignant: acces, chemin: '/enseignant/reglages');
+    await tester.pumpAndSettle();
+    expect(find.text('Ajouter une classe'), findsNothing);
+    Future<void> essayer(String code) async {
+      await tester.enterText(find.byType(TextField), code);
+      await _toucher(tester, find.text('Valider le code'));
+    }
+
+    await essayer('ABC');
+    expect(find.text('Le code a 8 lettres et chiffres.'), findsOneWidget);
+    expect(acces.essais, isEmpty, reason: 'un code incomplet ne coûte pas d’essai');
+    await essayer('ZZZZ-9999');
+    expect(find.textContaining('Ce code n’est pas le bon'), findsOneWidget);
+    acces.erreur = const PostgrestException(message: 'x', code: 'P0001');
+    await essayer('ZZZZ-9999');
+    expect(find.text('Trop d’essais. Réessayez dans une heure.'), findsOneWidget);
+    acces.erreur = const SocketException('test');
+    await essayer('ABCD-2345');
+    expect(find.textContaining('Pas de connexion internet'), findsOneWidget);
+    expect(preferences.acces, isFalse);
+    expect(find.text('Ajouter une classe'), findsNothing);
+  });
+
+  testWidgets('téléphone d’enfant lié : ni lien, ni code, ni « Mes classes »', (tester) async {
+    for (final chemin in ['/', '/a-propos', '/enseignant/reglages']) {
+      await lancerApp(
+        tester,
+        depot: FauxDepot(),
+        preferences: FaussesPreferences(classe: 1, profil: _profil()),
+        compte: _FauxCompteLie(),
+        chemin: chemin,
+        taille: _grand,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Mes classes'), findsNothing);
+      expect(find.text('Espace enseignant'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+    }
+    expect(find.text('Réservé aux enseignants'), findsOneWidget);
+  });
+
+  testWidgets('première ouverture : À propos, code, classe, matière, puis « Mes classes »', (tester) async {
     final preferences = FaussesPreferences();
     await lancerApp(tester, depot: FauxDepot(), preferences: preferences);
     await tester.pumpAndSettle();
-    await _toucher(tester, find.text('Je suis enseignant'));
+    await _toucher(tester, find.text('À propos de SamaClasse'));
+    await _toucher(tester, find.text('Espace enseignant'));
+    await tester.enterText(find.byType(TextField), 'abcd-2345');
+    await _toucher(tester, find.text('Valider le code'));
     expect(find.text('Vos matières'), findsNothing, reason: 'd’abord une classe');
 
     await _toucher(tester, find.text('Ajouter une classe'));
@@ -229,7 +296,6 @@ void main() {
     await tester.pumpAndSettle();
     await _toucher(tester, find.text('Voir l’application comme un élève'));
     expect(find.text('Tes cahiers'), findsOneWidget);
-    expect(find.text('Je suis enseignant'), findsNothing);
     await tester.tap(find.text('Mes classes'));
     await tester.pumpAndSettle();
     expect(find.text('1 faite sur 12'), findsOneWidget);

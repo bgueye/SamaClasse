@@ -16,7 +16,9 @@ import '../../core/widgets/etats.dart';
 import '../../data/data.dart';
 import '../accueil/choix_classe.dart';
 import '../accueil/outils_accueil.dart' show ordonnerMatieres;
+import 'demande_code.dart';
 
+/// Le code d'abord (D50), même en ouvrant directement l'adresse.
 class ReglagesEnseignantScreen extends StatefulWidget {
   const ReglagesEnseignantScreen({super.key});
 
@@ -25,6 +27,42 @@ class ReglagesEnseignantScreen extends StatefulWidget {
 }
 
 class _ReglagesEnseignantScreenState extends State<ReglagesEnseignantScreen> {
+  Future<bool>? _acces;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _acces ??= AppScope.of(context).preferences.aAccesEnseignant();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    return FutureBuilder<bool>(
+      future: _acces,
+      builder: (context, acces) {
+        if (acces.connectionState != ConnectionState.done) return const Scaffold(body: Chargement());
+        if (acces.data == true && !scope.compte.estAnonyme) return const _Reglages();
+        return Scaffold(
+          body: SafeArea(
+            child: DemandeCodeEnseignant(
+              onAccorde: () => setState(() { _acces = scope.preferences.aAccesEnseignant(); }),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Reglages extends StatefulWidget {
+  const _Reglages();
+
+  @override
+  State<_Reglages> createState() => _ReglagesState();
+}
+
+class _ReglagesState extends State<_Reglages> {
   late AppScope _scope;
   Future<List<Classe>>? _classes;
 
@@ -144,7 +182,7 @@ class _ReglagesEnseignantScreenState extends State<ReglagesEnseignantScreen> {
   Future<void> _supprimer() async {
     if (!await _confirmer(
       'Supprimer le profil enseignant ?',
-      'Vos classes et toutes les leçons cochées seront effacées de cet appareil.',
+      'Vos classes et toutes les leçons cochées seront effacées de cet appareil. Il faudra à nouveau le code pour revenir.',
       'Supprimer',
     )) {
       return;

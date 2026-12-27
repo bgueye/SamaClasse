@@ -658,6 +658,9 @@ void main() {
       await _capturer(tester, '${nom}_61_programme');
       await ouvrir('/enseignant/reglages');
       await _capturer(tester, '${nom}_62_reglages');
+      await lancerApp(tester,
+          depot: FauxDepot(), chemin: '/enseignant/reglages', taille: taille, echelleTexte: echelle);
+      await _capturer(tester, '${nom}_63_code_enseignant');
     });
   }
 

@@ -121,14 +121,16 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
 - **Profil enseignant** (D49) fait côté code le 27/12/2026 : sans compte,
   « Mes classes » à la place de l'accueil, programme à cocher par classe
   (`lib/features/enseignant/`, `Preferences.enseignant`), rien d'envoyé.
-  Reste : essai sur le téléphone.
+  Essayé sur le téléphone : bon. **Fermé aux élèves par un code** (D50, codé
+  le 27/12/2026, migration `code_acces_enseignant` appliquée) : code créé et
+  changé par Bocar dans l'éditeur SQL, `select public.changer_code_enseignant();`.
 - **Idées D35, à reprendre** : révision du BFEM. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées
   pour élèves, parents et enseignants (D35) ».
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 771/771, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 776/776, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`, `FauxStockageEmplois`).
@@ -151,8 +153,8 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   texte corrigé dans `corrections_lecons` (la correction ouverte de la
   leçon), **jamais directement dans `lecons`** ; c'est un validateur qui le
   met en ligne depuis l'application. Procédure : `docs/CONTENU.md`.
-- Base : 21 migrations, de `schema_programme_lecons` à
-  `effacement_empreintes_signalements` (tâche `pg_cron`, D46)
+- Base : 22 migrations, de `schema_programme_lecons` à
+  `code_acces_enseignant` (D50)
   (D42 : `programmes`, `classes_programmes`, `chapitres.programme_id` ;
   la classe d'un chapitre se lit par son programme ; `chapitres.classe_id`
   retiré le 06/12/2026 ; D43 : `classes.filiere` et `classes.serie` ; D44 :
@@ -160,9 +162,9 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   `security invoker`).
   Bocar est rédacteur et validateur. Conseiller de sécurité, attendu : les
   fonctions `security definer` appelables par `authenticated` (contrôles
-  faits dans les fonctions), `signaler_erreur` appelable par `anon`
-  (voulu, D38), « RLS sans règle » sur `codes_liaison`, `essais_liaison`
-  et `envois_signalements` (voulu), « Anonymous Access Policies »
+  faits dans les fonctions), `signaler_erreur` et `verifier_code_enseignant`
+  appelables par `anon` (voulu, D38, D50), « RLS sans règle » sur `codes_liaison`, `essais_liaison`,
+  `envois_signalements`, `code_enseignant` et `essais_enseignant` (voulu), « Anonymous Access Policies »
   (sessions anonymes activées ; règles vérifiées, voir
   `docs/BASE_DE_DONNEES.md`).
 - Dépôt distant : `origin` = https://github.com/bgueye/SamaClasse (branche

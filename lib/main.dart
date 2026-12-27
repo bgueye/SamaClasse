@@ -81,6 +81,8 @@ Future<void> main() async {
     // Emploi du temps des enfants (D44) : lu par le compte (règles RLS),
     // dernière version gardée sur l'appareil.
     emploisDuTemps: EmploisDuTemps(compte: compte, stockage: StockageEmploisLocal()),
+    // Code d'accès à l'espace enseignant (D50) : vérifié par la base.
+    accesEnseignant: AccesEnseignantSupabase(Supabase.instance.client),
     // « Installer SamaClasse » (D48) : sur le web seulement.
     installation: installationSysteme,
     child: const SamaClasseApp(),

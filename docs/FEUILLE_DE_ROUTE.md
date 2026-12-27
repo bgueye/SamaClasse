@@ -325,7 +325,8 @@ téléphone sauf mention :
 4. **Révision du BFEM** (maquette `Revision`) : utile quand une classe sera
    plus complète.
 5. ~~**Programme d'une matière**~~ : fait côté code le 27/12/2026 avec le
-   profil enseignant (D49). Reste : essai sur le téléphone. Étape 2, plus
+   profil enseignant (D49), essayé sur le téléphone, puis fermé aux
+   élèves par un code (D50). Étape 2, plus
    tard : classes d'élèves et devoirs (comptes enseignants, accord des
    parents).
 

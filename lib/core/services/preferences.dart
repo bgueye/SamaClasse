@@ -83,6 +83,7 @@ class Preferences {
   static const _cleEnfantActif = 'enfant_actif';
   static const _cleLeconsLues = 'lecons_lues';
   static const _cleEnseignant = 'profil_enseignant';
+  static const _cleAccesEnseignant = 'acces_enseignant';
 
   /// Les préférences ne doivent jamais bloquer l'application : en cas
   /// d'erreur du stockage, on fait comme s'il était vide.
@@ -164,7 +165,39 @@ class Preferences {
     return enseignant.value;
   }
 
+  bool _accesEnseignant = false;
+
+  /// Vrai si le code enseignant a déjà été accepté sur cet appareil (D50).
+  Future<bool> aAccesEnseignant() async {
+    await chargerEnseignant();
+    return _accesEnseignant;
+  }
+
+  /// Le code vient d'être accepté. Un profil créé avant l'arrivée du code, et
+  /// ignoré depuis, est alors retrouvé avec son avancement.
+  Future<void> accorderAccesEnseignant() async {
+    await chargerEnseignant();
+    _accesEnseignant = true;
+    try {
+      await _stockage.setInt(_cleAccesEnseignant, 1);
+    } catch (_) {
+      // Le code sera redemandé au prochain lancement.
+    }
+    await _lireProfilEnseignant();
+  }
+
+  /// Sans code accepté, tout se passe comme s'il n'y avait pas de profil :
+  /// aucun écran n'a donc à le vérifier de son côté.
   Future<ProfilEnseignant?> _lireEnseignant() async {
+    try {
+      _accesEnseignant = await _stockage.getInt(_cleAccesEnseignant) == 1;
+    } catch (_) {
+      // Stockage en panne : comme sans accès.
+    }
+    return _accesEnseignant ? _lireProfilEnseignant() : null;
+  }
+
+  Future<ProfilEnseignant?> _lireProfilEnseignant() async {
     try {
       final texte = await _stockage.getString(_cleEnseignant);
       if (texte != null) _enseignant.value = ProfilEnseignant.fromJson(jsonDecode(texte) as Map<String, dynamic>);
@@ -182,7 +215,10 @@ class Preferences {
     _enseignant.value = profil;
     try {
       if (profil == null) {
+        // L'accès aussi : le téléphone peut passer à un élève.
+        _accesEnseignant = false;
         await _stockage.remove(_cleEnseignant);
+        await _stockage.remove(_cleAccesEnseignant);
       } else {
         await _stockage.setString(_cleEnseignant, jsonEncode(profil.toJson()));
       }

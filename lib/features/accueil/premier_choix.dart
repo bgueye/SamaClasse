@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/couleurs.dart';
-import '../../core/theme/theme.dart';
 import '../../data/data.dart';
 import 'choix_classe.dart';
 
@@ -35,14 +34,17 @@ class PremierChoixClasse extends StatelessWidget {
     super.key,
     required this.classes,
     required this.onChoisir,
-    required this.onEnseignant,
     required this.onParent,
+    required this.onAPropos,
   });
 
   final List<Classe> classes;
   final ValueChanged<int> onChoisir;
-  final VoidCallback onEnseignant;
   final VoidCallback onParent;
+
+  /// « À propos » mène aussi à l'espace enseignant, sans le proposer ici à
+  /// un élève (D50).
+  final VoidCallback onAPropos;
 
   @override
   Widget build(BuildContext context) {
@@ -98,9 +100,8 @@ class PremierChoixClasse extends StatelessWidget {
           const SizedBox(height: 24),
           const Divider(),
           const SizedBox(height: 14),
-          const Text('Vous n’êtes pas élève\u00A0?', style: Styles.sectionTitre),
-          _LienProfil(icone: Icons.menu_book_rounded, libelle: 'Je suis enseignant', onTap: onEnseignant),
           _LienProfil(icone: Icons.person_outline_rounded, libelle: 'Je suis un parent', onTap: onParent),
+          _LienProfil(icone: Icons.info_outline_rounded, libelle: 'À propos de SamaClasse', onTap: onAPropos),
         ],
       ),
     );
@@ -140,7 +141,7 @@ class PremierChoixClasse extends StatelessWidget {
   }
 }
 
-/// Ligne « Je suis enseignant », « Je suis un parent ».
+/// Ligne « Je suis un parent », « À propos ».
 class _LienProfil extends StatelessWidget {
   const _LienProfil({required this.icone, required this.libelle, required this.onTap});
 

@@ -329,6 +329,18 @@ Migration `signalements` (21/11/2026). Tout le monde signale, y compris un
 - `traiter_signalement(id, etat)` (`security definer`) : rédacteur
   seulement ; `nouveau` remet à traiter (efface `traite_le`, `traite_par`).
 
+**Code de l'espace enseignant** (D50, migration `code_acces_enseignant`) :
+- `code_enseignant` : une seule ligne, empreinte bcrypt du code en cours.
+- `essais_enseignant` : codes refusés, clé = empreinte SHA-256 de
+  `ip:<adresse>`. Effacé en une heure au plus par la tâche planifiée
+  `effacer-essais-enseignant`.
+  Aucune règle sur ces deux tables, et aucun droit pour l'application.
+- `verifier_code_enseignant(code)` (`security definer`, `anon` et
+  `authenticated`) : vrai ou faux ; P0001 après 10 essais ratés dans l'heure ;
+  P0002 tant qu'aucun code n'est créé ; 42501 pour une session anonyme.
+- `changer_code_enseignant()` : crée ou remplace le code et le renvoie une
+  seule fois. Propriétaire de la base seulement (éditeur SQL).
+
 Tests du 21/11/2026 (leçon fictive annulée) : `anon` signale une leçon et
 un exercice ; exercice d'une autre leçon, leçon brouillon, motif inconnu,
 501 caractères refusés ; 6e envoi de la même adresse refusé, une autre

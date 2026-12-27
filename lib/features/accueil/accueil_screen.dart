@@ -163,15 +163,11 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
     await _chargerLues();
   }
 
-  /// « Mes classes » si le profil enseignant existe déjà (D49), sinon ses
-  /// réglages. L'aiguillage de l'accueil fait le reste.
+  /// Retour de l'enseignant à « Mes classes » (D49). L'aiguillage de
+  /// l'accueil fait le reste.
   void _ouvrirEnseignant() {
     final profil = _scope.preferences.enseignant.value;
-    if (profil == null) {
-      context.push('/enseignant/reglages');
-    } else {
-      _scope.preferences.enregistrerEnseignant(profil.copyWith(actif: true)).ignore();
-    }
+    if (profil != null) _scope.preferences.enregistrerEnseignant(profil.copyWith(actif: true)).ignore();
   }
 
   void _choisirClasse(int id) {
@@ -240,8 +236,8 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
                 child: PremierChoixClasse(
                   classes: classes,
                   onChoisir: _choisirClasse,
-                  onEnseignant: _ouvrirEnseignant,
                   onParent: _ouvrirCompte,
+                  onAPropos: () => context.push('/a-propos'),
                 ),
               );
             }
@@ -265,7 +261,9 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
 
   Widget _contenu(List<Classe> classes, Classe classe, double largeur) {
     const ecart = SizedBox(height: 20);
-    final enseignant = _scope.preferences.enseignant.value != null;
+    // Rien n'invite un élève à l'espace enseignant (D50) : ce lien n'existe
+    // que si le code a déjà été accepté ici.
+    final enseignant = _scope.preferences.enseignant.value != null && !_scope.compte.estAnonyme;
     final suite = [
       if (_derniere != null)
         CarteReprise(
@@ -330,14 +328,6 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
           ],
           const SizedBox(height: 20),
           const LienInstaller(),
-          if (!enseignant)
-            Center(
-              child: TextButton.icon(
-                onPressed: _ouvrirEnseignant,
-                icon: const Icon(Icons.menu_book_rounded, size: 20),
-                label: const Text('Je suis enseignant'),
-              ),
-            ),
           Center(
             child: TextButton.icon(
               onPressed: () => context.push('/a-propos'),

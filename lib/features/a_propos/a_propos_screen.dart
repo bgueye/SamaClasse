@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/app_scope.dart';
 import '../../core/theme/couleurs.dart';
 import '../../core/theme/theme.dart';
 import '../../core/version.dart';
@@ -13,6 +15,15 @@ import '../installation/installation_screen.dart';
 /// Page fixe, sans chargement : pas d'état d'attente ni d'erreur à gérer.
 class AProposScreen extends StatelessWidget {
   const AProposScreen({super.key});
+
+  /// Le code, puis les réglages ; ou directement « Mes classes » (D50).
+  Future<void> _ouvrirEspaceEnseignant(BuildContext context) async {
+    final preferences = AppScope.of(context).preferences;
+    final profil = await preferences.chargerEnseignant();
+    if (profil != null) await preferences.enregistrerEnseignant(profil.copyWith(actif: true));
+    if (!context.mounted) return;
+    profil == null ? context.push('/enseignant/reglages') : context.go('/');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +96,13 @@ class AProposScreen extends StatelessWidget {
                     const Text('Version $versionApplication', style: Styles.secondaire),
                     const SizedBox(height: 8),
                     const LienInstaller(alignement: Alignment.centerLeft),
+                    // Absent du téléphone d'un enfant lié à un parent.
+                    if (!AppScope.of(context).compte.estAnonyme)
+                      TextButton(
+                        onPressed: () => _ouvrirEspaceEnseignant(context),
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+                        child: const Text('Espace enseignant'),
+                      ),
                     TextButton(
                       // La page de Flutter liste les licences enregistrées dans
                       // main.dart (polices OFL) et celles des paquets utilisés.
