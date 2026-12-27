@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/couleurs.dart';
+import '../../core/theme/theme.dart';
 import '../../data/data.dart';
 import 'choix_classe.dart';
 
@@ -30,10 +31,17 @@ List<Classe> classesDirectes(GroupeCycle groupe) {
 }
 
 class PremierChoixClasse extends StatelessWidget {
-  const PremierChoixClasse({super.key, required this.classes, required this.onChoisir, required this.onParent});
+  const PremierChoixClasse({
+    super.key,
+    required this.classes,
+    required this.onChoisir,
+    required this.onEnseignant,
+    required this.onParent,
+  });
 
   final List<Classe> classes;
   final ValueChanged<int> onChoisir;
+  final VoidCallback onEnseignant;
   final VoidCallback onParent;
 
   @override
@@ -88,11 +96,11 @@ class PremierChoixClasse extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 24),
-          TextButton.icon(
-            onPressed: onParent,
-            icon: const Icon(Icons.person_outline_rounded),
-            label: const Text('Je suis un parent'),
-          ),
+          const Divider(),
+          const SizedBox(height: 14),
+          const Text('Vous n’êtes pas élève\u00A0?', style: Styles.sectionTitre),
+          _LienProfil(icone: Icons.menu_book_rounded, libelle: 'Je suis enseignant', onTap: onEnseignant),
+          _LienProfil(icone: Icons.person_outline_rounded, libelle: 'Je suis un parent', onTap: onParent),
         ],
       ),
     );
@@ -128,6 +136,31 @@ class PremierChoixClasse extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Ligne « Je suis enseignant », « Je suis un parent ».
+class _LienProfil extends StatelessWidget {
+  const _LienProfil({required this.icone, required this.libelle, required this.onTap});
+
+  final IconData icone;
+  final String libelle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(minimumSize: const Size(64, 52), padding: EdgeInsets.zero),
+      child: Row(
+        children: [
+          Icon(icone),
+          const SizedBox(width: 12),
+          Expanded(child: Text(libelle)),
+          const Icon(Icons.chevron_right_rounded),
+        ],
+      ),
     );
   }
 }

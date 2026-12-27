@@ -163,6 +163,17 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
     await _chargerLues();
   }
 
+  /// « Mes classes » si le profil enseignant existe déjà (D49), sinon ses
+  /// réglages. L'aiguillage de l'accueil fait le reste.
+  void _ouvrirEnseignant() {
+    final profil = _scope.preferences.enseignant.value;
+    if (profil == null) {
+      context.push('/enseignant/reglages');
+    } else {
+      _scope.preferences.enregistrerEnseignant(profil.copyWith(actif: true)).ignore();
+    }
+  }
+
   void _choisirClasse(int id) {
     if (id == _classeId) return;
     setState(() {
@@ -226,7 +237,12 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
             if (classe == null) {
               return LargeurLecture(
                 maxLargeur: 560,
-                child: PremierChoixClasse(classes: classes, onChoisir: _choisirClasse, onParent: _ouvrirCompte),
+                child: PremierChoixClasse(
+                  classes: classes,
+                  onChoisir: _choisirClasse,
+                  onEnseignant: _ouvrirEnseignant,
+                  onParent: _ouvrirCompte,
+                ),
               );
             }
             return RefreshIndicator(
@@ -249,6 +265,7 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
 
   Widget _contenu(List<Classe> classes, Classe classe, double largeur) {
     const ecart = SizedBox(height: 20);
+    final enseignant = _scope.preferences.enseignant.value != null;
     final suite = [
       if (_derniere != null)
         CarteReprise(
@@ -277,6 +294,17 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Enseignant qui regarde l'application comme un élève (D49).
+          if (enseignant)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _ouvrirEnseignant,
+                icon: const Icon(Icons.chevron_left_rounded),
+                label: const Text('Mes classes'),
+                style: TextButton.styleFrom(padding: const EdgeInsets.only(right: 12)),
+              ),
+            ),
           _entete(classes, classe),
           const SizedBox(height: 16),
           _BarreRecherche(classe: classe, onTap: () => _ouvrir('/recherche?classe=${classe.id}')),
@@ -302,6 +330,14 @@ class _AccueilScreenState extends State<AccueilScreen> with RechargeSiNouveauCon
           ],
           const SizedBox(height: 20),
           const LienInstaller(),
+          if (!enseignant)
+            Center(
+              child: TextButton.icon(
+                onPressed: _ouvrirEnseignant,
+                icon: const Icon(Icons.menu_book_rounded, size: 20),
+                label: const Text('Je suis enseignant'),
+              ),
+            ),
           Center(
             child: TextButton.icon(
               onPressed: () => context.push('/a-propos'),

@@ -88,6 +88,8 @@ lib/
                                 retirer_schema (phase 5, D31)
     suivi.dart                  SuiviResultats : lectures et résultats de l'enfant de ce
                                 téléphone, file d'attente locale, envoi au retour du réseau (D24)
+    enseignant.dart             ProfilEnseignant, ClasseEnseignee, prochainChapitre()…
+                                (gardé sur l'appareil seulement, D49)
     liaison.dart                téléphones d'enfants liés par un code (D32) : CodeLiaison,
                                 AppareilLie, typeAppareil(), verifierTelephoneLie()
     signalement.dart            « Signaler une erreur » (D38) : MotifSignalement, EnvoiSignalement
@@ -96,6 +98,12 @@ lib/
     data.dart                   export groupé
   features/
     a_propos/a_propos_screen.dart     présentation, version, licences, crédit (D18)
+    accueil/aiguillage_accueil.dart   `/` : « Mes classes » (enseignant) ou accueil élève (D49)
+    enseignant/accueil_enseignant.dart    « Mes classes » : prochaine leçon par classe
+    enseignant/programme_enseignant.dart  programme à cocher : liste ou tableau
+    enseignant/programme_screen.dart      `/enseignant/programme?matiere=&classe=`
+    enseignant/reglages_screen.dart       « Qu'enseignez-vous ? »
+    enseignant/outils_enseignant.dart     ChargeurChapitres, cocherChapitre(), ActionsChapitre
     accueil/accueil_screen.dart       recherche, reprise, prochain cours, cahiers (D47),
                                       boutons « Espace parents » et « À propos »
     accueil/premier_choix.dart        première ouverture : « Tu es en quelle classe ? »

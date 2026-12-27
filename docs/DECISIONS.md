@@ -6,6 +6,27 @@ remettre en cause). À compléter à chaque décision nouvelle, en haut de liste
 
 ---
 
+### D49. Profil enseignant, sans compte
+*Bocar, 27/12/2026, sur maquette :
+https://claude.ai/artifact/Wt72mv87urMMnqKhDkQJX7*
+- **« Mes classes »** remplace l'accueil pour un enseignant : la prochaine
+  leçon de chaque classe, « Ouvrir » et « Leçon faite ». Sur écran large, le
+  programme à cocher est à côté, avec projeter, imprimer et envoyer.
+- **Rien n'est envoyé** : matières, classes et leçons cochées restent sur
+  l'appareil (`Preferences.enseignant`). Pas de changement dans la base. Limite
+  acceptée et écrite à l'écran : rien ne se retrouve sur un autre appareil.
+- **Plusieurs classes du même niveau**, nommées librement, chacune avec son
+  avancement. On coche un **chapitre**, pas une leçon : les chapitres sans
+  leçon dans l'application se font aussi en classe.
+- **Vouvoiement**, comme pour les parents.
+- **Aller-retour** : « Voir l'application comme un élève » en bas, « Mes
+  classes » en haut de l'accueil élève. En mode enseignant, une leçon ouverte
+  ne compte ni dans les leçons lues, ni dans le suivi d'un enfant.
+- **Classes avant matières** dans les réglages (écart avec la maquette) : les
+  matières proposées sont celles des classes choisies, sinon il faudrait
+  télécharger tout le cursus.
+- Classes d'élèves et devoirs : étape 2, non commencée (D35).
+
 ### D48. Site installable et utilisable sans internet (PWA)
 *Bocar, 26/12/2026, sur plan.*
 - **En plus du Play Store**, pas à sa place : pour l'iPhone et l'ordinateur.

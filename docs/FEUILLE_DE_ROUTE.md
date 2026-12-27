@@ -322,9 +322,12 @@ téléphone sauf mention :
    ont leur indice en base avec l'accord de Bocar (brouillons dans
    `contenu/indices/`). Essayé sur le téléphone le 21/11/2026 : les
    indices s'affichent bien.
-4. **Révision du BFEM** et **programme d'une matière** pour l'enseignant
-   (maquettes `Revision`, `Programme`) : utiles quand une classe sera plus
-   complète.
+4. **Révision du BFEM** (maquette `Revision`) : utile quand une classe sera
+   plus complète.
+5. ~~**Programme d'une matière**~~ : fait côté code le 27/12/2026 avec le
+   profil enseignant (D49). Reste : essai sur le téléphone. Étape 2, plus
+   tard : classes d'élèves et devoirs (comptes enseignants, accord des
+   parents).
 
 **Points ouverts relevés en chemin** :
 

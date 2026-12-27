@@ -7,10 +7,12 @@ import 'data/data.dart';
 import 'features/a_propos/a_propos_screen.dart';
 import 'features/emploi_du_temps/emploi_du_temps_screen.dart';
 import 'features/emploi_du_temps/saisie_emploi_screen.dart';
-import 'features/accueil/accueil_screen.dart';
+import 'features/accueil/aiguillage_accueil.dart';
 import 'features/compte/compte_screen.dart';
 import 'features/correction/correction_screen.dart';
 import 'features/correction/versions_screen.dart';
+import 'features/enseignant/programme_screen.dart';
+import 'features/enseignant/reglages_screen.dart';
 import 'features/exercices/exercices_screen.dart';
 import 'features/lecon/lecon_screen.dart';
 import 'features/installation/installation_screen.dart';
@@ -41,6 +43,10 @@ import 'features/validation/validation_screen.dart';
 ///   /compte                         espace parents : connexion, profils enfants
 ///   /lier                           téléphone d'un enfant : code du parent (D32)
 ///   /suivi                          suivi de mes enfants (parents connectés)
+///   /enseignant/reglages            matières et classes de l'enseignant (D49)
+///   /enseignant/programme?matiere=5&classe=1
+///                                   programme à cocher (classe : celle de
+///                                   l'enseignant, sur cet appareil)
 ///   /validation                     leçons à vérifier et publication (rédacteurs)
 ///
 /// [emplacementInitial] sert aux tests (ouvrir directement `/lecon/1`, comme
@@ -50,7 +56,7 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, state) => const AccueilScreen(),
+          builder: (context, state) => const AiguillageAccueil(),
           routes: [
             GoRoute(path: 'a-propos', builder: (context, state) => const AProposScreen()),
             GoRoute(path: 'installer', builder: (context, state) => const InstallationScreen()),
@@ -62,6 +68,14 @@ GoRouter creerRouteur({String emplacementInitial = '/'}) => GoRouter(
             GoRoute(path: 'compte', builder: (context, state) => const CompteScreen()),
             GoRoute(path: 'lier', builder: (context, state) => const LierScreen()),
             GoRoute(path: 'suivi', builder: (context, state) => const SuiviScreen()),
+            GoRoute(path: 'enseignant/reglages', builder: (context, state) => const ReglagesEnseignantScreen()),
+            GoRoute(
+              path: 'enseignant/programme',
+              builder: (context, state) => ProgrammeScreen(
+                matiereId: int.tryParse(state.uri.queryParameters['matiere'] ?? ''),
+                classeId: int.tryParse(state.uri.queryParameters['classe'] ?? ''),
+              ),
+            ),
             GoRoute(path: 'validation', builder: (context, state) => const ValidationScreen()),
             // Emploi du temps d'un enfant (D44). Prénom et classe dans l'adresse :
             // l'écran s'affiche sans relire le profil, même hors connexion.

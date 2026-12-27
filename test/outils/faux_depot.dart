@@ -219,7 +219,32 @@ class FauxStockage implements StockageCopie {
 
 /// Préférences en mémoire (le vrai stockage demande une plateforme).
 class FaussesPreferences implements Preferences {
-  FaussesPreferences({this.classe, this.derniere, this.enfant});
+  FaussesPreferences({this.classe, this.derniere, this.enfant, ProfilEnseignant? profil})
+      : enseignant = ValueNotifier(profil);
+
+  @override
+  final ValueNotifier<ProfilEnseignant?> enseignant;
+
+  /// Faux : l'appareil refuse d'enregistrer le profil enseignant.
+  bool stockageEnseignant = true;
+
+  @override
+  int? classeEnseignee;
+
+  @override
+  bool get modeEnseignant => enseignant.value?.actif ?? false;
+
+  @override
+  Future<ProfilEnseignant?> chargerEnseignant() async => enseignant.value;
+
+  @override
+  Future<bool> enregistrerEnseignant(ProfilEnseignant? profil) async {
+    enseignant.value = profil;
+    return stockageEnseignant;
+  }
+
+  @override
+  Future<int?> classeConsultee() async => (modeEnseignant ? classeEnseignee : null) ?? classe;
 
   int? classe;
   DerniereLecon? derniere;

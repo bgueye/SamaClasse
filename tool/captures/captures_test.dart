@@ -619,6 +619,48 @@ void main() {
   }
 
   // Téléphone en paysage : en-tête de la leçon sur une seule ligne.
+  // Profil enseignant (D49) : deux 4ème qui n'avancent pas au même rythme.
+  // Vraies données publiques ; l'avancement et les dates sont fictifs.
+  for (final (nom, taille, echelle) in [
+    ('tel', const Size(390, 1100), 1.0),
+    ('tel_200', const Size(390, 1900), 2.0),
+    ('web', const Size(1280, 1100), 1.0),
+  ]) {
+    testWidgets('enseignant : $nom', (tester) async {
+      final histoire = ((_donnees4eme()['chapitres'] as Map)['1-5'] as List).cast<Map<String, dynamic>>();
+      Map<int, DateTime> faites(int n) => {
+            for (final (i, c) in histoire.take(n).indexed)
+              (c['id'] as num).toInt(): DateTime(2026, 10, 8).add(Duration(days: 7 * i)),
+          };
+      final profil = ProfilEnseignant(
+        matieres: const [
+          MatiereEnseignee(id: 5, slug: 'histoire', nom: 'Histoire'),
+          MatiereEnseignee(id: 6, slug: 'geographie', nom: 'Géographie'),
+        ],
+        classes: [
+          ClasseEnseignee(id: 1, classeId: 1, nom: '4ème A', faites: faites(9)),
+          ClasseEnseignee(id: 2, classeId: 1, nom: '4ème B', faites: faites(6)),
+        ],
+      );
+      Future<void> ouvrir(String chemin) async {
+        await lancerApp(tester,
+            depot: FauxDepot(_donnees4eme()),
+            preferences: FaussesPreferences(profil: profil),
+            chemin: chemin,
+            taille: taille,
+            echelleTexte: echelle);
+        await tester.pumpAndSettle();
+      }
+
+      await ouvrir('/');
+      await _capturer(tester, '${nom}_60_mes_classes');
+      await ouvrir('/enseignant/programme?matiere=5&classe=1');
+      await _capturer(tester, '${nom}_61_programme');
+      await ouvrir('/enseignant/reglages');
+      await _capturer(tester, '${nom}_62_reglages');
+    });
+  }
+
   testWidgets('paysage', (tester) async {
     for (final (echelle, nom) in [(1.0, 'paysage_03_lecon'), (2.0, 'paysage_200_03_lecon')]) {
       await lancerApp(tester, depot: FauxDepot(), chemin: '/lecon/1', taille: const Size(844, 390), echelleTexte: echelle);

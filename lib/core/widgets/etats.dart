@@ -22,17 +22,22 @@ class Chargement extends StatelessWidget {
 
 /// Erreur de chargement, avec un bouton pour réessayer.
 class MessageErreur extends StatelessWidget {
-  const MessageErreur({super.key, required this.erreur, this.onReessayer});
+  const MessageErreur({super.key, required this.erreur, this.onReessayer, this.vouvoiement = false});
 
   final Object erreur;
   final VoidCallback? onReessayer;
+
+  /// Écrans des enseignants (D49) ; l'élève est tutoyé.
+  final bool vouvoiement;
 
   @override
   Widget build(BuildContext context) {
     return _Message(
       icone: Icons.wifi_off_rounded,
       titre: 'Impossible de charger',
-      texte: 'Vérifie ta connexion internet, puis réessaie.',
+      texte: vouvoiement
+          ? 'Vérifiez votre connexion internet, puis réessayez.'
+          : 'Vérifie ta connexion internet, puis réessaie.',
       details: erreur.toString(),
       action: onReessayer == null
           ? null

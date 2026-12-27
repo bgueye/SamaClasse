@@ -328,6 +328,9 @@ class SuiviResultats {
   /// (pas de profil choisi, ou pas de session).
   Future<int?> _enfantANoter() async {
     if (!_sessionPourEnvoyer) return null;
+    // Un enseignant prépare son cours : ce n'est pas le travail de l'enfant
+    // dont le profil est sur ce téléphone (D49).
+    if ((await preferences.chargerEnseignant())?.actif ?? false) return null;
     return (await preferences.enfantActif())?.id;
   }
 

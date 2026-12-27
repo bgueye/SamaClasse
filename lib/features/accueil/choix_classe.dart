@@ -176,21 +176,27 @@ class PastilleChoixClasse extends StatelessWidget {
 /// Fenêtre « Choisis ta classe ». Renvoie l'identifiant choisi, ou `null`
 /// si elle est fermée sans choix. Sans [classeId] (première ouverture),
 /// aucune classe n'est cochée.
-Future<int?> afficherChoixClasse(BuildContext context, {required List<Classe> classes, int? classeId}) {
+Future<int?> afficherChoixClasse(
+  BuildContext context, {
+  required List<Classe> classes,
+  int? classeId,
+  String titre = 'Choisis ta classe',
+}) {
   return showModalBottomSheet<int>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: Couleurs.papier,
-    builder: (context) => _FenetreChoixClasse(groupes: regrouperClasses(classes), classeId: classeId),
+    builder: (context) => _FenetreChoixClasse(groupes: regrouperClasses(classes), classeId: classeId, titre: titre),
   );
 }
 
 class _FenetreChoixClasse extends StatefulWidget {
-  const _FenetreChoixClasse({required this.groupes, required this.classeId});
+  const _FenetreChoixClasse({required this.groupes, required this.classeId, required this.titre});
 
   final List<GroupeCycle> groupes;
   final int? classeId;
+  final String titre;
 
   @override
   State<_FenetreChoixClasse> createState() => _FenetreChoixClasseState();
@@ -219,9 +225,9 @@ class _FenetreChoixClasseState extends State<_FenetreChoixClasse> {
             children: [
               Semantics(
                 header: true,
-                child: const Text(
-                  'Choisis ta classe',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Couleurs.texte),
+                child: Text(
+                  widget.titre,
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Couleurs.texte),
                 ),
               ),
               for (final groupe in widget.groupes) ...[

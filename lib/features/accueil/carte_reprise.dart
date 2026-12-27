@@ -18,13 +18,7 @@ class CarteReprise extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Texte agrandi : les lignes ne tomberaient plus sous les mots, on garde
-    // seulement la marge rouge.
     final echelle = MediaQuery.textScalerOf(context).scale(1);
-    final surLignes = (echelle - 1).abs() < 0.01;
-    final etiquette = Styles.etiquette.copyWith(height: surLignes ? interligne / Styles.etiquette.fontSize! : 1.4);
-    final titre = Styles.cahier(taille: 18, hauteurLigne: surLignes ? interligne : null);
-    final reperes = DefaultTextStyle.of(context).style.merge(Styles.lecon);
     final boutons = [
       FilledButton(onPressed: onContinuer, child: const Text('Continuer')),
       OutlinedButton(onPressed: onExercer, child: const Text('M’exercer')),
@@ -39,22 +33,7 @@ class CarteReprise extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CustomPaint(
-            painter: _PeintreExtrait(premiereLigne: surLignes ? 4 + ligneDeBase(reperes) : null),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(_PeintreExtrait.marge + 14, 4, 16, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: _poser(etiquette, 'Tu en étais là : ${lecon.matiere}, ${lecon.classe}', surLignes),
-                  ),
-                  _poser(titre, lecon.titre, surLignes),
-                ],
-              ),
-            ),
-          ),
+          ExtraitCahier(etiquette: 'Tu en étais là : ${lecon.matiere}, ${lecon.classe}', titre: lecon.titre),
           const Divider(color: Couleurs.bordureCarte),
           Padding(
             padding: const EdgeInsets.all(14),
@@ -73,6 +52,38 @@ class CarteReprise extends StatelessWidget {
                   ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Morceau de page de cahier : une étiquette et un titre écrit à la main.
+/// Sert à « Tu en étais là » et à la prochaine leçon d'une classe (D49).
+class ExtraitCahier extends StatelessWidget {
+  const ExtraitCahier({super.key, required this.etiquette, required this.titre});
+
+  final String etiquette;
+  final String titre;
+
+  @override
+  Widget build(BuildContext context) {
+    // Texte agrandi : les lignes ne tomberaient plus sous les mots, on garde
+    // seulement la marge rouge.
+    final surLignes = (MediaQuery.textScalerOf(context).scale(1) - 1).abs() < 0.01;
+    final styleEtiquette = Styles.etiquette.copyWith(height: surLignes ? interligne / Styles.etiquette.fontSize! : 1.4);
+    final styleTitre = Styles.cahier(taille: 18, hauteurLigne: surLignes ? interligne : null);
+    final reperes = DefaultTextStyle.of(context).style.merge(Styles.lecon);
+    return CustomPaint(
+      painter: _PeintreExtrait(premiereLigne: surLignes ? 4 + ligneDeBase(reperes) : null),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(_PeintreExtrait.marge + 14, 4, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(header: true, child: _poser(styleEtiquette, etiquette, surLignes)),
+            _poser(styleTitre, titre, surLignes),
+          ],
+        ),
       ),
     );
   }

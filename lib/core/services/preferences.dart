@@ -1,11 +1,15 @@
 // Préférences gardées sur l'appareil : classe choisie, dernière leçon
 // ouverte (pour « Tu en étais là »), leçons déjà ouvertes (pour « 6 lues
-// sur 17 », D47) et profil enfant utilisé sur ce téléphone (phase 2). Rien
+// sur 17 », D47), profil enfant utilisé sur ce téléphone (phase 2) et profil
+// enseignant avec les chapitres faits en classe (D49). Rien
 // n'est envoyé au serveur.
 
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../data/enseignant.dart';
 
 class DerniereLecon {
   const DerniereLecon({
@@ -78,6 +82,7 @@ class Preferences {
   static const _cleDerniereLecon = 'derniere_lecon';
   static const _cleEnfantActif = 'enfant_actif';
   static const _cleLeconsLues = 'lecons_lues';
+  static const _cleEnseignant = 'profil_enseignant';
 
   /// Les préférences ne doivent jamais bloquer l'application : en cas
   /// d'erreur du stockage, on fait comme s'il était vide.
@@ -141,6 +146,59 @@ class Preferences {
       // Sans gravité : la leçon ne sera simplement pas comptée.
     }
   }
+
+  final _enseignant = ValueNotifier<ProfilEnseignant?>(null);
+  Future<ProfilEnseignant?>? _lectureEnseignant;
+
+  /// Profil enseignant (D49), `null` sans profil ou avant [chargerEnseignant].
+  /// Écoutable : l'accueil, le programme et les réglages restent d'accord.
+  ValueListenable<ProfilEnseignant?> get enseignant => _enseignant;
+
+  /// Vrai quand l'application sert à l'enseignant : ses lectures ne comptent
+  /// alors ni pour l'accueil élève ni pour le suivi d'un enfant.
+  bool get modeEnseignant => enseignant.value?.actif ?? false;
+
+  /// Lit le profil une seule fois ; ensuite, [enseignant] fait foi.
+  Future<ProfilEnseignant?> chargerEnseignant() async {
+    await (_lectureEnseignant ??= _lireEnseignant());
+    return enseignant.value;
+  }
+
+  Future<ProfilEnseignant?> _lireEnseignant() async {
+    try {
+      final texte = await _stockage.getString(_cleEnseignant);
+      if (texte != null) _enseignant.value = ProfilEnseignant.fromJson(jsonDecode(texte) as Map<String, dynamic>);
+    } catch (_) {
+      // Illisible : comme sans profil.
+    }
+    return _enseignant.value;
+  }
+
+  /// Garde [profil] ; `null` l'efface. Renvoie faux si l'appareil a refusé
+  /// l'écriture : contrairement aux autres préférences, l'enseignant doit
+  /// savoir que son avancement ne sera pas retenu.
+  Future<bool> enregistrerEnseignant(ProfilEnseignant? profil) async {
+    await chargerEnseignant();
+    _enseignant.value = profil;
+    try {
+      if (profil == null) {
+        await _stockage.remove(_cleEnseignant);
+      } else {
+        await _stockage.setString(_cleEnseignant, jsonEncode(profil.toJson()));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Classe depuis laquelle l'enseignant vient d'ouvrir une leçon (en mémoire).
+  int? classeEnseignee;
+
+  /// La classe consultée : son libellé s'affiche (et s'imprime) pour une
+  /// leçon commune à plusieurs séries (D42).
+  Future<int?> classeConsultee() async =>
+      (modeEnseignant ? classeEnseignee : null) ?? await classeChoisie();
 
   Future<EnfantActif?> enfantActif() async {
     try {

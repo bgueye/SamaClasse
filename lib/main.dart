@@ -41,9 +41,9 @@ Future<void> main() async {
   final preferences = Preferences();
   final contenu = ContenuHorsLigne(
     source: TelechargementSupabase(Supabase.instance.client),
-    stockage: CopieLocale(classePreferee: preferences.classeChoisie),
+    stockage: CopieLocale(classePreferee: preferences.classeConsultee),
     // Classe consultée : son libellé s'affiche pour une leçon partagée (D42).
-    classePreferee: preferences.classeChoisie,
+    classePreferee: preferences.classeConsultee,
   )..demarrer().ignore();
 
   // Compte parent (phase 2). La session est restaurée par Supabase au

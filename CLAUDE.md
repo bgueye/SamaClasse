@@ -116,15 +116,19 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   le téléphone.
 - **Site installable et sans internet** (D48) fait côté code le 26/12/2026 :
   service worker `tool/pwa/sw.js`, écrit dans `build/web` par
-  `tool/pwa/preparer_pwa.py` ; aide `/installer`. Reste : essai sur Android et
-  iPhone.
-- **Idées D35, à reprendre** : révision du BFEM et programme d'une matière. Liste complète,
+  `tool/pwa/preparer_pwa.py` ; aide `/installer`. Essayé sur Android : bon.
+  Reste : essai sur iPhone.
+- **Profil enseignant** (D49) fait côté code le 27/12/2026 : sans compte,
+  « Mes classes » à la place de l'accueil, programme à cocher par classe
+  (`lib/features/enseignant/`, `Preferences.enseignant`), rien d'envoyé.
+  Reste : essai sur le téléphone.
+- **Idées D35, à reprendre** : révision du BFEM. Liste complète,
   ordre et points ouverts : `docs/FEUILLE_DE_ROUTE.md`, phase 5, « Idées
   pour élèves, parents et enseignants (D35) ».
 - Reste à faire par Bocar : photographier les schémas des leçons 8, 9 et
   10 (repères « [Schéma : …] » à retirer ensuite), compléter les libellés
   des tableaux 17 et 31.
-- `flutter analyze` : aucun problème ; `flutter test` : 741/741, sans réseau
+- `flutter analyze` : aucun problème ; `flutter test` : 771/771, sans réseau
   (vraie application avec `test/outils/faux_depot.dart` : `FauxDepot`,
   `FauxCompte`, `FauxEnvoi`, `FausseRedaction`, `FauxChoixImage`,
   `FauxMoteurVocal`, `FauxPartage`, `FausseImpression`, `FauxSignalement`, `FauxStockageEmplois`).
@@ -136,7 +140,7 @@ Premier lancement sur une machine : `powershell -ExecutionPolicy Bypass -File .\
   leçon », aperçu d'une correction, « Signaler une erreur » (fenêtre, D38), « Interroge-moi » (cartes de
   révision et mode parent, D35), « Envoyer cette leçon », « Fiche à imprimer »
   (PDF, D36), mode projection (D35), « Emploi du temps d'Awa » (consultation
-  et saisie par le parent, carte « Aujourd'hui » à l'accueil, D44), « Recherche » (D47), « Installer SamaClasse » (web, D48). La lecture ne
+  et saisie par le parent, carte « Aujourd'hui » à l'accueil, D44), « Recherche » (D47), « Installer SamaClasse » (web, D48), « Mes classes », « Programme d'histoire » et « Qu'enseignez-vous ? » (enseignant, D49). La lecture ne
   demande jamais de compte.
 - Les 13 leçons sont publiées (16/11/2026), ainsi que la leçon 28
   (anglais, 4ème, avec un script oral) au 19/11/2026.

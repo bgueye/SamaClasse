@@ -60,6 +60,9 @@ class _LeconScreenState extends State<LeconScreen> with RechargeSiNouveauContenu
     // Leçon lue par l'enfant de ce téléphone (phase 3) : sans attendre, et
     // rien n'est noté sans profil enfant ni parent connecté.
     if (lecon != null) scope.suivi.noterLecture(lecon.id).ignore();
+    // L'accueil élève ne retient pas ce qu'un enseignant ouvre (D49).
+    await scope.preferences.chargerEnseignant();
+    if (scope.preferences.modeEnseignant) return lecon;
     // Compteur de l'accueil (D47), gardé sur le téléphone seulement.
     if (lecon != null) await scope.preferences.noterLeconLue(lecon.id);
     if (lecon != null && contexte != null) {
@@ -190,7 +193,8 @@ class _LeconScreenState extends State<LeconScreen> with RechargeSiNouveauContenu
         // Mode projection (D35) : sur un écran large seulement (web,
         // tablette, ordinateur relié au projecteur) ; un téléphone a déjà
         // un en-tête plein. L'adresse /lecon/:id/projection reste ouverte.
-        if (MediaQuery.sizeOf(context).width >= 720)
+        // Toujours là pour un enseignant, qui peut relier son téléphone (D49).
+        if (AppScope.of(context).preferences.modeEnseignant || MediaQuery.sizeOf(context).width >= 720)
           IconButton(
             tooltip: 'Projeter la leçon',
             color: Couleurs.encre,
